@@ -120,6 +120,9 @@ class HSW_Widget_Checkout_Items extends HSW_Checkout_Base {
                                                                 <?php if ( ! empty( $it['chips'] ) ) : ?>
                                                                         <span class="hsw-ckitems__chip"><?php echo esc_html( $it['chips'][0]['label'] ); ?></span>
                                                                 <?php endif; ?>
+                                                                <?php if ( ! empty( $it['stock_error'] ) ) : ?>
+                                                                        <span class="hsw-ckitems__oos" role="alert"><?php esc_html_e( 'ناموجود — از سبد حذف کنید', 'hamishop-elementor-widgets' ); ?></span>
+                                                                <?php endif; ?>
                                                         </span>
                                                 </a>
                                         <?php endforeach; ?>
@@ -145,6 +148,9 @@ class HSW_Widget_Checkout_Items extends HSW_Checkout_Base {
                                                                 <span class="hsw-ckitems__name"><?php echo esc_html( $it['name'] ); ?></span>
                                                                 <?php if ( ! empty( $it['chips'] ) ) : ?>
                                                                         <span class="hsw-ckitems__chip"><?php echo esc_html( $it['chips'][0]['label'] ); ?></span>
+                                                                <?php endif; ?>
+                                                                <?php if ( ! empty( $it['stock_error'] ) ) : ?>
+                                                                        <span class="hsw-ckitems__oos" role="alert"><?php esc_html_e( 'ناموجود — از سبد حذف کنید', 'hamishop-elementor-widgets' ); ?></span>
                                                                 <?php endif; ?>
                                                         </span>
                                                 </a>

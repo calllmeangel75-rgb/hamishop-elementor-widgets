@@ -821,7 +821,7 @@ class HSW_Assets {
                 wp_register_script(
                         'hsw-cart',
                         $this->asset( 'assets/js/hsw-cart.js' ),
-                        array(),
+                        array( 'hsw-feedback' ),
                         HSW_VERSION,
                         true
                 );
@@ -843,7 +843,7 @@ class HSW_Assets {
                 wp_register_script(
                         'hsw-checkout',
                         $this->asset( 'assets/js/hsw-checkout.js' ),
-                        array(),
+                        array( 'hsw-feedback' ),
                         HSW_VERSION,
                         true
                 );

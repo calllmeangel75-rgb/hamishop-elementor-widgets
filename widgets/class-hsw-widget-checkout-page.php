@@ -147,6 +147,10 @@ class HSW_Widget_Checkout_Page extends HSW_Checkout_Base {
 
                 echo '<div class="' . esc_attr( $root ) . '">';
 
+                if ( ! $this->is_demo() && class_exists( 'HSW_Cart_Actions' ) ) {
+                        \HSW_Cart_Actions::queue_stock_notices();
+                }
+
                 /* Prints and clears the WooCommerce notice queue. */
                 echo \HSW_Helpers::wc_notices(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by WooCommerce.
 

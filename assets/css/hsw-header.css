@@ -3163,6 +3163,23 @@ html { overflow-x: clip; }
 	white-space: nowrap;
 }
 
+.hsw-hd__cartoos {
+	display: inline-block;
+	align-self: flex-start;
+	padding: 2px 7px;
+	border-radius: 6px;
+	background: rgba(186, 26, 26, .1);
+	color: var(--hsw-pal-danger, #ba1a1a);
+	font-size: 10.5px;
+	font-weight: 700;
+	line-height: 1.6;
+}
+
+.hsw-hd__cartitem.is-oos {
+	border-color: rgba(186, 26, 26, .35);
+	background: rgba(186, 26, 26, .03);
+}
+
 .hsw-hd__cartrow {
 	display: flex;
 	align-items: center;

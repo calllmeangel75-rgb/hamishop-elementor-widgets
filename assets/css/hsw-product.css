@@ -709,14 +709,14 @@
  * keep the «خرید آنلاین» button beside it, which made it look like a second,
  * unrelated add action. The stepper is now the only control on every viewport.
  */
-.hsw-ppurch:not(.is-not-in-cart) .hsw-ppurch__cart {
+.hsw-ppurch:not(.hsw-ppurch--buy-inline):not(.is-not-in-cart) .hsw-ppurch__cart {
 	display: none !important;
 }
-.hsw-ppurch:not(.is-not-in-cart) .hsw-ppurch__qty--inline {
+.hsw-ppurch:not(.hsw-ppurch--buy-inline):not(.is-not-in-cart) .hsw-ppurch__qty--inline {
 	width: 100%;
 	flex: 1 1 100%;
 }
-.hsw-ppurch:not(.is-not-in-cart) .hsw-ppurch__stepper {
+.hsw-ppurch:not(.hsw-ppurch--buy-inline):not(.is-not-in-cart) .hsw-ppurch__stepper {
 	width: 100%;
 	justify-content: space-between;
 }
@@ -725,19 +725,19 @@
  * phone. The composite Style tab writes --hsw-stepper-w per breakpoint.
  */
 @media (min-width: 768px) and (max-width: 991.98px) {
-	.hsw-ppurch:not(.is-not-in-cart) .hsw-ppurch__stepper {
+	.hsw-ppurch:not(.hsw-ppurch--buy-inline):not(.is-not-in-cart) .hsw-ppurch__stepper {
 		width: var(--hsw-stepper-w, 100%);
 		margin-inline: auto;
 	}
 }
 @media (min-width: 992px) {
-	.hsw-ppurch:not(.is-not-in-cart) .hsw-ppurch__stepper {
+	.hsw-ppurch:not(.hsw-ppurch--buy-inline):not(.is-not-in-cart) .hsw-ppurch__stepper {
 		width: var(--hsw-stepper-w, 30%);
 		margin-inline: auto;
 	}
 }
 @media (max-width: 767.98px) {
-	.hsw-ppurch:not(.is-not-in-cart) .hsw-ppurch__stepper {
+	.hsw-ppurch:not(.hsw-ppurch--buy-inline):not(.is-not-in-cart) .hsw-ppurch__stepper {
 		width: var(--hsw-stepper-w, 100%);
 		margin-inline: auto;
 	}
@@ -772,16 +772,19 @@
 .hsw-ppurch.hsw-ppurch--buy-inline .hsw-ppurch__qty--inline {
 	display: block !important;
 	height: auto;
-	flex: 0 0 auto;
+	width: auto !important;
+	flex: 0 0 auto !important;
 }
 .hsw-ppurch.hsw-ppurch--buy-inline .hsw-ppurch__stepper {
 	width: auto !important;
+	margin-inline: 0 !important;
 	height: 48px;
 	justify-content: space-between;
 }
 .hsw-ppurch.hsw-ppurch--buy-inline .hsw-ppurch__cart {
 	display: flex !important;
-	flex: 1 1 auto;
+	width: auto !important;
+	flex: 1 1 auto !important;
 	min-width: 0;
 }
 /*

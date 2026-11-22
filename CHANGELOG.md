@@ -6,6 +6,17 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.306] - 2026-11-22
+
+### Fixed
+- **Live out-of-stock warning and checkout guard for items already in the cart.** When a product in a customer's cart was marked out of stock by the admin, the cart drawer, `/cart/`, and `/checkout/` gave no warning and allowed proceeding up to the payment step. Added `HSW_Cart_Actions::cart_stock_errors()` (fresh DB check via `clean_post_cache` + `wc_get_product`) and `/?wc-ajax=hsw_check_cart_stock`, inline red out-of-stock badges in the cart drawer, `/cart/`, and `/checkout/`, top WooCommerce error notices on `/cart/` and `/checkout/`, and live toast + navigation blocking on the checkout/continue CTAs (even when the product became out of stock while the page was already open).
+
+## [1.11.305] - 2026-11-22
+
+### Fixed
+- **Inline purchase row broke after adding to cart.** Removing `.is-not-in-cart` matched `.hsw-ppurch:not(.is-not-in-cart) .hsw-ppurch__qty--inline { width: 100%; flex: 1 1 100%; }`, which gave the inline quantity picker full card width and pushed the «خرید آنلاین» button out of the box on desktop. Those in-cart swap rules are now scoped to `:not(.hsw-ppurch--buy-inline)` and `.hsw-ppurch--buy-inline` keeps `width: auto !important; flex: 0 0 auto !important;` alongside the local picker quantity.
+- **An item marked out of stock while in a customer's cart was locked in the cart.** `HSW_Cart_Actions::ajax_set_qty()` checked `if ( ! $in_stock )` before handling removal (`quantity <= 0`) or decrease (`quantity < $current_qty`), answering 409 for every bin and minus click until the admin put the product back in stock. Removal and quantity reduction now always succeed regardless of stock status; only quantity increases are rejected when out of stock.
+
 ## [1.11.304] - 2026-11-16
 
 ### Fixed

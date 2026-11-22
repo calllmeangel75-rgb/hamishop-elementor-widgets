@@ -395,6 +395,24 @@ hsw_ci(
 	false !== $pay_pos ? ( false !== strpos( $pay_body, 'empty_cart()' ) ? 'cart cleared' : 'cart kept after payment' ) : 'pay_awaiting_order not found'
 );
 
+/* ---------------------------------------------------------------------
+ * 6j) Inline purchase row keeps its flex width in-cart, and out-of-stock
+ *     cart lines can still be reduced or removed
+ * ------------------------------------------------------------------- */
+$product_css      = (string) file_get_contents( $root . '/assets/css/hsw-product.css' );
+$inline_css_ok    = false !== strpos( $product_css, '.hsw-ppurch:not(.hsw-ppurch--buy-inline):not(.is-not-in-cart) .hsw-ppurch__qty--inline' );
+$cart_actions_php = (string) file_get_contents( $root . '/includes/class-hsw-cart-actions.php' );
+$ajax_qty_pos     = strpos( $cart_actions_php, 'public function ajax_set_qty' );
+$ajax_qty_body    = false !== $ajax_qty_pos ? substr( $cart_actions_php, $ajax_qty_pos ) : '';
+$remove_pos       = strpos( $ajax_qty_body, 'if ( $quantity <= 0 )' );
+$oos_pos          = strpos( $ajax_qty_body, 'if ( ! $in_stock )' );
+$oos_remove_ok    = false !== $remove_pos && false !== $oos_pos && $remove_pos < $oos_pos;
+hsw_ci(
+	'product/cart: inline buy row stays side-by-side and OOS cart lines are removable',
+	$inline_css_ok && $oos_remove_ok,
+	( $inline_css_ok ? '' : 'inline qty width rule not scoped ' ) . ( $oos_remove_ok ? '' : 'OOS guard still blocks cart removal' )
+);
+
 /* -------------------------------------------------------------------------
  * 7) Documentation set
  * ---------------------------------------------------------------------- */

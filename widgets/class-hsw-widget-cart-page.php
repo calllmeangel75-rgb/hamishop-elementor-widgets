@@ -116,6 +116,10 @@ class HSW_Widget_Cart_Page extends HSW_Cart_Base {
 
                 echo '<div class="' . esc_attr( $root ) . '">';
 
+                if ( ! $is_empty && ! $this->is_demo() && class_exists( 'HSW_Cart_Actions' ) ) {
+                        \HSW_Cart_Actions::queue_stock_notices();
+                }
+
                 /*
                  * Prints and clears the WooCommerce notice queue. The custom
                  * cart template never did, so a rejected coupon said nothing

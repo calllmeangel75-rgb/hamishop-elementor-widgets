@@ -367,7 +367,17 @@ abstract class HSW_Cart_Base extends HSW_Widget_Base {
          * Convert one cart item into a render payload.
          */
         protected function item_data( $cart_item ) {
-                $product = isset( $cart_item['data'] ) ? $cart_item['data'] : null;
+                $pid    = isset( $cart_item['product_id'] ) ? (int) $cart_item['product_id'] : 0;
+                $vid    = isset( $cart_item['variation_id'] ) ? (int) $cart_item['variation_id'] : 0;
+                $target = $vid ? $vid : $pid;
+
+                if ( $target > 0 && function_exists( 'clean_post_cache' ) ) {
+                        clean_post_cache( $target );
+                }
+                $product = ( $target > 0 && function_exists( 'wc_get_product' ) ) ? wc_get_product( $target ) : null;
+                if ( ! $product instanceof WC_Product ) {
+                        $product = isset( $cart_item['data'] ) ? $cart_item['data'] : null;
+                }
                 if ( ! $product instanceof WC_Product ) {
                         return null;
                 }
@@ -377,22 +387,34 @@ abstract class HSW_Cart_Base extends HSW_Widget_Base {
                 if ( $product->is_on_sale() && (float) $product->get_regular_price( 'edit' ) > (float) $product->get_price( 'edit' ) ) {
                         $regular_unit = (float) wc_get_price_to_display( $product, array( 'price' => $product->get_regular_price( 'edit' ) ) );
                 }
-                $max = $product->get_max_purchase_quantity();
+                $in_stock    = $product->is_in_stock() || $product->backorders_allowed();
+                $max         = $product->get_max_purchase_quantity();
+                $stock_error = '';
+                if ( ! $in_stock ) {
+                        $max = $qty;
+                        /* translators: %s: product name */
+                        $stock_error = sprintf( __( '«%s» در حال حاضر موجود نیست؛ برای ادامهٔ خرید آن را از سبد حذف کنید.', 'hamishop-elementor-widgets' ), $product->get_name() );
+                } elseif ( $max > 0 && $qty > $max ) {
+                        /* translators: 1: product name, 2: available stock quantity */
+                        $stock_error = sprintf( __( 'موجودی «%1$s» تنها %2$s عدد است؛ لطفاً تعداد را کاهش دهید.', 'hamishop-elementor-widgets' ), $product->get_name(), $this->fa_count( $max ) );
+                }
                 return array(
-                        'key'      => $cart_item['key'],
-                        'name'     => $product->get_name(),
-                        'url'      => $product->get_permalink( $cart_item ),
-                        'img'      => $product->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy' ) ),
-                        'eyebrow'  => HSW_Helpers::brand_label( $product ),
-                        'chips'    => $this->item_chips( $cart_item, $product ),
-                        'warranty' => $this->item_warranty( $product ),
-                        'qty'      => $qty,
-                        'min'      => 1,
-                        'max'      => ( 0 < $max ) ? $max : 0,
-                        'price'    => $price_unit * $qty,
-                        'regular'  => $regular_unit * $qty,
-                        'disc'     => HSW_Helpers::discount_percent( $product ),
-                        'remove'   => function_exists( 'wc_get_cart_remove_url' ) ? wc_get_cart_remove_url( $cart_item['key'] ) : '',
+                        'key'         => $cart_item['key'],
+                        'name'        => $product->get_name(),
+                        'url'         => $product->get_permalink( $cart_item ),
+                        'img'         => $product->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy' ) ),
+                        'eyebrow'     => HSW_Helpers::brand_label( $product ),
+                        'chips'       => $this->item_chips( $cart_item, $product ),
+                        'warranty'    => $this->item_warranty( $product ),
+                        'qty'         => $qty,
+                        'min'         => 1,
+                        'max'         => ( 0 < $max ) ? $max : 0,
+                        'in_stock'    => $in_stock,
+                        'stock_error' => $stock_error,
+                        'price'       => $price_unit * $qty,
+                        'regular'     => $regular_unit * $qty,
+                        'disc'        => HSW_Helpers::discount_percent( $product ),
+                        'remove'      => function_exists( 'wc_get_cart_remove_url' ) ? wc_get_cart_remove_url( $cart_item['key'] ) : '',
                 );
         }
 

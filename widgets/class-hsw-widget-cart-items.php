@@ -435,6 +435,9 @@ class HSW_Widget_Cart_Items extends HSW_Cart_Base {
                                                         <?php endforeach; ?>
                                                 </div>
                                         <?php endif; ?>
+                                        <?php if ( ! empty( $item['stock_error'] ) ) : ?>
+                                                <div class="hsw-citems__oos" role="alert"><?php echo esc_html( $item['stock_error'] ); ?></div>
+                                        <?php endif; ?>
                                 </div>
                         </div>
 
@@ -516,6 +519,9 @@ class HSW_Widget_Cart_Items extends HSW_Cart_Base {
                                                                 </span>
                                                         <?php endforeach; ?>
                                                 </div>
+                                        <?php endif; ?>
+                                        <?php if ( ! empty( $item['stock_error'] ) ) : ?>
+                                                <div class="hsw-citems__oos hsw-citems__oos--m" role="alert"><?php echo esc_html( $item['stock_error'] ); ?></div>
                                         <?php endif; ?>
                                 </div>
                         </div>

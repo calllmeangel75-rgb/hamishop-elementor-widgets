@@ -491,6 +491,9 @@ class HSW_Widget_Cart_Summary extends HSW_Cart_Base {
                 $base_lbl_m = $this->with_count( $this->opt( 'base_label_m', __( 'قیمت کالاها ({count} عدد)', 'hamishop-elementor-widgets' ) ), $t['count'] );
                 $free_lbl   = $this->opt( 'free_label', __( 'رایگان', 'hamishop-elementor-widgets' ) );
                 $next_url   = ! empty( $s['next_url']['url'] ) ? (string) $s['next_url']['url'] : $this->checkout_url();
+                $stock_errs = ( ! $demo && class_exists( 'HSW_Cart_Actions' ) ) ? array_values( \HSW_Cart_Actions::cart_stock_errors() ) : array();
+                $stock_err  = ! empty( $stock_errs ) ? (string) $stock_errs[0] : '';
+                $stock_attr = '' !== $stock_err ? ' data-hsw-stock-error="' . esc_attr( $stock_err ) . '"' : '';
                 ?>
                 <section class="<?php echo esc_attr( $this->root_class( 'csummary', $extra ) ); ?>">
 
@@ -569,10 +572,13 @@ class HSW_Widget_Cart_Summary extends HSW_Cart_Base {
                                                 </div>
                                         </div>
 
-                                        <a class="hsw-csummary__cta" href="<?php echo esc_url( $next_url ); ?>">
+                                        <a class="hsw-csummary__cta" href="<?php echo esc_url( $next_url ); ?>"<?php echo $stock_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>>
                                                 <span><?php echo esc_html( $this->opt( 'cta_label', __( 'تکمیل سفارش و ثبت آدرس', 'hamishop-elementor-widgets' ) ) ); ?></span>
                                                 <?php echo HSW_Helpers::icon( 'arrow_back' ); ?>
                                         </a>
+                                        <?php if ( '' !== $stock_err ) : ?>
+                                                <p class="hsw-csummary__oos-note" role="alert"><?php echo esc_html( $stock_err ); ?></p>
+                                        <?php endif; ?>
 
                                         <?php $trust = ( isset( $s['trust'] ) && is_array( $s['trust'] ) ) ? $s['trust'] : array(); ?>
                                         <?php if ( ! empty( $trust ) ) : ?>
@@ -673,7 +679,7 @@ class HSW_Widget_Cart_Summary extends HSW_Cart_Base {
                                                         <span class="hsw-csummary__mbar-l"><?php echo esc_html( $this->opt( 'mbar_label', __( 'مبلغ کل پرداختی:', 'hamishop-elementor-widgets' ) ) ); ?></span>
                                                         <span class="hsw-csummary__mbar-v"><?php echo esc_html( $this->money( $t['total'] ) ); ?> <span class="hsw-c-cur"><?php echo esc_html( $cur ); ?></span></span>
                                                 </div>
-                                                <a class="hsw-csummary__mcta" href="<?php echo esc_url( $next_url ); ?>">
+                                                <a class="hsw-csummary__mcta" href="<?php echo esc_url( $next_url ); ?>"<?php echo $stock_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>>
                                                         <span><?php echo esc_html( $this->opt( 'mbar_cta', __( 'ثبت سفارش و ادامه', 'hamishop-elementor-widgets' ) ) ); ?></span>
                                                         <?php echo HSW_Helpers::icon( 'arrow_back' ); ?>
                                                 </a>

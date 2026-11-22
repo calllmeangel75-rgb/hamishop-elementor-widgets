@@ -255,7 +255,9 @@
 				root.classList.toggle('is-not-in-cart', cq <= 0);
 				root.setAttribute('data-hsw-in-cart', String(cq));
 				/* The input and the bin/minus state must follow the variation too. */
-				setQty(pid, cq > 0 ? cq : 1);
+				if (!root.classList.contains('hsw-ppurch--buy-inline')) {
+					setQty(pid, cq > 0 ? cq : 1);
+				}
 			}
 		});
 		document.dispatchEvent(new CustomEvent('hsw:variant', { detail: { product: pid, variation: variation, state: st } }));
@@ -608,9 +610,11 @@
 			var scopeD = delBtn.closest('.hsw-p');
 			var pidD   = scopeD ? (scopeD.getAttribute('data-hsw-product') || scopeD.getAttribute('data-hsw-variants')) : '';
 			if (pidD && D.qtyAjax && scopeD && !scopeD.classList.contains('is-not-in-cart')) {
-				pushQty(pidD, 0).then(function () {
-					setRootInCart(pidD, false);
-					setQty(pidD, 1);
+				pushQty(pidD, 0).then(function (data) {
+					if (data) {
+						setRootInCart(pidD, false);
+						setQty(pidD, 1);
+					}
 				});
 				return;
 			}
@@ -701,12 +705,27 @@
 
 	/* ---------- quantity ---------- */
 
-	/* First paint: mark every stepper that starts at 1. */
+	/* First paint: mark every stepper that starts at 1, and seed state().qty
+	   from server-rendered data-hsw-in-cart for simple products. */
 	document.addEventListener('DOMContentLoaded', function () {
 		document.querySelectorAll('.hsw-psticky__stepper, .hsw-ppurch__stepper').forEach(function (box) {
 			var val = box.querySelector('[data-hsw-qval]');
-			var n = val ? parseInt(String(val.value).replace(/[^0-9]/g, ''), 10) : 1;
+			var raw = val ? toLatin(val.value !== undefined ? val.value : val.textContent) : '';
+			var n = raw ? parseInt(raw, 10) : 1;
 			box.classList.toggle('is-min', !(n > 1));
+		});
+
+		document.querySelectorAll('.hsw-p[data-hsw-product]').forEach(function (root) {
+			var pid = root.getAttribute('data-hsw-product');
+			if (!pid || root.hasAttribute('data-hsw-variations')) { return; }
+			var st = state(pid);
+			var inCartQty = parseInt(root.getAttribute('data-hsw-in-cart') || '0', 10) || 0;
+			if (inCartQty > 0) {
+				st.cartQty = inCartQty;
+				if (!root.classList.contains('hsw-ppurch--buy-inline')) {
+					st.qty = inCartQty;
+				}
+			}
 		});
 
 		/* A simple product's picker starts unanswered: keep the buy button locked. */
@@ -742,7 +761,7 @@
 			r.querySelectorAll('.hsw-psticky__stepper, .hsw-ppurch__stepper').forEach(function (box) {
 				box.classList.toggle('is-min', st.qty <= 1);
 			});
-			if (!r.classList.contains('is-not-in-cart')) {
+			if (!r.classList.contains('is-not-in-cart') && !r.classList.contains('hsw-ppurch--buy-inline')) {
 				r.setAttribute('data-hsw-in-cart', String(st.qty));
 			}
 		});
@@ -758,7 +777,7 @@
 		var qty = raw === '' ? 1 : parseInt(raw, 10);
 		if (isNaN(qty) || qty < 1) { qty = 1; }
 		qty = setQty(pid, qty);
-		if (!scope.classList.contains('is-not-in-cart')) {
+		if (!scope.classList.contains('hsw-ppurch--buy-inline') && !scope.classList.contains('is-not-in-cart')) {
 			pushQty(pid, qty);
 		}
 	}
@@ -862,7 +881,10 @@
 		}
 
 		setRootInCart(pid, qty > 0, qty > 0 ? qty : 1);
-		setQty(pid, qty > 0 ? qty : 1);
+		var hasInline = !!document.querySelector('.hsw-ppurch--buy-inline[data-hsw-product="' + pid + '"]');
+		if (!hasInline) {
+			setQty(pid, qty > 0 ? qty : 1);
+		}
 	});
 
 	function pushQty(pid, qty) {
@@ -911,7 +933,12 @@
 		}).then(function (r) { return r.json(); }).then(function (res) {
 			if (!res || !res.success) {
 				var msg = res && res.data && res.data.message ? res.data.message : '';
-				if (msg && typeof toast === 'function') { toast(msg); }
+				if (msg && window.HSWFeedback && typeof window.HSWFeedback.toast === 'function') {
+					window.HSWFeedback.toast(msg, { tone: 'error' });
+				}
+				var fallbackQty = (res && res.data && typeof res.data.quantity === 'number') ? res.data.quantity : (st.cartQty || 0);
+				setRootInCart(pid, fallbackQty > 0, fallbackQty > 0 ? fallbackQty : 1);
+				setQty(pid, fallbackQty > 0 ? fallbackQty : 1);
 				return null;
 			}
 			applyFragments(res.data && res.data.fragments);
@@ -921,11 +948,11 @@
 				D.maxQty = res.data.max;
 			}
 			setRootInCart(pid, !!(res.data && res.data.in_cart), qty);
-			if (qty > 0) { setQty(pid, qty); }
+			setQty(pid, qty > 0 ? qty : 1);
 			return res.data;
 		}).catch(function (err) {
-			if (err && err.message === 'nonce' && typeof toast === 'function') {
-				toast('نشست شما منقضی شده است؛ صفحه را یک‌بار تازه کنید.');
+			if (err && err.message === 'nonce' && window.HSWFeedback && typeof window.HSWFeedback.toast === 'function') {
+				window.HSWFeedback.toast('نشست شما منقضی شده است؛ صفحه را یک‌بار تازه کنید.', { tone: 'error' });
 			}
 			return null;
 		});
@@ -1001,9 +1028,11 @@
 			 * WooCommerce adds the requested quantity to an existing line, so
 			 * the stepper, data-hsw-in-cart and the header badge stay identical.
 			 */
-			var newQty = inCart ? beforeQty + 1 : addQty;
+			var newQty = inCart ? beforeQty + addQty : addQty;
 			setRootInCart(pid, true, newQty);
-			setQty(pid, newQty);
+			if (!inline) {
+				setQty(pid, newQty);
+			}
 
 			applyFragments(res && res.fragments);
 		}).catch(function () {

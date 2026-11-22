@@ -132,34 +132,50 @@ class HSW_Cart_Drawer {
 		$html .= '<span>' . wp_kses_post( $subtotal ) . '</span>';
 		$html .= '</div>';
 
-		$html .= '<ul class="hsw-hd__cartitems">';
+		$html      .= '<ul class="hsw-hd__cartitems">';
+		$drawer_oos = '';
 
 		foreach ( $cart->get_cart() as $cart_key => $item ) {
-			$product = isset( $item['data'] ) ? $item['data'] : null;
+			$product_id   = isset( $item['product_id'] ) ? (int) $item['product_id'] : 0;
+			$variation_id = isset( $item['variation_id'] ) ? (int) $item['variation_id'] : 0;
+			$target_id    = $variation_id ? $variation_id : $product_id;
+
+			if ( $target_id > 0 && function_exists( 'clean_post_cache' ) ) {
+				clean_post_cache( $target_id );
+			}
+			$product = ( $target_id > 0 && function_exists( 'wc_get_product' ) ) ? wc_get_product( $target_id ) : null;
 			if ( ! $product instanceof WC_Product ) {
-				$product = wc_get_product( isset( $item['product_id'] ) ? $item['product_id'] : 0 );
+				$product = isset( $item['data'] ) ? $item['data'] : null;
 			}
 			if ( ! $product instanceof WC_Product ) {
 				continue;
 			}
 
-			$product_id   = isset( $item['product_id'] ) ? (int) $item['product_id'] : (int) $product->get_id();
-			$variation_id = isset( $item['variation_id'] ) ? (int) $item['variation_id'] : 0;
+			$product_id   = $product_id ? $product_id : (int) $product->get_id();
 			$qty          = max( 1, isset( $item['quantity'] ) ? (int) $item['quantity'] : 1 );
 			$permalink    = $product->is_visible() ? $product->get_permalink() : $args['cart_url'];
+			$in_stock     = $product->is_in_stock() || $product->backorders_allowed();
 			$meta         = '';
+
+			if ( ! $in_stock && '' === $drawer_oos ) {
+				/* translators: %s: product name */
+				$drawer_oos = sprintf( __( '«%s» در حال حاضر موجود نیست؛ برای ادامهٔ خرید آن را از سبد حذف کنید.', 'hamishop-elementor-widgets' ), $product->get_name() );
+			}
 
 			if ( function_exists( 'wc_get_formatted_cart_item_data' ) ) {
 				$meta = wp_strip_all_tags( (string) wc_get_formatted_cart_item_data( $item, true ) );
 				$meta = trim( preg_replace( '/\s+/u', ' ', $meta ) );
 			}
 
-			$html .= '<li class="hsw-hd__cartitem" data-hsw-cart-line data-product-id="' . esc_attr( $product_id ) . '" data-variation-id="' . esc_attr( $variation_id ) . '" data-qty="' . esc_attr( $qty ) . '">';
+			$html .= '<li class="hsw-hd__cartitem' . ( ! $in_stock ? ' is-oos' : '' ) . '" data-hsw-cart-line data-product-id="' . esc_attr( $product_id ) . '" data-variation-id="' . esc_attr( $variation_id ) . '" data-qty="' . esc_attr( $qty ) . '">';
 			$html .= '<a class="hsw-hd__cartthumb" href="' . esc_url( $permalink ) . '" tabindex="-1" aria-hidden="true">' . $product->get_image( 'woocommerce_thumbnail', array( 'loading' => 'lazy', 'alt' => $product->get_name() ) ) . '</a>';
 			$html .= '<div class="hsw-hd__cartinfo">';
 			$html .= '<a class="hsw-hd__cartname" href="' . esc_url( $permalink ) . '">' . esc_html( $product->get_name() ) . '</a>';
 			if ( '' !== $meta ) {
 				$html .= '<span class="hsw-hd__cartmeta">' . esc_html( $meta ) . '</span>';
+			}
+			if ( ! $in_stock ) {
+				$html .= '<span class="hsw-hd__cartoos" role="alert">' . esc_html__( 'این محصول در حال حاضر موجود نیست', 'hamishop-elementor-widgets' ) . '</span>';
 			}
 			$html .= '<div class="hsw-hd__cartrow">';
 			$html .= '<div class="hsw-hd__cartqty" role="group" aria-label="' . esc_attr__( 'تعداد', 'hamishop-elementor-widgets' ) . '">';
@@ -179,7 +195,8 @@ class HSW_Cart_Drawer {
 
 		$html .= '<div class="hsw-hd__cartfoot">';
 		$html .= '<div class="hsw-hd__carttotalrow"><span>' . esc_html( $args['total_text'] ) . '</span><strong>' . wp_kses_post( $subtotal ) . '</strong></div>';
-		$html .= '<a class="hsw-hd__cartcheckout" href="' . esc_url( $args['checkout_url'] ) . '">' . HSW_Helpers::icon( 'lock' ) . '<span>' . esc_html( $args['checkout_text'] ) . '</span>' . HSW_Helpers::icon( 'arrow_left_alt' ) . '</a>';
+		$oos_attr = '' !== $drawer_oos ? ' data-hsw-cart-oos="' . esc_attr( $drawer_oos ) . '"' : '';
+		$html .= '<a class="hsw-hd__cartcheckout" href="' . esc_url( $args['checkout_url'] ) . '"' . $oos_attr . '>' . HSW_Helpers::icon( 'lock' ) . '<span>' . esc_html( $args['checkout_text'] ) . '</span>' . HSW_Helpers::icon( 'arrow_left_alt' ) . '</a>';
 		$html .= '<a class="hsw-hd__cartview" href="' . esc_url( $args['cart_url'] ) . '">' . HSW_Helpers::icon( 'shopping_cart' ) . '<span>' . esc_html( $args['view_cart_text'] ) . '</span></a>';
 		$html .= '<span class="hsw-hd__cartsecure">' . HSW_Helpers::icon( 'verified_user' ) . '<span>' . esc_html( $args['secure_text'] ) . '</span></span>';
 		$html .= '</div>';

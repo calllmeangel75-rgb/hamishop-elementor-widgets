@@ -992,6 +992,16 @@
 					node.outerHTML = markup;
 				});
 			});
+
+			if (drawer.classList.contains('is-open')) {
+				var oosBtn = drawer.querySelector('[data-hsw-cart-oos]');
+				if (oosBtn && window.HSWFeedback && typeof window.HSWFeedback.toast === 'function') {
+					var oosMsg = oosBtn.getAttribute('data-hsw-cart-oos');
+					if (oosMsg) {
+						window.HSWFeedback.toast(oosMsg, { tone: 'error' });
+					}
+				}
+			}
 		}
 
 		function refreshCart() {
@@ -1294,6 +1304,16 @@
 						0,
 						'close'
 					);
+					return;
+				}
+
+				var checkoutButton = event.target.closest ? event.target.closest('[data-hsw-cart-oos]') : null;
+				if (checkoutButton) {
+					var oosText = checkoutButton.getAttribute('data-hsw-cart-oos');
+					if (oosText) {
+						event.preventDefault();
+						showCartError(oosText);
+					}
 				}
 			});
 

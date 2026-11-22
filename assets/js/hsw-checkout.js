@@ -419,10 +419,30 @@
  * to the pay step; otherwise we bring the form into view and point at the
  * empty fields.
  */
+document.addEventListener( 'DOMContentLoaded', function () {
+	if ( isEditor ) { return; }
+	var stockBtn = document.querySelector( '.hsw-k-cta[data-hsw-stock-error]' );
+	if ( stockBtn && window.HSWFeedback && typeof window.HSWFeedback.toast === 'function' ) {
+		var stockMsg = stockBtn.getAttribute( 'data-hsw-stock-error' );
+		if ( stockMsg ) {
+			window.HSWFeedback.toast( stockMsg, { tone: 'error' } );
+		}
+	}
+} );
+
 document.addEventListener( 'click', function ( event ) {
 	var cta = event.target.closest( '.hsw-k-cta' );
 	if ( ! cta ) { return; }
 	if ( document.body.classList.contains( 'elementor-editor-active' ) ) { return; }
+
+	var stockErr = cta.getAttribute( 'data-hsw-stock-error' );
+	if ( stockErr ) {
+		event.preventDefault();
+		if ( window.HSWFeedback && typeof window.HSWFeedback.toast === 'function' ) {
+			window.HSWFeedback.toast( stockErr, { tone: 'error' } );
+		}
+		return;
+	}
 
 	/*
 	 * A rate change is still being saved. Navigating now lands on a page the
@@ -520,19 +540,35 @@ document.addEventListener( 'click', function ( event ) {
 		}
 	}
 
-	function continueToPayment() {
+	function proceedAfterStock() {
 		if ( hasPay && payUrl && ! isCurrentPage( payUrl ) ) { window.location.href = payUrl; return; }
 		placeOrder();
 	}
 
+	function continueToPayment() {
+		if ( ! window.fetch ) {
+			proceedAfterStock();
+			return;
+		}
+		window.fetch( '/?wc-ajax=hsw_check_cart_stock', { credentials: 'same-origin' } )
+			.then( function ( r ) { return r.json(); } )
+			.then( function ( json ) {
+				if ( json && json.success === false ) {
+					var msg = ( json.data && json.data.message ) ? json.data.message : 'یکی از محصولات سبد خرید در حال حاضر موجود نیست.';
+					cta.setAttribute( 'data-hsw-stock-error', msg );
+					if ( window.HSWFeedback && typeof window.HSWFeedback.toast === 'function' ) {
+						window.HSWFeedback.toast( msg, { tone: 'error' } );
+					}
+					return;
+				}
+				proceedAfterStock();
+			} )
+			.catch( function () {
+				proceedAfterStock();
+			} );
+	}
+
 	if ( has && ! open ) {
-		/*
-		 * Address already saved: follow the link straight away — but only when it
-		 * actually goes somewhere else. A «لینک مرحله بعد» pointing at this same
-		 * page used to return here and let the browser reload the checkout, which
-		 * is exactly the "button goes back to itself" report.
-		 */
-		if ( hasPay && ! isCurrentPage( payUrl ) ) { return; }
 		event.preventDefault();
 		continueToPayment();
 		return;
