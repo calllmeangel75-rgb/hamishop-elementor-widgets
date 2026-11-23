@@ -3027,11 +3027,11 @@ msgstr ""
 msgid "برچسب‌های کارت"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-gallery.php:293
+#: widgets/class-hsw-widget-product-gallery.php:295
 msgid "بزرگنمایی تصویر"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-gallery.php:298
+#: widgets/class-hsw-widget-product-gallery.php:300
 msgid "بزرگ‌نمایی تصویر"
 msgstr ""
 
@@ -3083,7 +3083,7 @@ msgid "بعد از پرداخت (و بازگشت از درگاه)، مشتری �
 msgstr ""
 
 #: widgets/class-hsw-widget-blog-grid.php:228
-#: widgets/class-hsw-widget-product-related.php:262
+#: widgets/class-hsw-widget-product-related.php:279
 msgid "بعدی"
 msgstr ""
 
@@ -3255,7 +3255,7 @@ msgstr ""
 #: includes/class-hsw-widget-base.php:518
 #: widgets/class-hsw-widget-archive-grid.php:512
 #: widgets/class-hsw-widget-archive-grid.php:512
-#: widgets/class-hsw-widget-product-gallery.php:284
+#: widgets/class-hsw-widget-product-gallery.php:286
 msgid "تا"
 msgstr ""
 
@@ -3614,8 +3614,8 @@ msgstr ""
 #: includes/class-hsw-widget-base.php:864
 #: includes/class-hsw-widget-base.php:3195
 #: widgets/class-hsw-widget-archive-grid.php:512
-#: widgets/class-hsw-widget-product-gallery.php:284
-#: widgets/class-hsw-widget-product-related.php:250
+#: widgets/class-hsw-widget-product-gallery.php:286
+#: widgets/class-hsw-widget-product-related.php:267
 msgid "تخفیف"
 msgstr ""
 
@@ -3750,11 +3750,11 @@ msgstr ""
 msgid "تصادفی"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-gallery.php:330
+#: widgets/class-hsw-widget-product-gallery.php:352
 msgid "تصاویر بعدی"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-gallery.php:331
+#: widgets/class-hsw-widget-product-gallery.php:353
 msgid "تصاویر قبلی"
 msgstr ""
 
@@ -10110,7 +10110,7 @@ msgid "قبل از متن"
 msgstr ""
 
 #: widgets/class-hsw-widget-blog-grid.php:227
-#: widgets/class-hsw-widget-product-related.php:263
+#: widgets/class-hsw-widget-product-related.php:280
 msgid "قبلی"
 msgstr ""
 
@@ -11733,7 +11733,7 @@ msgstr ""
 #: widgets/class-hsw-widget-archive-grid.php:575
 #: widgets/class-hsw-widget-archive-grid.php:575
 #: widgets/class-hsw-widget-archive-grid.php:578
-#: widgets/class-hsw-widget-product-related.php:255
+#: widgets/class-hsw-widget-product-related.php:272
 msgid "مشاهده محصول"
 msgstr ""
 

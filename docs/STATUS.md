@@ -7,19 +7,19 @@
 
 | مورد | مقدار |
 |---|---|
-| نسخه | **1.11.306** |
-| تاریخ | 2026-11-22 |
+| نسخه | **1.11.307** |
+| تاریخ | 2026-11-23 |
 | کامیت | `pending` |
-| تگ | `v1.11.306` |
-| ریلیز | <https://github.com/calllmeangel75-rgb/hamishop-elementor-widgets/releases/tag/v1.11.306> |
-| ZIP | `release-downloads/hamishop-elementor-widgets-1.11.306.zip` |
-| SHA-256 | `048673773265c3daf2f1ad19230dbf5cb01c6a50e3aa2734013b96e9513f03e4` |
+| تگ | `v1.11.307` |
+| ریلیز | <https://github.com/calllmeangel75-rgb/hamishop-elementor-widgets/releases/tag/v1.11.307> |
+| ZIP | `release-downloads/hamishop-elementor-widgets-1.11.307.zip` |
+| SHA-256 | `96879f6b2325ec556a412dd69b1d70d8d4fc8a9a5725f063279ce41be9dd683c` |
 | تعداد ویجت | **۶۳** (۱۶ اصلی + ۴۷ بخش مستقل) |
 | CI | main و tag سبز |
 
 SHA فایل commit‌شده و فایل دانلودشده از URL ریلیز یکسان است (`cmp`).
 
-## تغییرات از 1.11.279 تا 1.11.306
+## تغییرات از 1.11.279 تا 1.11.307
 
 - **1.11.279:** throttle تأیید ایمیل قبل از مقایسهٔ ایمیل.
 - **1.11.280:** گاتر loop برای Wonder Deals / Popular / Best Sellers.
@@ -49,12 +49,13 @@ SHA فایل commit‌شده و فایل دانلودشده از URL ریلیز 
 - **1.11.304:** خالی‌شدن سبد خرید در مسیر پرداخت مجدد سفارش در انتظار (`pay_awaiting_order`) و محدودشدن فاکتور و برچسب پستی به نقش‌های دارای دسترسی مدیریت سفارش‌ها (`edit_shop_orders` / `manage_woocommerce`).
 - **1.11.305:** رفع بیرون‌زدن دکمهٔ «خرید آنلاین» در دسکتاپ پس از افزودن به سبد در حالت «کنار دکمهٔ خرید» (`buy_mode = inline`) و رفع قفل‌شدن کالای ناموجودشده داخل سبد خرید هنگام حذف یا کاهش تعداد.
 - **1.11.306:** اخطار لایو ناموجودشدن کالا در سبد کشویی، صفحهٔ `/cart/` و صفحهٔ `/checkout/` همراه با برچسب قرمز روی ردیف کالا و جلوگیری زنده (`/?wc-ajax=hsw_check_cart_stock`) از رفتن به مرحلهٔ بعد تا زمان حذف کالای ناموجود.
+- **1.11.307:** تجهیز تصویر اصلی گالری محصول (`.hsw-pgal__img`) و محصولات مرتبط به `srcset`، `sizes` واکنش‌گرا و `width`/`height` صریح برای حذف هشدار `Improve image delivery` لایت‌هاوس در موبایل و دسکتاپ، استفاده از سایز `woocommerce_gallery_thumbnail` برای بندانگشتی‌ها، پاک‌سازی خودکار `srcset` هنگام تغییر بندانگشتی/واریانت در `hsw-product.js`، و رفع هشدارهای Accessibility لایت‌هاوس در صفحهٔ محصول (`role="main"`، ترتیب هدینگ‌ها و حذف `alt` تکراری).
 
 ## وضعیت تست
 
 | مورد | وضعیت |
 |---|---|
-| CI main/tag روی 1.11.306 | ✅ آمادهٔ پوش |
+| CI main/tag روی 1.11.307 | ✅ آمادهٔ پوش |
 | `php tools/ci-checks.php` | ✅ ۳۰ چک (۳۰ از ۳۰ پاس) |
 | `tests/qa/product-attribute-keys-wp.php` | ✅ ۱۰ چک (استیجینگ محلی) |
 | `register_controls()` همهٔ کلاس‌های ویجت | ✅ بدون خطا |

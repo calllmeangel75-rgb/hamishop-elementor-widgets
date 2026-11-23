@@ -227,7 +227,11 @@
 				if (img) {
 					var main = img.getAttribute('data-hsw-main') || '';
 					var next = variation.image || main;
-					if (next && img.getAttribute('src') !== next) { img.src = next; }
+					if (next && img.getAttribute('src') !== next) {
+						img.removeAttribute('srcset');
+						img.removeAttribute('sizes');
+						img.src = next;
+					}
 					/*
 					 * Remember what is on screen now: the next variation without a
 					 * photo falls back to this image, so «نارنجی/۱TB → نارنجی/۵۱۲»
@@ -501,6 +505,8 @@
 			var img = gal && gal.querySelector('.hsw-pgal__img');
 			gal.querySelectorAll('.hsw-pgal__thumb, .hsw-pgal__dot').forEach(function (b) { b.classList.toggle('is-active', b === thumb); });
 			if (img && src) {
+				img.removeAttribute('srcset');
+				img.removeAttribute('sizes');
 				img.src = src;
 				/* The visitor's own choice is what a photo-less variation returns to. */
 				img.setAttribute('data-hsw-main', src);
@@ -518,7 +524,7 @@
 			var scope = zoomBtn.closest('.hsw-p');
 			var gal   = scope && scope.querySelector('.hsw-pgal');
 			var main  = scope && scope.querySelector('.hsw-pgal__img');
-			var src   = main ? (main.currentSrc || main.src) : '';
+			var src   = main ? (main.getAttribute('data-hsw-main') || main.getAttribute('src') || main.currentSrc || main.src) : '';
 			var list  = [];
 			try {
 				list = JSON.parse(gal ? (gal.getAttribute('data-hsw-images') || '[]') : '[]');

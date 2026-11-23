@@ -374,7 +374,7 @@ class HSW_Widget_Product_Features extends HSW_Product_Base {
                         <?php endif; ?>
                         <?php if ( ! empty( $mob ) ) : ?>
                         <div class="hsw-m">
-                                <h3 class="hsw-pfeat__mtitle"><?php echo esc_html( $mob_title ); ?></h3>
+                                <h2 class="hsw-pfeat__mtitle"><?php echo esc_html( $mob_title ); ?></h2>
                                 <div class="hsw-pfeat__grid">
                                         <?php foreach ( $mob as $item ) : ?>
                                                 <div class="hsw-pfeat__cell">

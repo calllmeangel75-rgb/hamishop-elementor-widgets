@@ -304,9 +304,10 @@ class HSW_Widget_Product_Page extends HSW_Product_Base {
          * Render the full product page.
          */
         protected function render() {
-                $root = $this->root_class( 'cpage', 'hsw-cp hsw-cp--product' );
+                $root       = $this->root_class( 'cpage', 'hsw-cp hsw-cp--product' );
+                $main_attrs = $this->is_demo() ? '' : ' id="content" role="main" tabindex="-1"';
 
-                echo '<div class="' . esc_attr( $root ) . '">';
+                echo '<div class="' . esc_attr( $root ) . '"' . $main_attrs . '>';
 
                 /*
                  * WooCommerce notices belong to the product page. The custom

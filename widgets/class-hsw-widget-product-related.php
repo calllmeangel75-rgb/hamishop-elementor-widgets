@@ -233,16 +233,33 @@ class HSW_Widget_Product_Related extends HSW_Product_Base {
 				<div class="hsw-prel__track" data-hsw-track>
 					<?php foreach ( $products as $p ) : ?>
 						<?php
-						$pid   = $p->get_id();
-						$link  = get_permalink( $pid );
-						$img   = get_the_post_thumbnail_url( $pid, 'woocommerce_thumbnail' );
+						$pid      = $p->get_id();
+						$link     = get_permalink( $pid );
+						$thumb_id = $p->get_image_id();
+						$img_html = $thumb_id ? wp_get_attachment_image(
+							$thumb_id,
+							'woocommerce_thumbnail',
+							false,
+							array(
+								'alt'      => '',
+								'sizes'    => '(max-width: 767px) 42vw, 220px',
+								'loading'  => 'lazy',
+								'decoding' => 'async',
+							)
+						) : '';
+						if ( ! $img_html ) {
+							$img = get_the_post_thumbnail_url( $pid, 'woocommerce_thumbnail' );
+							if ( $img ) {
+								$img_html = '<img src="' . esc_url( $img ) . '" alt="" width="300" height="300" loading="lazy" decoding="async">';
+							}
+						}
 						$price = HSW_Helpers::price_html_fa( $p->get_price_html() );
 						$sale  = $p->is_on_sale();
 						?>
 						<article class="hsw-prel__card">
-							<a class="hsw-prel__media" href="<?php echo esc_url( $link ); ?>">
-								<?php if ( $img ) : ?>
-									<img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( $p->get_name() ); ?>" loading="lazy" decoding="async">
+							<a class="hsw-prel__media" href="<?php echo esc_url( $link ); ?>" tabindex="-1" aria-hidden="true">
+								<?php if ( $img_html ) : ?>
+									<?php echo $img_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image markup. ?>
 								<?php else : ?>
 									<span class="hsw-prel__ph"><?php echo HSW_Helpers::icon( 'image' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								<?php endif; ?>
@@ -252,7 +269,7 @@ class HSW_Widget_Product_Related extends HSW_Product_Base {
 							</a>
 							<a class="hsw-prel__name" href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $p->get_name() ); ?></a>
 							<div class="hsw-prel__price"><?php echo wp_kses_post( $price ); ?></div>
-							<a class="hsw-prel__cta" href="<?php echo esc_url( $link ); ?>"><?php esc_html_e( 'مشاهده محصول', 'hamishop-elementor-widgets' ); ?></a>
+							<a class="hsw-prel__cta" href="<?php echo esc_url( $link ); ?>" tabindex="-1" aria-hidden="true"><?php esc_html_e( 'مشاهده محصول', 'hamishop-elementor-widgets' ); ?></a>
 						</article>
 					<?php endforeach; ?>
 				</div>

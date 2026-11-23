@@ -6,6 +6,12 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.307] - 2026-11-23
+
+### Performance & Accessibility
+- **Product gallery main image (`hsw-pgal__img`) now emits responsive `srcset`, `sizes`, and explicit `width`/`height`.** Previously printed as a bare `<img src>` tag, causing mobile and 1x desktop viewports to download the full `woocommerce_single` (600w) asset for a ~309px box and triggering Lighthouse's `Improve image delivery` and `Image elements do not have explicit width and height` diagnostics. It now goes through `wp_get_attachment_image()` with `sizes="(max-width: 480px) 170px, 300px"`, gallery thumbnails request `woocommerce_gallery_thumbnail` (`100x100`), and `hsw-product.js` clears `srcset`/`sizes` on thumbnail or variation image swaps while reading `data-hsw-main` for the zoom lightbox.
+- **Product page Lighthouse accessibility & landmark fixes.** Added `id="content" role="main" tabindex="-1"` on the composite product page wrapper (`HSW_Widget_Product_Page`), changed mobile `.hsw-ptitle__h2` from `<h2 role="heading" aria-level="1">` to `<div role="heading" aria-level="1">`, changed mobile `.hsw-pfeat__mtitle` from `<h3>` to `<h2>` for sequential heading order, and removed redundant `alt` text on `.hsw-hd__logoimg` and `.hsw-prel__media` cards.
+
 ## [1.11.306] - 2026-11-22
 
 ### Fixed

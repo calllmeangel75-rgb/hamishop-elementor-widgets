@@ -266,7 +266,7 @@ abstract class HSW_Header_Base extends HSW_Widget_Base {
 					 * card uses for its first image.
 					 */
 					'class'         => 'hsw-hd__logoimg skip-lazy',
-					'alt'           => $aria_name,
+					'alt'           => '',
 					'sizes'         => $logo_sizes,
 					'loading'       => 'eager',
 					'data-no-lazy'  => '1',
@@ -275,7 +275,7 @@ abstract class HSW_Header_Base extends HSW_Widget_Base {
 			);
 		}
 		if ( ! $logo && ! empty( $s['logo']['url'] ) ) {
-			$logo = '<img class="hsw-hd__logoimg skip-lazy" src="' . esc_url( $s['logo']['url'] ) . '" alt="' . esc_attr( $aria_name ) . '" loading="eager" fetchpriority="high" data-no-lazy="1" decoding="async">';
+			$logo = '<img class="hsw-hd__logoimg skip-lazy" src="' . esc_url( $s['logo']['url'] ) . '" alt="" width="150" height="150" loading="eager" fetchpriority="high" data-no-lazy="1" decoding="async">';
 		}
 
 		$shine        = isset( $s['logo_shine'] ) && 'yes' === $s['logo_shine'];
