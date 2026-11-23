@@ -575,7 +575,7 @@ msgstr ""
 #: widgets/class-hsw-widget-archive-grid.php:140
 #: widgets/class-hsw-widget-header-gc.php:249
 #: widgets/class-hsw-widget-product-accordions.php:127
-#: widgets/class-hsw-widget-product-features.php:182
+#: widgets/class-hsw-widget-product-features.php:196
 #: widgets/class-hsw-widget-product-purchase.php:130
 #: widgets/class-hsw-widget-product-trust.php:89
 msgid "آیکون"
@@ -965,7 +965,7 @@ msgstr ""
 #: widgets/class-hsw-widget-post-page.php:282
 #: widgets/class-hsw-widget-product-accordions.php:175
 #: widgets/class-hsw-widget-product-breadcrumb.php:77
-#: widgets/class-hsw-widget-product-features.php:221
+#: widgets/class-hsw-widget-product-features.php:235
 #: widgets/class-hsw-widget-product-gallery.php:126
 #: widgets/class-hsw-widget-product-purchase.php:190
 #: widgets/class-hsw-widget-product-sticky.php:80
@@ -2638,7 +2638,7 @@ msgid "برو به سبد خرید"
 msgstr ""
 
 #: widgets/class-hsw-widget-archive-header.php:124
-#: widgets/class-hsw-widget-product-features.php:191
+#: widgets/class-hsw-widget-product-features.php:205
 msgid "برچسب"
 msgstr ""
 
@@ -4221,6 +4221,10 @@ msgstr ""
 msgid "توضیحات مربوط به نحوه تحویل، کد ورودی ساختمان، زنگ واحد و هماهنگی با راننده..."
 msgstr ""
 
+#: widgets/class-hsw-widget-product-features.php:95
+msgid "توضیحات کوتاه محصول (متن معمولی)"
+msgstr ""
+
 #: includes/class-hsw-palette.php:76
 msgid "توضیحات، متادیتا"
 msgstr ""
@@ -4900,6 +4904,10 @@ msgstr ""
 msgid "حالت ناموجود"
 msgstr ""
 
+#: widgets/class-hsw-widget-product-features.php:90
+msgid "حالت نمایش"
+msgstr ""
+
 #: includes/class-hsw-widget-base.php:1684
 msgid "حالت نوار موجودی"
 msgstr ""
@@ -5009,7 +5017,7 @@ msgstr ""
 msgid "حداکثر تعداد بندانگشت‌ها (دسکتاپ)"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:124
+#: widgets/class-hsw-widget-product-features.php:138
 msgid "حداکثر تعداد ردیف"
 msgstr ""
 
@@ -5624,7 +5632,7 @@ msgstr ""
 msgid "خودکار فشرده می‌شود. لینک عکس ممکن است عمومی باشد؛ اطلاعات حساس نفرستید."
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:112
+#: widgets/class-hsw-widget-product-features.php:126
 msgid "خودکار — مشخصات محصول + توضیح کوتاه"
 msgstr ""
 
@@ -5726,7 +5734,7 @@ msgstr ""
 msgid "در حالت خودکار چند صفت (ویژگی) فروشگاه به‌عنوان باکس فیلتر ساخته شود."
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:117
+#: widgets/class-hsw-widget-product-features.php:131
 msgid "در حالت خودکار، ابتدا ویژگی‌های ووکامرس و سپس جدول یا خطوط توضیح کوتاه خوانده می‌شوند؛ ردیف‌های تکراری حذف می‌شوند. در حالت دستی فقط فهرست‌های زیر استفاده می‌شوند."
 msgstr ""
 
@@ -6017,7 +6025,7 @@ msgstr ""
 msgid "دسکتاپ"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:138
+#: widgets/class-hsw-widget-product-features.php:152
 msgid "دسکتاپ: استفاده خودکار از داده محصول"
 msgstr ""
 
@@ -6815,7 +6823,7 @@ msgstr ""
 #: widgets/class-hsw-widget-archive-grid.php:274
 #: widgets/class-hsw-widget-archive-guide.php:134
 #: widgets/class-hsw-widget-header-gc.php:500
-#: widgets/class-hsw-widget-product-features.php:250
+#: widgets/class-hsw-widget-product-features.php:264
 msgid "رنگ آیکون"
 msgstr ""
 
@@ -7738,11 +7746,11 @@ msgstr ""
 msgid "روشن"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:171
+#: widgets/class-hsw-widget-product-features.php:185
 msgid "روشن (پیش‌فرض): ردیف‌ها از منبع انتخاب‌شده با آیکون tune خوانده می‌شوند. اگر خاموش باشد یا داده‌ای پیدا نشود، از گرید دستی زیر استفاده می‌شود."
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:139
+#: widgets/class-hsw-widget-product-features.php:153
 msgid "روشن (پیش‌فرض): ردیف‌ها از منبع انتخاب‌شده خوانده می‌شوند. اگر خاموش باشد یا داده‌ای پیدا نشود، از فهرست دستی زیر استفاده می‌شود."
 msgstr ""
 
@@ -9193,7 +9201,7 @@ msgstr ""
 msgid "عنوان داخل توضیحات"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:90
+#: widgets/class-hsw-widget-product-features.php:104
 msgid "عنوان دسکتاپ"
 msgstr ""
 
@@ -9255,7 +9263,7 @@ msgstr ""
 msgid "عنوان منوی حساب"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:99
+#: widgets/class-hsw-widget-product-features.php:113
 msgid "عنوان موبایل"
 msgstr ""
 
@@ -9814,7 +9822,7 @@ msgstr ""
 msgid "فقط توضیحات خود دسته‌بندی"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:114
+#: widgets/class-hsw-widget-product-features.php:128
 msgid "فقط جدول/متن توضیح کوتاه"
 msgstr ""
 
@@ -9839,7 +9847,7 @@ msgstr ""
 msgid "فقط صفحه‌های نبود را می‌سازد. اگر صفحه‌ای با نام دیگری دارید، از تنظیمات ووکامرس ← تسویه حساب ← «مسیر خرید (حامی)» انتخابش کنید."
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:115
+#: widgets/class-hsw-widget-product-features.php:129
 msgid "فقط فهرست دستی"
 msgstr ""
 
@@ -9892,7 +9900,7 @@ msgstr ""
 msgid "فقط ویجت‌های اصلی"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:113
+#: widgets/class-hsw-widget-product-features.php:127
 msgid "فقط ویژگی‌های ووکامرس (Attributes)"
 msgstr ""
 
@@ -9934,7 +9942,7 @@ msgstr ""
 msgid "فهرست مطالب مقاله"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:159
+#: widgets/class-hsw-widget-product-features.php:173
 msgid "فهرست ویژگی‌های دسکتاپ"
 msgstr ""
 
@@ -10306,6 +10314,10 @@ msgstr ""
 msgid "لنگر سرفصل‌ها"
 msgstr ""
 
+#: widgets/class-hsw-widget-product-features.php:323
+msgid "لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است."
+msgstr ""
+
 #: includes/class-hsw-widget-manager.php:197
 msgid "لوپ محصولات"
 msgstr ""
@@ -10341,6 +10353,10 @@ msgstr ""
 
 #: includes/class-hsw-branding.php:441
 msgid "لوگویی انتخاب نشده است"
+msgstr ""
+
+#: widgets/class-hsw-widget-product-features.php:94
+msgid "لیست تیک‌دار ویژگی‌ها (پیش‌فرض)"
 msgstr ""
 
 #: includes/class-hsw-account.php:2736
@@ -11142,7 +11158,7 @@ msgid "متن ویرایش موبایل"
 msgstr ""
 
 #: includes/trait-hsw-product-page-style-parts-2.php:125
-#: widgets/class-hsw-widget-product-features.php:150
+#: widgets/class-hsw-widget-product-features.php:164
 msgid "متن ویژگی"
 msgstr ""
 
@@ -11874,7 +11890,7 @@ msgid "مقاله‌ای برای نمایش پیدا نشد."
 msgstr ""
 
 #: includes/trait-hsw-product-page-style-parts-2.php:102
-#: widgets/class-hsw-widget-product-features.php:199
+#: widgets/class-hsw-widget-product-features.php:213
 msgid "مقدار"
 msgstr ""
 
@@ -11944,7 +11960,7 @@ msgstr ""
 msgid "منبع و کارت محصولات"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:108
+#: widgets/class-hsw-widget-product-features.php:122
 msgid "منبع ویژگی‌ها"
 msgstr ""
 
@@ -12020,7 +12036,7 @@ msgstr ""
 msgid "موبایل: «{percent}٪ تخفیف» به‌صورت خودکار نشان داده می‌شود."
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:170
+#: widgets/class-hsw-widget-product-features.php:184
 msgid "موبایل: استفاده خودکار از داده محصول"
 msgstr ""
 
@@ -12161,6 +12177,10 @@ msgstr ""
 
 #: widgets/class-hsw-widget-header-minimal.php:218
 msgid "میزان بلور شیشه"
+msgstr ""
+
+#: widgets/class-hsw-widget-product-features.php:97
+msgid "می‌توانید این بخش را به‌صورت لیست تیک‌دار ویژگی‌ها یا به‌صورت متن معمولی توضیحات کوتاه محصول نمایش دهید."
 msgstr ""
 
 #: widgets/class-hsw-widget-archive-grid.php:170
@@ -13669,13 +13689,15 @@ msgstr ""
 msgid "ویژگی‌های شاخص محصول (HamiShop)"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:92
-#: widgets/class-hsw-widget-product-features.php:359
+#: widgets/class-hsw-widget-product-features.php:106
+#: widgets/class-hsw-widget-product-features.php:314
+#: widgets/class-hsw-widget-product-features.php:412
 msgid "ویژگی‌های شاخص کالا:"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:101
-#: widgets/class-hsw-widget-product-features.php:360
+#: widgets/class-hsw-widget-product-features.php:115
+#: widgets/class-hsw-widget-product-features.php:315
+#: widgets/class-hsw-widget-product-features.php:413
 #: widgets/class-hsw-widget-product-page.php:278
 msgid "ویژگی‌های کلیدی"
 msgstr ""
@@ -14261,7 +14283,7 @@ msgstr ""
 msgid "پس‌زمینه قاب"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:241
+#: widgets/class-hsw-widget-product-features.php:255
 msgid "پس‌زمینه قاب آیکون"
 msgstr ""
 
@@ -15765,11 +15787,11 @@ msgstr ""
 msgid "گرید محصولات آرشیو (HamiShop)"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:234
+#: widgets/class-hsw-widget-product-features.php:248
 msgid "گرید موبایل"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:208
+#: widgets/class-hsw-widget-product-features.php:222
 msgid "گرید ویژگی‌های موبایل"
 msgstr ""
 
@@ -15941,7 +15963,7 @@ msgstr ""
 msgid "۰ = ویجت پنهان می‌شود. مبلغ با محاسبه خودکار از سبد جایگزین می‌شود."
 msgstr ""
 
-#: widgets/class-hsw-widget-product-features.php:130
+#: widgets/class-hsw-widget-product-features.php:144
 msgid "۰ یعنی همهٔ ردیف‌ها نمایش داده شوند. برای فهرست‌های طولانی می‌توانید مثلاً ۱۲ بگذارید."
 msgstr ""
 

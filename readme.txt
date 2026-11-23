@@ -4,7 +4,7 @@ Tags: elementor, woocommerce, widgets, product loop, rtl, persian
 Requires at least: 6.0
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 1.11.307
+Stable tag: 1.11.308
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,9 @@ HamiShop مجموعه‌ای از ویجت‌های المنتور است که �
 نه. ویجت‌ها، تنظیمات صفحه‌ها و پالت رنگی جای دیگری ذخیره می‌شوند و آپدیت فقط کد را عوض می‌کند. پاک‌سازی کش‌ها در پس‌زمینه و مرحله‌ای انجام می‌شود.
 
 == Changelog ==
+
+= 1.11.308 =
+* بخش ویژگی‌های کلیدی در ویجت جامع صفحهٔ محصول و ویجت ویژگی‌های شاخص محصول: افزودن گزینهٔ «حالت نمایش» (`display_mode`) با دو حالت «لیست تیک‌دار ویژگی‌ها (پیش‌فرض)» و «توضیحات کوتاه محصول (متن معمولی)» داخل باکس `.hsw-pfeat__box`.
 
 = 1.11.307 =
 * بهینه‌سازی تصویر اصلی گالری محصول (`.hsw-pgal__img`) و محصولات مرتبط برای Lighthouse 100: رندر تصویر اصلی گالری از طریق `wp_get_attachment_image` با `srcset`، `sizes` واکنش‌گرا و `width`/`height` صریح، استفاده از سایز `woocommerce_gallery_thumbnail` برای بندانگشتی‌ها، پاک‌سازی خودکار `srcset` هنگام سوییچ بین بندانگشتی‌ها و تنوع‌ها، و رفع موارد Accessibility لایت‌هاوس در صفحهٔ محصول (تگ `role="main"`، ترتیب هدینگ‌های موبایل و حذف `alt` تکراری لوگو و کارت‌های مرتبط).

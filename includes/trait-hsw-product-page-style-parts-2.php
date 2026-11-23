@@ -122,8 +122,8 @@ trait HSW_Product_Page_Style_Parts_2 {
 		$this->pps_box( 'f_box', '{{WRAPPER}} .hsw-pfeat__box' );
 		$this->pps_type( 'f_title', __( 'عنوان', 'hamishop-elementor-widgets' ), '{{WRAPPER}} .hsw-pfeat__title, {{WRAPPER}} .hsw-pfeat__mtitle' );
 		$this->pps_color( 'f_title_c', __( 'رنگ عنوان', 'hamishop-elementor-widgets' ), '{{WRAPPER}} .hsw-pfeat__title, {{WRAPPER}} .hsw-pfeat__mtitle' );
-		$this->pps_type( 'f_item', __( 'متن ویژگی', 'hamishop-elementor-widgets' ), '{{WRAPPER}} .hsw-pfeat__list' );
-		$this->pps_color( 'f_item_c', __( 'رنگ متن ویژگی', 'hamishop-elementor-widgets' ), '{{WRAPPER}} .hsw-pfeat__list' );
+		$this->pps_type( 'f_item', __( 'متن ویژگی', 'hamishop-elementor-widgets' ), '{{WRAPPER}} .hsw-pfeat__list, {{WRAPPER}} .hsw-pfeat__desc' );
+		$this->pps_color( 'f_item_c', __( 'رنگ متن ویژگی', 'hamishop-elementor-widgets' ), '{{WRAPPER}} .hsw-pfeat__list, {{WRAPPER}} .hsw-pfeat__desc' );
 		$this->pps_icon( 'f_icon', __( 'آیکون ویژگی', 'hamishop-elementor-widgets' ), '{{WRAPPER}} .hsw-pfeat__ic' );
 		$this->pps_slider(
 			'f_gap',

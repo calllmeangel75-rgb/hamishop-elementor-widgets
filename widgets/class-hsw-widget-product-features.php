@@ -85,6 +85,20 @@ class HSW_Widget_Product_Features extends HSW_Product_Base {
                 $this->ctrl_visibility();
 
                 $this->add_control(
+                        'display_mode',
+                        array(
+                                'label'       => __( 'حالت نمایش', 'hamishop-elementor-widgets' ),
+                                'type'        => Controls_Manager::SELECT,
+                                'default'     => 'checklist',
+                                'options'     => array(
+                                        'checklist'  => __( 'لیست تیک‌دار ویژگی‌ها (پیش‌فرض)', 'hamishop-elementor-widgets' ),
+                                        'short_desc' => __( 'توضیحات کوتاه محصول (متن معمولی)', 'hamishop-elementor-widgets' ),
+                                ),
+                                'description' => __( 'می‌توانید این بخش را به‌صورت لیست تیک‌دار ویژگی‌ها یا به‌صورت متن معمولی توضیحات کوتاه محصول نمایش دهید.', 'hamishop-elementor-widgets' ),
+                        )
+                );
+
+                $this->add_control(
                         'desk_title',
                         array(
                                 'label'   => __( 'عنوان دسکتاپ', 'hamishop-elementor-widgets' ),
@@ -225,7 +239,7 @@ class HSW_Widget_Product_Features extends HSW_Product_Base {
 
                 $this->ctrl_text( 'ft_t', '{{WRAPPER}} .hsw-pfeat__title' );
 
-                $this->ctrl_text( 'ft_i', '{{WRAPPER}} .hsw-pfeat__list' );
+                $this->ctrl_text( 'ft_i', '{{WRAPPER}} .hsw-pfeat__list, {{WRAPPER}} .hsw-pfeat__desc' );
 
                 $this->ctrl_icon( 'ft_ic', '{{WRAPPER}} .hsw-pfeat__ic' );
 
@@ -295,6 +309,45 @@ class HSW_Widget_Product_Features extends HSW_Product_Base {
         protected function render() {
                 list( $product, $demo ) = $this->product_or_demo();
                 $s = $this->effective_settings();
+
+                $display_mode = isset( $s['display_mode'] ) ? (string) $s['display_mode'] : 'checklist';
+                $desk_title   = isset( $s['desk_title'] ) ? trim( (string) $s['desk_title'] ) : __( 'ویژگی‌های شاخص کالا:', 'hamishop-elementor-widgets' );
+                $mob_title    = isset( $s['mob_title'] ) ? trim( (string) $s['mob_title'] ) : __( 'ویژگی‌های کلیدی', 'hamishop-elementor-widgets' );
+
+                if ( 'short_desc' === $display_mode ) {
+                        $raw_short = '';
+                        if ( $product && method_exists( $product, 'get_short_description' ) ) {
+                                $raw_short = (string) $product->get_short_description();
+                        }
+                        if ( '' === trim( wp_strip_all_tags( $raw_short ) ) && $demo ) {
+                                $raw_short = __( 'لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.', 'hamishop-elementor-widgets' );
+                        }
+                        if ( '' === trim( wp_strip_all_tags( $raw_short ) ) ) {
+                                return;
+                        }
+                        $short_html = wp_kses_post( wpautop( $raw_short ) );
+                        ?>
+                        <div class="<?php echo esc_attr( $this->root_class( 'pfeat' ) ); ?>">
+                                <div class="hsw-d">
+                                        <div class="hsw-pfeat__box">
+                                                <?php if ( '' !== $desk_title ) : ?>
+                                                        <span class="hsw-pfeat__title"><?php echo esc_html( $desk_title ); ?></span>
+                                                <?php endif; ?>
+                                                <div class="hsw-pfeat__desc"><?php echo $short_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized with wp_kses_post above. ?></div>
+                                        </div>
+                                </div>
+                                <div class="hsw-m">
+                                        <?php if ( '' !== $mob_title ) : ?>
+                                                <h2 class="hsw-pfeat__mtitle"><?php echo esc_html( $mob_title ); ?></h2>
+                                        <?php endif; ?>
+                                        <div class="hsw-pfeat__box">
+                                                <div class="hsw-pfeat__desc"><?php echo $short_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized with wp_kses_post above. ?></div>
+                                        </div>
+                                </div>
+                        </div>
+                        <?php
+                        return;
+                }
 
                 $source = isset( $s['source'] ) ? (string) $s['source'] : 'auto';
                 if ( ! in_array( $source, array( 'auto', 'attributes', 'short_description', 'manual' ), true ) ) {

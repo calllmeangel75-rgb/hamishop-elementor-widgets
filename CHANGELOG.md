@@ -6,6 +6,11 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.308] - 2026-11-23
+
+### Added
+- **Product features display mode (`display_mode`) in `HSW_Widget_Product_Features` and `HSW_Widget_Product_Page`.** Added a selectable «حالت نمایش» control in the product features section (`۵. ویژگی‌های کلیدی`) allowing editors to switch `.hsw-pfeat__box` between the default check-marked feature list (`checklist`) and normal paragraph product short description (`short_desc`, `.hsw-pfeat__desc`).
+
 ## [1.11.307] - 2026-11-23
 
 ### Performance & Accessibility

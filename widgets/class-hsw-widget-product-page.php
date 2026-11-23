@@ -63,7 +63,7 @@ class HSW_Widget_Product_Page extends HSW_Product_Base {
 
                 $this->part_section( 'pvr_', __( '۴. انتخاب ویژگی‌ها (رنگ، سایز، حافظه)', 'hamishop-elementor-widgets' ), '\HSW_Widget_Product_Variants', array( 'vis', 'attr_color', 'attr_storage', 'label_color_d', 'label_color_m', 'label_storage_d', 'label_storage_m', 'color_map' ) );
 
-                $this->part_section( 'pft_', __( '۵. ویژگی‌های کلیدی', 'hamishop-elementor-widgets' ), '\HSW_Widget_Product_Features', array( 'vis', 'desk_title', 'mob_title', 'desk_auto', 'mob_auto', 'desk_items', 'mob_items' ) );
+                $this->part_section( 'pft_', __( '۵. ویژگی‌های کلیدی', 'hamishop-elementor-widgets' ), '\HSW_Widget_Product_Features', array( 'vis', 'display_mode', 'source', 'rows_limit', 'desk_title', 'mob_title', 'desk_auto', 'mob_auto', 'desk_items', 'mob_items' ) );
 
                 $this->part_section( 'ppu_', __( '۶. جعبه خرید (قیمت و دکمه‌ها)', 'hamishop-elementor-widgets' ), '\HSW_Widget_Product_Purchase', array( 'vis', 'type', 'cart_text', 'buy_mode', 'qty_max', 'show_assure', 'assure_items' ) );
 
