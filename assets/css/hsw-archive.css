@@ -39,11 +39,10 @@
         --hswa-body: var(--hsw-pal-muted, #475569);
         --hswa-soft: var(--hsw-pal-muted, #64748b);
         /*
-         * Small text gets a variant that is guaranteed to clear 4.5:1 on the
-         * merchant's surface. HSW_Palette::readable_on() darkens the same hue
-         * just enough; when the original already passes it is emitted unchanged.
+         * Small text gets a variant that is guaranteed to clear 4.5:1 on both
+         * white cards and light-gray surface pills (--hswa-page).
          */
-        --hswa-soft-aa: var(--hsw-pal-muted-aa, #57534e);
+        --hswa-soft-aa: #4a505c;
         --hswa-faint: #cbd5e1;
         --hswa-line: var(--hsw-pal-border, #e2e8f0);
         --hswa-line-soft: color-mix(in srgb, var(--hsw-pal-border, #e2e8f0) 45%, #fff);
@@ -1366,6 +1365,10 @@ html:not(.hsw-js) .hsw-a .hsw-asheet--sort { margin-bottom: 12px; }
 }
 
 /* ============================== GUIDE / FAQ ============================== */
+.hsw-agd.hsw-vis-auto,
+.hsw-cp__guide.hsw-vis-auto {
+        content-visibility: visible !important;
+}
 .hsw-agd__box {
         background: var(--hswa-card);
         border: 1px solid var(--hswa-line);
@@ -1417,7 +1420,7 @@ html:not(.hsw-js) .hsw-a .hsw-asheet--sort { margin-bottom: 12px; }
 .hsw-agd__mtitle { font-size: 14px; font-weight: 700; color: var(--hswa-strong); }
 .hsw-agd__mclose { background: none; border: 0; padding: 2px; color: var(--hswa-soft); }
 .hsw-agd__mclose .hsw-ic { font-size: 16px; }
-.hsw-agd__mtext { line-height: 1.9; text-align: justify; }
+.hsw-agd__mtext { color: var(--hswa-soft-aa); line-height: 1.9; text-align: justify; }
 .hsw-agd__tip {
         background: var(--hswa-primary-50);
         border: 1px solid var(--hswa-primary-100);
@@ -1427,8 +1430,13 @@ html:not(.hsw-js) .hsw-a .hsw-asheet--sort { margin-bottom: 12px; }
         font-size: 11px;
         line-height: 1.9;
 }
-.hsw-agd__mfaq { display: flex; flex-direction: column; gap: 4px; background: var(--hswa-page); border-radius: var(--hswa-r-xl); padding: 10px 12px; }
+.hsw-agd__mfaq { display: block; background: var(--hswa-page); border-radius: var(--hswa-r-xl); padding: 10px 12px; }
+.hsw-agd__mfaq summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--hswa-ink); font-size: 12px; font-weight: 700; cursor: pointer; list-style: none; }
+.hsw-agd__mfaq summary::-webkit-details-marker { display: none; }
+.hsw-agd__mfaq summary::after { content: '+'; font-size: 15px; line-height: 1; font-weight: 700; color: var(--hswa-soft-aa); flex-shrink: 0; }
+.hsw-agd__mfaq[open] summary::after { content: '−'; }
 .hsw-agd__mfaq b { color: var(--hswa-ink); font-size: 12px; }
+.hsw-agd__mfaq span { display: block; margin-top: 6px; color: var(--hswa-soft-aa); line-height: 1.8; }
 .hsw-agd__ok {
         width: 100%;
         padding: 10px;
@@ -1451,7 +1459,7 @@ html:not(.hsw-js) .hsw-a .hsw-asheet--sort { margin-bottom: 12px; }
 .hsw-js .hsw-a .hsw-nojs { display: none !important; }
 html:not(.hsw-js) .hsw-a .hsw-af__chipsbox,
 html:not(.hsw-js) .hsw-a .hsw-af__swatches { display: none !important; }
-.hsw-a .hsw-af__unit { display: inline; text-align: end; margin: 0 0 0 2px; font-size: 10px; color: var(--hswa-soft); }
+.hsw-a .hsw-af__unit { display: inline; text-align: end; margin: 0 0 0 2px; font-size: 10px; color: var(--hswa-soft-aa); }
 
 /* Attribute chips */
 .hsw-a .hsw-af__chipsbox { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }

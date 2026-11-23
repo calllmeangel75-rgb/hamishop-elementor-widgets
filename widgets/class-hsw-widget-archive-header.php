@@ -502,7 +502,8 @@ class HSW_Widget_Archive_Header extends HSW_Archive_Base {
                 if ( 'bottom' === $pos && ! $this->is_composite_part() ) {
                         $pos = 'header'; // The composite is the only place that can render the bottom box.
                 }
-                $desc_top    = ( 'header' === $pos );
+                $is_paged    = ! $this->is_demo() && function_exists( 'is_paged' ) && is_paged();
+                $desc_top    = ( 'header' === $pos ) && ! $is_paged;
                 $desc_header = $desc_top ? $this->archive_desc_block_html( $s, 'header' ) : '';
                 $desc_mobile = $desc_top ? $this->archive_desc_block_html( $s, 'mobile' ) : '';
 
@@ -510,7 +511,7 @@ class HSW_Widget_Archive_Header extends HSW_Archive_Base {
                 $count  = $this->count_text();
                 $pills  = $this->pills();
                 $note   = $this->update_note();
-                $guide  = ( 'yes' === ( $s['show_guide_btn'] ?? 'yes' ) );
+                $guide  = ( 'yes' === ( $s['show_guide_btn'] ?? 'yes' ) ) && ! $is_paged;
                 ?>
                 <section class="<?php echo esc_attr( $this->root_class( 'ahd' ) ); ?>">
 

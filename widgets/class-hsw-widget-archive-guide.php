@@ -141,6 +141,11 @@ class HSW_Widget_Archive_Guide extends HSW_Archive_Base {
         }
 
         protected function render() {
+                /* Avoid duplicating FAQ content & FAQPage schema on /page/2/+ archives. */
+                if ( ! $this->is_demo() && function_exists( 'is_paged' ) && is_paged() ) {
+                        return;
+                }
+
                 $s = $this->effective_settings();
 
                 $fmt   = $this->opt( 'g_title', __( 'راهنمای خرید و سوالات متداول {name}', 'hamishop-elementor-widgets' ) );
@@ -180,11 +185,11 @@ class HSW_Widget_Archive_Guide extends HSW_Archive_Base {
 
                         <!-- =================== MOBILE GUIDE MODAL =================== -->
                         <?php echo HSW_Assets::sheet_guard(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- literal style tag. ?>
-                        <div class="hsw-agd__modal hsw-m" data-hsw-sheet="hsw-guide" aria-hidden="true">
+                        <div class="hsw-agd__modal hsw-m" data-hsw-sheet="hsw-guide" role="dialog" aria-modal="true" aria-labelledby="hsw-guide-modal-title" aria-hidden="true">
                                 <div class="hsw-agd__backdrop" data-hsw-close></div>
                                 <div class="hsw-agd__panel">
                                         <div class="hsw-agd__mhead">
-                                                <h3 class="hsw-agd__mtitle"><?php esc_html_e( 'راهنمای خرید و دسته‌بندی', 'hamishop-elementor-widgets' ); ?></h3>
+                                                <h3 class="hsw-agd__mtitle" id="hsw-guide-modal-title"><?php esc_html_e( 'راهنمای خرید و دسته‌بندی', 'hamishop-elementor-widgets' ); ?></h3>
                                                 <button type="button" class="hsw-agd__mclose" data-hsw-close aria-label="<?php esc_attr_e( 'بستن', 'hamishop-elementor-widgets' ); ?>"><?php echo HSW_Helpers::icon( 'close' ); ?></button>
                                         </div>
                                         <?php if ( $intro ) : ?>
@@ -197,10 +202,10 @@ class HSW_Widget_Archive_Guide extends HSW_Archive_Base {
                                                 <?php if ( '' === $row['q'] ) : ?>
                                                         <?php continue; ?>
                                                 <?php endif; ?>
-                                                <div class="hsw-agd__mfaq">
-                                                        <b><?php echo esc_html( $row['q'] ); ?></b>
+                                                <details class="hsw-agd__mfaq">
+                                                        <summary><?php echo esc_html( $row['q'] ); ?></summary>
                                                         <?php if ( $row['a'] ) : ?><span><?php echo esc_html( $row['a'] ); ?></span><?php endif; ?>
-                                                </div>
+                                                </details>
                                         <?php endforeach; ?>
                                         <button type="button" class="hsw-agd__ok" data-hsw-close><?php esc_html_e( 'متوجه شدم', 'hamishop-elementor-widgets' ); ?></button>
                                 </div>

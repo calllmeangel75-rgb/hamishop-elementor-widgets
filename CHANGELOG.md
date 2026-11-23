@@ -6,6 +6,15 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.311] - 2026-11-23
+
+### Fixed & Performance (Archive SEO, LCP, Accessibility & Forced Reflow)
+- **Invisible mobile «راهنما» modal when `.hsw-agd` carries `content-visibility: auto` (`.hsw-vis-auto`).** Added `.hsw-agd.hsw-vis-auto, .hsw-cp__guide.hsw-vis-auto { content-visibility: visible !important; }` in `hsw-archive.css` and ancestor lift in `hsw-archive.js` (`openSheet()`) so `position: fixed` guide modals always paint from `y=0`.
+- **Guide modal ARIA & native `<details><summary>` FAQs.** Added `role="dialog" aria-modal="true" aria-labelledby="hsw-guide-modal-title"` on `.hsw-agd__modal` and `id="hsw-guide-modal-title"` on `.hsw-agd__mtitle`, and converted `.hsw-agd__mfaq` rows in the mobile modal to native `<details><summary>` elements.
+- **Prevented duplicate SEO text & `FAQPage` JSON-LD on paginated archives (`/page/2/+`).** Gated archive descriptions (`.hsw-cp__desc` / `.hsw-ahd__descbox`), the buying guide box & FAQPage schema (`.hsw-agd`), and the mobile «راهنما» button (`.hsw-ahd__guide`) with `! is_paged()` (always visible in Elementor editor `is_demo()`).
+- **Archive WCAG AA/AAA text contrast.** Darkened `--hswa-soft-aa` to `#4a505c` in `hsw-archive.css` and routed `.hsw-af__unit`, `.hsw-agd__mtext`, and `.hsw-agd__mfaq span` through it.
+- **Archive grid LCP, on-demand hover images, automatic LCP preload & header Forced Reflow elimination.** In `HSW_Widget_Archive_Grid`: card 1 uses `skip-lazy` + `loading="eager"` + `fetchpriority="high"` + `decoding="sync"` + `data-no-lazy="1"`, card 2 uses `skip-lazy` + `loading="eager"` + `fetchpriority="auto"` + `decoding="async"` + `data-no-lazy="1"`, cards 3+ stay `loading="lazy"`, and hover image `img.hsw-ag__img2` hydrates `data-hsw-hover-src`/`data-hsw-hover-srcset` only on desktop `(hover: hover) and (pointer: fine)` interaction (0 KiB on mobile/initial load). Added automatic `<link rel="preload" as="image" fetchpriority="high">` for the first archive card in `HSW_Optimizer::preload_archive_lcp()` (filterable via `hsw_preload_archive_lcp`). Refactored `hsw-header.js` `align()`/`pin()`/`sync()`/`document.fonts.ready` to batch all DOM reads (`offsetHeight`, `getBoundingClientRect()`, `clientWidth`) before writes inside `requestAnimationFrame`, eliminating PSI Forced Reflow.
+
 ## [1.11.310] - 2026-11-23
 
 ### Improved (SEO, Accessibility & Performance)

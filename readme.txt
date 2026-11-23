@@ -4,7 +4,7 @@ Tags: elementor, woocommerce, widgets, product loop, rtl, persian
 Requires at least: 6.0
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 1.11.310
+Stable tag: 1.11.311
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,9 @@ HamiShop مجموعه‌ای از ویجت‌های المنتور است که �
 نه. ویجت‌ها، تنظیمات صفحه‌ها و پالت رنگی جای دیگری ذخیره می‌شوند و آپدیت فقط کد را عوض می‌کند. پاک‌سازی کش‌ها در پس‌زمینه و مرحله‌ای انجام می‌شود.
 
 == Changelog ==
+
+= 1.11.311 =
+* رفع باگ نامرئی شدن مودال «راهنما» در موبایل هنگام وجود `content-visibility: auto` (`.hsw-agd.hsw-vis-auto`) در CSS و JS؛ افزودن ARIA کامل (`role="dialog" aria-modal="true" aria-labelledby`) و تبدیل سوالات موبایل به `<details><summary>` بومی؛ محدودسازی توضیحات آرشیو، باکس راهنما، دکمهٔ موبایل راهنما و اسکیمای FAQPage به صفحهٔ اول (`! is_paged()`) برای جلوگیری از تکرار محتوا در `/page/2/+`؛ تیره‌تر کردن `--hswa-soft-aa` به `#4a505c` برای کنتراست WCAG AAA؛ بهینه‌سازی LCP گرید آرشیو (کارت ۱: `eager` + `fetchpriority="high"` + `decoding="sync"`، کارت ۲: `eager` + `skip-lazy`، کارت ۳+: `lazy`، تصویر دوم هاور فقط روی هاور واقعی دسکتاپ با `data-hsw-hover-src`، و Preload خودکار کارت اول در `HSW_Optimizer`)؛ و حذف Forced Reflow در `hsw-header.js`.
 
 = 1.11.310 =
 * سئو تصاویر و دسترسی‌پذیری (Lighthouse): خواندن مقدار `alt` از متای رسانه (`_wp_attachment_image_alt`) با fallback به عنوان محصول/نام برند در بندانگشتی‌های گالری محصول، محصولات مرتبط و لوگوی هدر؛ حذف `role="main"` تودرتو از رپر داخلی ویجت جامع صفحهٔ محصول؛ تبدیل `<aside role="dialog">` به `<div role="dialog">` در منوی کشویی موبایل و سبد کشویی؛ بهینه‌سازی ابعاد لوگو (`width`/`height` و `sizes` متناسب با عرض تنظیم‌شده و `'fetchpriority' => false`)؛ کنتراست استاندارد `#1E222A` روی `#FFFFFF` برای `.hsw-hd__searchselect`؛ و غیرفعالسازی خودکار preload فونت `vazirmatn.woff2` وقتی سایت فونت دیگری در پالت انتخاب کرده است.

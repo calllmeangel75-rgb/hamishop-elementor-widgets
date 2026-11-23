@@ -159,7 +159,7 @@
 		 * layout — the Lighthouse "Forced reflow" audit pinned 21ms of it on
 		 * this function.
 		 */
-		function align(r) {
+		function align(r, vw) {
 			r = r || ph.getBoundingClientRect();
 
 			/* The widget is hidden at this breakpoint (a site can ship a store
@@ -169,7 +169,7 @@
 				return;
 			}
 
-			var vw = document.documentElement.clientWidth;
+			vw = vw || document.documentElement.clientWidth;
 			if (Math.abs(r.left) < 1 && Math.abs(r.width - vw) < 1) {
 				root.style.left = '';
 				root.style.right = '';
@@ -185,16 +185,11 @@
 			if (pinned) {
 				return;
 			}
-			/* Not rendered yet (hidden container) — a resize will retry. */
-			if (!root.offsetWidth) {
-				return;
-			}
-
-			/* Measure first, write once: `left`/`width` of the placeholder do
-			   not depend on the header being pinned, so they can be read before
-			   the class and the height change invalidate the style. */
+			/* Measure everything in one read batch BEFORE any DOM write to prevent
+			   forced synchronous layouts (PSI Forced Reflow). */
 			var h = root.offsetHeight;
 			var r = ph.getBoundingClientRect();
+			var vw = document.documentElement.clientWidth;
 			if (!h || !r.width) {
 				return;
 			}
@@ -202,7 +197,7 @@
 			ph.style.height = h + 'px';
 			root.classList.add('is-fixed');
 			pinned = true;
-			align(r);
+			align(r, vw);
 		}
 
 		function sync() {
@@ -211,15 +206,23 @@
 				pin();
 				return;
 			}
-			/* Let the header reflow at the new viewport width before measuring. */
+			/* Clear inline width first, then measure on the next animation frame
+			   so clearing styles and reading geometry never cause a forced reflow. */
 			root.style.left = '';
 			root.style.right = '';
 			root.style.width = '';
-			ph.style.height = root.offsetHeight + 'px';
-			align();
+			window.requestAnimationFrame(function () {
+				var h = root.offsetHeight;
+				var r = ph.getBoundingClientRect();
+				var vw = document.documentElement.clientWidth;
+				if (h) {
+					ph.style.height = h + 'px';
+				}
+				align(r, vw);
+			});
 		}
 
-		pin();
+		window.requestAnimationFrame(pin);
 
 		window.addEventListener('resize', function () {
 			if (!raf) {
@@ -230,16 +233,13 @@
 		/* Web fonts change the header height after first paint. */
 		if (document.fonts && document.fonts.ready) {
 			document.fonts.ready.then(function () {
-				/*
-				 * Read before writing: `sync()` clears the inline width and then
-				 * measures, which forces a reflow. That is fine on a resize, but
-				 * a font finishing its download must not pay for it when the
-				 * header height did not move at all — and it usually did not.
-				 */
-				var h = root.offsetHeight;
-				if (h && Math.round(h) !== Math.round(ph.offsetHeight)) {
-					sync();
-				}
+				window.requestAnimationFrame(function () {
+					var h = root.offsetHeight;
+					var phH = ph.offsetHeight;
+					if (h && Math.round(h) !== Math.round(phH)) {
+						sync();
+					}
+				});
 			});
 		}
 

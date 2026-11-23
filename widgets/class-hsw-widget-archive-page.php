@@ -187,18 +187,18 @@ class HSW_Widget_Archive_Page extends HSW_Archive_Base {
 
                 echo '</div>'; // .hsw-cp__body
 
-                /* Archive description at the bottom — same copy as the header,
-                   never rendered twice. Sits before the guide so the buying
-                   guide stays the last widget on the page. */
-                $ahd = $this->part_settings( 'ahd_' );
-                if ( $this->part_on( 'ahd_' ) && isset( $ahd['desc_pos'] ) && 'bottom' === $ahd['desc_pos'] ) {
+                /* Archive description & buying guide at the bottom — page 1 only (or editor demo)
+                   so /page/2/+ never duplicates SEO text or FAQPage schema. */
+                $show_seo_blocks = $this->is_demo() || ! ( function_exists( 'is_paged' ) && is_paged() );
+                $ahd             = $this->part_settings( 'ahd_' );
+                if ( $show_seo_blocks && $this->part_on( 'ahd_' ) && isset( $ahd['desc_pos'] ) && 'bottom' === $ahd['desc_pos'] ) {
                         $desc_box = $this->archive_desc_block_html( $ahd, 'box' );
                         if ( '' !== $desc_box ) {
                                 echo '<div class="hsw-cp__desc">' . $desc_box . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- safe HTML from archive_desc_block_html().
                         }
                 }
 
-                if ( $this->part_on( 'agd_' ) ) {
+                if ( $show_seo_blocks && $this->part_on( 'agd_' ) ) {
                         echo '<div class="hsw-cp__guide">';
                         $this->print_part( 'agd_', '\HSW_Widget_Archive_Guide' );
                         echo '</div>';

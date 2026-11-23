@@ -347,50 +347,33 @@ class HSW_Widget_Archive_Grid extends HSW_Archive_Base {
          * @return string
          */
         protected function image_html( $product, $alt, $priority = false ) {
-                $img_id = $product->get_image_id();
+                $idx     = is_bool( $priority ) ? ( $priority ? 0 : 2 ) : (int) $priority;
+                $is_lcp  = ( 0 === $idx );
+                $is_fold = ( $idx <= 1 );
+                $img_id  = $product->get_image_id();
                 if ( $img_id ) {
+                        $attrs = array(
+                                'alt'           => $alt,
+                                /*
+                                 * Card 1 (idx === 0) is the LCP candidate: eager + fetchpriority="high" + decoding="sync".
+                                 * Card 2 (idx === 1) sits beside Card 1 above the fold in the 2-column mobile grid:
+                                 * eager + skip-lazy so it never waits for lazy JS, with fetchpriority="auto".
+                                 * Cards 3+ stay lazy.
+                                 */
+                                'loading'       => $is_fold ? 'eager' : 'lazy',
+                                'fetchpriority' => $is_lcp ? 'high' : 'auto',
+                                'class'         => $is_fold ? 'skip-lazy' : '',
+                                'decoding'      => $is_lcp ? 'sync' : 'async',
+                                'sizes'         => '(max-width: 767px) calc(50vw - 42px), 196px',
+                        );
+                        if ( $is_fold ) {
+                                $attrs['data-no-lazy'] = '1';
+                        }
                         $html = wp_get_attachment_image(
                                 $img_id,
                                 'woocommerce_thumbnail',
                                 false,
-                                array(
-                                        'alt'           => $alt,
-                                        /*
-                                         * The first card is the LCP candidate: never lazy-load it.
-                                         * data-no-lazy / skip-lazy keep LiteSpeed Cache and
-                                         * WP Rocket from replacing it with a lazy placeholder.
-                                         */
-                                        'loading'       => $priority ? 'eager' : 'lazy',
-                                        'fetchpriority' => $priority ? 'high' : 'auto',
-                                        'class'         => $priority ? 'skip-lazy' : '',
-                                        'data-no-lazy'  => $priority ? '1' : '',
-                                        'decoding'      => 'async',
-                                        /*
-                                         * WooCommerce defaults to `sizes="300px"`, so a
-                                         * 196px card downloaded the 300w file. Declaring
-                                         * the real box lets the browser pick a smaller
-                                         * candidate and shrinks the LCP payload.
-                                         *
-                                         * `45vw` was the first attempt and it was 36%
-                                         * too wide: 185px on a 412px phone for a 136px
-                                         * box, which pushed the browser past the 300w
-                                         * candidate into the 500x500 original — 28.8 KiB
-                                         * for a thumbnail, on the LCP element. Measured
-                                         * on the live archive: 500w picked before,
-                                         * 300w (10.8 KiB) after.
-                                         *
-                                         * The 42px is exact and comes from our own CSS,
-                                         * not from the site: half the 12px grid gap (6)
-                                         * + card padding (10x2) + media padding (8x2).
-                                         * The Elementor container padding is not in the
-                                         * formula on purpose — it only makes the real box
-                                         * narrower, so this can overstate but never
-                                         * understate, and an understated `sizes` is what
-                                         * blurs product photos. Desktop stays the 196px
-                                         * that was measured (the box is 195 at 1280).
-                                         */
-                                        'sizes'         => '(max-width: 767px) calc(50vw - 42px), 196px',
-                                )
+                                $attrs
                         );
                         if ( $html ) {
                                 return $html;
@@ -476,26 +459,30 @@ class HSW_Widget_Archive_Grid extends HSW_Archive_Base {
                         $img_html = $this->image_html( $product, $name, $priority );
 
                 /*
-                 * Second gallery image: fades in on hover with a slight zoom.
-                 * Only rendered when the product actually has one, so a card
-                 * with a single photo keeps its single <img>.
+                 * Second gallery image: fades in on desktop hover with a slight zoom.
+                 * Hydrated on first pointerenter/focusin on (hover: hover) devices so
+                 * mobile and initial desktop loads spend 0 KiB on hidden opacity:0 images.
                  */
                 $img2_html = '';
                 if ( $product instanceof WC_Product ) {
                         $gallery = $product->get_gallery_image_ids();
                         if ( ! empty( $gallery ) ) {
-                                $img2_html = wp_get_attachment_image(
-                                        (int) $gallery[0],
-                                        'woocommerce_thumbnail',
-                                        false,
-                                        array(
-                                                'class'    => 'hsw-ag__img2',
-                                                'alt'      => '',
-                                                'loading'  => 'lazy',
-                                                'decoding' => 'async',
-                                                'aria-hidden' => 'true',
-                                        )
-                                );
+                                $g2_id  = (int) $gallery[0];
+                                $g2_src = wp_get_attachment_image_url( $g2_id, 'woocommerce_thumbnail' );
+                                if ( $g2_src ) {
+                                        $g2_srcset = (string) wp_get_attachment_image_srcset( $g2_id, 'woocommerce_thumbnail' );
+                                        $g2_meta   = wp_get_attachment_image_src( $g2_id, 'woocommerce_thumbnail' );
+                                        $g2_w      = ( is_array( $g2_meta ) && ! empty( $g2_meta[1] ) ) ? (int) $g2_meta[1] : 300;
+                                        $g2_h      = ( is_array( $g2_meta ) && ! empty( $g2_meta[2] ) ) ? (int) $g2_meta[2] : 300;
+                                        $img2_html = '<img class="hsw-ag__img2 skip-lazy"'
+                                                . ' src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"'
+                                                . ' data-hsw-hover-src="' . esc_url( $g2_src ) . '"'
+                                                . ( '' !== $g2_srcset ? ' data-hsw-hover-srcset="' . esc_attr( $g2_srcset ) . '"' : '' )
+                                                . ' sizes="(max-width: 767px) calc(50vw - 42px), 196px"'
+                                                . ' width="' . esc_attr( (string) $g2_w ) . '"'
+                                                . ' height="' . esc_attr( (string) $g2_h ) . '"'
+                                                . ' alt="" loading="lazy" decoding="async" data-no-lazy="1" aria-hidden="true">';
+                                }
                         }
                 }
                 }
@@ -607,7 +594,7 @@ class HSW_Widget_Archive_Grid extends HSW_Archive_Base {
                                 <div class="hsw-ag__grid">
                                         <?php $hsw_i = 0; ?>
                                         <?php foreach ( $products as $row ) : ?>
-                                                <?php $this->card( $row[0], $row[1], $s, 0 === $hsw_i ); ?>
+                                                <?php $this->card( $row[0], $row[1], $s, $hsw_i ); ?>
                                                 <?php $hsw_i++; ?>
                                         <?php endforeach; ?>
                                 </div>

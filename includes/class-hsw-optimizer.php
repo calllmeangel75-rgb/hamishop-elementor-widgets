@@ -101,6 +101,41 @@ class HSW_Optimizer {
 
 		add_action( 'admin_notices', array( $this, 'notice' ) );
 		add_action( 'admin_init', array( $this, 'handle_dismiss' ) );
+		add_action( 'wp_head', array( $this, 'preload_archive_lcp' ), 2 );
+	}
+
+	/**
+	 * Preload the first product archive card image in <head> for faster LCP.
+	 *
+	 * Uses the already-executed main $wp_query (0 extra DB queries) and mirrors
+	 * the exact `sizes` attribute emitted by HSW_Widget_Archive_Grid so the
+	 * browser downloads the same srcset candidate once. Filterable via
+	 * `hsw_preload_archive_lcp`.
+	 */
+	public function preload_archive_lcp() {
+		if ( is_admin() || ! apply_filters( 'hsw_preload_archive_lcp', true ) ) {
+			return;
+		}
+		if ( ! function_exists( 'is_shop' ) || ! ( is_shop() || is_product_category() || is_product_tag() ) ) {
+			return;
+		}
+		global $wp_query;
+		if ( empty( $wp_query->posts[0] ) ) {
+			return;
+		}
+		$img_id = (int) get_post_thumbnail_id( $wp_query->posts[0] );
+		if ( ! $img_id ) {
+			return;
+		}
+		$src = wp_get_attachment_image_url( $img_id, 'woocommerce_thumbnail' );
+		if ( ! $src ) {
+			return;
+		}
+		$srcset = (string) wp_get_attachment_image_srcset( $img_id, 'woocommerce_thumbnail' );
+		$sizes  = '(max-width: 767px) calc(50vw - 42px), 196px';
+		echo '<link rel="preload" as="image" href="' . esc_url( $src ) . '"'
+			. ( '' !== $srcset ? ' imagesrcset="' . esc_attr( $srcset ) . '" imagesizes="' . esc_attr( $sizes ) . '"' : '' )
+			. ' fetchpriority="high">' . "\n";
 	}
 
 	/* ---------------------------------------------------------------------

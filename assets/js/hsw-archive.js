@@ -24,12 +24,37 @@
         function openSheet(name) {
                 var el = document.querySelector('[data-hsw-sheet="' + name + '"]');
                 if (!el) { return; }
+                /* content-visibility:auto on an offscreen ancestor (e.g. .hsw-agd.hsw-vis-auto)
+                   traps position:fixed modals; lift it before opening so the modal paints. */
+                for (var p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+                        if (p.classList.contains('hsw-vis-auto')) {
+                                p.style.contentVisibility = 'visible';
+                        }
+                }
                 lastFocus = document.activeElement;
                 el.classList.add('is-open');
                 el.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('hsw-noscroll');
                 var first = el.querySelector('button, a, input, [tabindex]');
                 if (first) { first.focus({ preventScroll: true }); }
+        }
+
+        /* Hydrate second gallery hover image only on real pointer hover (0 KiB on mobile/initial load). */
+        if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                var hydrateHoverImg = function (e) {
+                        var card = e.target && e.target.closest ? e.target.closest('.hsw-ag__card') : null;
+                        if (!card) { return; }
+                        var img = card.querySelector('img.hsw-ag__img2[data-hsw-hover-src]');
+                        if (!img) { return; }
+                        var src = img.getAttribute('data-hsw-hover-src');
+                        var srcset = img.getAttribute('data-hsw-hover-srcset');
+                        img.removeAttribute('data-hsw-hover-src');
+                        img.removeAttribute('data-hsw-hover-srcset');
+                        if (srcset) { img.setAttribute('srcset', srcset); }
+                        if (src) { img.setAttribute('src', src); }
+                };
+                document.addEventListener('pointerenter', hydrateHoverImg, true);
+                document.addEventListener('focusin', hydrateHoverImg, true);
         }
 
         function closeSheet(sheet) {
