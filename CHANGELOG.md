@@ -6,6 +6,11 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.309] - 2026-11-23
+
+### Fixed
+- **«شماره موبایل معتبر نیست.» error on the payment page (`/payment/`).** `POST /hsw/v1/checkout/complete` is a JSON REST request, so PHP's `$_POST` and `$_REQUEST` were empty when `do_action( 'woocommerce_checkout_process' )` and gateway `process_payment()` ran — causing third-party Iranian mobile validators (Persian WooCommerce, SMS plugins, Digits, and gateways) that read `$_POST['billing_phone']` directly to reject the order even when the customer had logged in by mobile and their phone was displayed in the delivery card. Additionally, `order_data()` did not fall back from `billing_phone` to `shipping_phone` or verified login phone meta on non-digital carts and did not normalize `+98` / `0098` / Persian digits to `09xxxxxxxxx`. `HSW_Checkout_Complete` now resolves the customer's phone across `WC_Customer`, `_hsw_auth_phone`, common SMS/OTP usermeta keys, and mobile `user_login`, normalizes it to 11-digit Latin `09xxxxxxxxx`, and seeds `$_POST` / `$_REQUEST` (and `WC()->customer` / awaiting orders) before running checkout hooks and gateway hand-off.
+
 ## [1.11.308] - 2026-11-23
 
 ### Added

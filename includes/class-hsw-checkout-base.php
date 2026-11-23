@@ -396,6 +396,9 @@ abstract class HSW_Checkout_Base extends HSW_Cart_Base {
                 if ( ! $c ) {
                         return '';
                 }
+                if ( class_exists( 'HSW_Checkout_Rest' ) ) {
+                        return HSW_Checkout_Rest::resolve_customer_phone( $c );
+                }
                 $phone = $c->get_shipping_phone();
                 if ( '' === trim( (string) $phone ) ) {
                         $phone = $c->get_billing_phone();

@@ -161,6 +161,7 @@ class HSW_Checkout_Complete {
 		$this->store_schedule_from_request( $request );
 
 		$data = $this->order_data( $request );
+		$this->seed_post_globals_for_hooks( $data );
 
 		/* The pay page's own terms checkbox must be accepted server-side too —
 		 * but only when the shop has terms to accept. Demanding a tick for a
@@ -420,6 +421,45 @@ class HSW_Checkout_Complete {
 			$order->save();
 		}
 
+		/*
+		 * Ensure the awaiting order has a normalized billing_phone and populate
+		 * $_POST / $_REQUEST so gateway process_payment() hooks (Zibal, Persian
+		 * WooCommerce SMS, etc.) never fail with «شماره موبایل معتبر نیست.».
+		 */
+		$order_phone = class_exists( 'HSW_Checkout_Rest' )
+			? HSW_Checkout_Rest::normalize_phone( (string) $order->get_billing_phone() )
+			: HSW_Helpers::en_num( (string) $order->get_billing_phone() );
+		if ( '' === $order_phone && method_exists( $order, 'get_shipping_phone' ) ) {
+			$order_phone = class_exists( 'HSW_Checkout_Rest' )
+				? HSW_Checkout_Rest::normalize_phone( (string) $order->get_shipping_phone() )
+				: HSW_Helpers::en_num( (string) $order->get_shipping_phone() );
+		}
+		if ( '' === $order_phone && class_exists( 'HSW_Checkout_Rest' ) ) {
+			$order_phone = HSW_Checkout_Rest::resolve_customer_phone();
+		}
+		if ( '' !== $order_phone && $order_phone !== (string) $order->get_billing_phone() ) {
+			$order->set_billing_phone( $order_phone );
+			if ( method_exists( $order, 'set_shipping_phone' ) && '' === trim( (string) $order->get_shipping_phone() ) ) {
+				$order->set_shipping_phone( $order_phone );
+			}
+			$order->save();
+		}
+		$this->seed_post_globals_for_hooks(
+			array(
+				'billing_first_name' => (string) $order->get_billing_first_name(),
+				'billing_last_name'  => (string) $order->get_billing_last_name(),
+				'billing_phone'      => $order_phone,
+				'shipping_phone'     => $order_phone,
+				'billing_email'      => (string) $order->get_billing_email(),
+				'billing_state'      => (string) $order->get_billing_state(),
+				'billing_city'       => (string) $order->get_billing_city(),
+				'billing_address_1'  => (string) $order->get_billing_address_1(),
+				'billing_postcode'   => (string) $order->get_billing_postcode(),
+				'billing_country'    => (string) $order->get_billing_country(),
+				'payment_method'     => $method,
+			)
+		);
+
 		try {
 			$result = $gateways[ $method ]->process_payment( $order->get_id() );
 		} catch ( Throwable $e ) {
@@ -569,8 +609,14 @@ class HSW_Checkout_Complete {
 		$data     = array();
 
 		foreach ( $fields as $field ) {
-			$billing  = is_callable( array( $customer, 'get_billing_' . $field ) ) ? (string) $customer->{'get_billing_' . $field}() : '';
-			$shipping = is_callable( array( $customer, 'get_shipping_' . $field ) ) ? (string) $customer->{'get_shipping_' . $field}() : '';
+			$billing  = is_callable( array( $customer, 'get_billing_' . $field ) ) ? trim( (string) $customer->{'get_billing_' . $field}() ) : '';
+			$shipping = is_callable( array( $customer, 'get_shipping_' . $field ) ) ? trim( (string) $customer->{'get_shipping_' . $field}() ) : '';
+			if ( '' === $billing && '' !== $shipping ) {
+				$billing = $shipping;
+			}
+			if ( '' === $shipping && '' !== $billing ) {
+				$shipping = $billing;
+			}
 			$data[ 'billing_' . $field ]  = $billing;
 			$data[ 'shipping_' . $field ] = $shipping;
 		}
@@ -581,21 +627,49 @@ class HSW_Checkout_Complete {
 		}
 
 		/*
-		 * The SMS login already proved a number; a customer who logged in that
-		 * way should not have to type it again — and a digital order has no
-		 * address to fall back on.
+		 * Resolve and normalize phone for ALL carts (physical and digital).
+		 * A customer who logged in by mobile or whose phone was saved with
+		 * Persian digits / +98 prefix must always pass 09xxxxxxxxx to gateways
+		 * and third-party checkout validators.
 		 */
-		if ( '' === trim( (string) $data['billing_phone'] ) && class_exists( 'HSW_Checkout_Digital' ) ) {
+		if ( class_exists( 'HSW_Checkout_Rest' ) ) {
+			if ( '' === trim( (string) $data['billing_phone'] ) ) {
+				$resolved = HSW_Checkout_Rest::resolve_customer_phone( $customer );
+				if ( '' !== $resolved ) {
+					$data['billing_phone']  = $resolved;
+					$data['shipping_phone'] = $resolved;
+				}
+			}
+			$data['billing_phone']  = HSW_Checkout_Rest::normalize_phone( $data['billing_phone'] );
+			$data['shipping_phone'] = HSW_Checkout_Rest::normalize_phone( '' !== $data['shipping_phone'] ? $data['shipping_phone'] : $data['billing_phone'] );
+		} elseif ( '' === trim( (string) $data['billing_phone'] ) && class_exists( 'HSW_Checkout_Digital' ) ) {
 			$verified = HSW_Checkout_Digital::verified_phone();
 			if ( '' !== $verified ) {
-				$data['billing_phone']   = $verified;
-				$data['shipping_phone']  = $verified;
+				$data['billing_phone']  = $verified;
+				$data['shipping_phone'] = $verified;
+			}
+		}
+
+		if ( '' !== $data['billing_postcode'] ) {
+			$data['billing_postcode'] = HSW_Helpers::en_num( $data['billing_postcode'] );
+		}
+		if ( '' !== $data['shipping_postcode'] ) {
+			$data['shipping_postcode'] = HSW_Helpers::en_num( $data['shipping_postcode'] );
+		}
+
+		/* Keep WC()->customer in sync in memory for hooks reading WC()->customer->get_billing_phone(). */
+		if ( $customer && '' !== $data['billing_phone'] ) {
+			if ( is_callable( array( $customer, 'set_billing_phone' ) ) ) {
+				$customer->set_billing_phone( $data['billing_phone'] );
+			}
+			if ( is_callable( array( $customer, 'set_shipping_phone' ) ) ) {
+				$customer->set_shipping_phone( $data['shipping_phone'] );
 			}
 		}
 
 		/* WooCommerce's "ship to billing" default when no separate address exists. */
 		foreach ( $fields as $field ) {
-			if ( '' === $data[ 'shipping_' . $field ] ) {
+			if ( '' === $data[ 'shipping_' . $field ] && isset( $data[ 'billing_' . $field ] ) ) {
 				$data[ 'shipping_' . $field ] = $data[ 'billing_' . $field ];
 			}
 		}
@@ -617,6 +691,47 @@ class HSW_Checkout_Complete {
 		$data['terms'] = (bool) $request->get_param( 'terms' );
 
 		return $data;
+	}
+
+	/**
+	 * Populate $_POST and $_REQUEST from $data before firing WooCommerce checkout
+	 * hooks and gateway process_payment().
+	 *
+	 * Because /hsw/v1/checkout/complete is a JSON REST endpoint, $_POST is empty
+	 * by default. Third-party Iranian WooCommerce plugins (Persian WooCommerce,
+	 * SMS validators, Digits, and gateways) hook `woocommerce_checkout_process`
+	 * or `validate_fields()` and inspect `$_POST['billing_phone']` directly,
+	 * failing with «شماره موبایل معتبر نیست.» when $_POST is empty.
+	 *
+	 * @param array $data Checkout order data.
+	 */
+	protected function seed_post_globals_for_hooks( $data ) {
+		if ( ! is_array( $data ) ) {
+			return;
+		}
+		foreach ( $data as $k => $v ) {
+			if ( is_scalar( $v ) && ( ! isset( $_POST[ $k ] ) || '' === trim( (string) $_POST[ $k ] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+				$_POST[ $k ]    = (string) $v;
+				$_REQUEST[ $k ] = (string) $v;
+			}
+		}
+		if ( ! empty( $data['billing_phone'] ) ) {
+			$phone = (string) $data['billing_phone'];
+			foreach ( array( 'billing_phone', 'shipping_phone', 'billing_mobile', 'mobile', 'phone' ) as $pkey ) {
+				$_POST[ $pkey ]    = $phone;
+				$_REQUEST[ $pkey ] = $phone;
+			}
+			if ( is_user_logged_in() ) {
+				$uid = get_current_user_id();
+				if ( $phone !== (string) get_user_meta( $uid, 'billing_phone', true ) ) {
+					update_user_meta( $uid, 'billing_phone', $phone );
+				}
+			}
+		}
+		if ( ! empty( $data['terms'] ) ) {
+			$_POST['terms']       = 'on';
+			$_POST['terms-field'] = '1';
+		}
 	}
 
 	/**

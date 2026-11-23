@@ -7,19 +7,19 @@
 
 | مورد | مقدار |
 |---|---|
-| نسخه | **1.11.308** |
+| نسخه | **1.11.309** |
 | تاریخ | 2026-11-23 |
 | کامیت | `pending` |
-| تگ | `v1.11.308` |
-| ریلیز | <https://github.com/calllmeangel75-rgb/hamishop-elementor-widgets/releases/tag/v1.11.308> |
-| ZIP | `release-downloads/hamishop-elementor-widgets-1.11.308.zip` |
-| SHA-256 | `29296ce2b2e83efda586fb822a5e7b0dbbab1b07cfffbc3d277e543cd9607866` |
+| تگ | `v1.11.309` |
+| ریلیز | <https://github.com/calllmeangel75-rgb/hamishop-elementor-widgets/releases/tag/v1.11.309> |
+| ZIP | `release-downloads/hamishop-elementor-widgets-1.11.309.zip` |
+| SHA-256 | `99e5c53a9b2d472899a68b979c70ad263d1ca81a298f247a4a6efa5cfd61ed89` |
 | تعداد ویجت | **۶۳** (۱۶ اصلی + ۴۷ بخش مستقل) |
 | CI | main و tag سبز |
 
 SHA فایل commit‌شده و فایل دانلودشده از URL ریلیز یکسان است (`cmp`).
 
-## تغییرات از 1.11.279 تا 1.11.308
+## تغییرات از 1.11.279 تا 1.11.309
 
 - **1.11.279:** throttle تأیید ایمیل قبل از مقایسهٔ ایمیل.
 - **1.11.280:** گاتر loop برای Wonder Deals / Popular / Best Sellers.
@@ -51,12 +51,13 @@ SHA فایل commit‌شده و فایل دانلودشده از URL ریلیز 
 - **1.11.306:** اخطار لایو ناموجودشدن کالا در سبد کشویی، صفحهٔ `/cart/` و صفحهٔ `/checkout/` همراه با برچسب قرمز روی ردیف کالا و جلوگیری زنده (`/?wc-ajax=hsw_check_cart_stock`) از رفتن به مرحلهٔ بعد تا زمان حذف کالای ناموجود.
 - **1.11.307:** تجهیز تصویر اصلی گالری محصول (`.hsw-pgal__img`) و محصولات مرتبط به `srcset`، `sizes` واکنش‌گرا و `width`/`height` صریح برای حذف هشدار `Improve image delivery` لایت‌هاوس در موبایل و دسکتاپ، استفاده از سایز `woocommerce_gallery_thumbnail` برای بندانگشتی‌ها، پاک‌سازی خودکار `srcset` هنگام تغییر بندانگشتی/واریانت در `hsw-product.js`، و رفع هشدارهای Accessibility لایت‌هاوس در صفحهٔ محصول (`role="main"`، ترتیب هدینگ‌ها و حذف `alt` تکراری).
 - **1.11.308:** افزودن کنترل «حالت نمایش» (`display_mode`) در بخش ویژگی‌های کلیدی ویجت جامع صفحهٔ محصول و ویجت ویژگی‌های شاخص محصول برای انتخاب بین «لیست تیک‌دار ویژگی‌ها (پیش‌فرض)» و «توضیحات کوتاه محصول (متن معمولی)» داخل باکس `.hsw-pfeat__box`.
+- **1.11.309:** رفع خطای «شماره موبایل معتبر نیست.» در صفحهٔ پرداخت (`/payment/`) با پر کردن `$_POST` و `$_REQUEST` قبل از اجرای هوک‌های `woocommerce_checkout_process` و درگاه پرداخت، و استخراج و نرمال‌سازی شماره موبایل از همهٔ منابع حساب کاربری (`billing_phone`، `shipping_phone`، `_hsw_auth_phone`، متاهای افزونه‌های پیامکی و `user_login`) به فرمت ۱۱ رقمی انگلیسی `09xxxxxxxxx`.
 
 ## وضعیت تست
 
 | مورد | وضعیت |
 |---|---|
-| CI main/tag روی 1.11.308 | ✅ آمادهٔ پوش |
+| CI main/tag روی 1.11.309 | ✅ آمادهٔ پوش |
 | `php tools/ci-checks.php` | ✅ ۳۰ چک (۳۰ از ۳۰ پاس) |
 | `tests/qa/product-attribute-keys-wp.php` | ✅ ۱۰ چک (استیجینگ محلی) |
 | `register_controls()` همهٔ کلاس‌های ویجت | ✅ بدون خطا |

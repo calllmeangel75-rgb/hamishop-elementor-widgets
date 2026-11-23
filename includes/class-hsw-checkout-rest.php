@@ -221,7 +221,71 @@ class HSW_Checkout_Rest {
                         }
                         $value = trim( (string) $customer->$getter() );
                         if ( '' !== $value ) {
-                                return $value;
+                                return 'phone' === $key ? self::normalize_phone( $value ) : $value;
+                        }
+                }
+                if ( 'phone' === $key ) {
+                        return self::resolve_customer_phone( $customer );
+                }
+                return '';
+        }
+
+        /**
+         * Resolve the customer's phone from WC_Customer, verified OTP login meta,
+         * common Iranian SMS/OTP plugin usermeta keys, or a mobile user_login.
+         *
+         * @param WC_Customer|null $customer Customer instance.
+         * @return string Normalized phone number (e.g. 09xxxxxxxxx) or ''.
+         */
+        public static function resolve_customer_phone( $customer = null ) {
+                if ( ! $customer && function_exists( 'WC' ) ) {
+                        $customer = WC()->customer;
+                }
+                if ( $customer ) {
+                        foreach ( array( 'get_billing_phone', 'get_shipping_phone' ) as $getter ) {
+                                if ( is_callable( array( $customer, $getter ) ) ) {
+                                        $val = self::normalize_phone( (string) $customer->$getter() );
+                                        if ( '' !== $val ) {
+                                                return $val;
+                                        }
+                                }
+                        }
+                }
+                if ( ! is_user_logged_in() ) {
+                        return '';
+                }
+                $uid = get_current_user_id();
+                if ( class_exists( 'HSW_Checkout_Digital' ) ) {
+                        $verified = self::normalize_phone( HSW_Checkout_Digital::verified_phone() );
+                        if ( '' !== $verified ) {
+                                return $verified;
+                        }
+                }
+                $meta_keys = array(
+                        'billing_phone',
+                        'shipping_phone',
+                        '_hsw_auth_phone',
+                        'digits_phone',
+                        'digits_phone_no',
+                        'mobile',
+                        'phone',
+                        'user_phone',
+                        'cellphone',
+                        'wp_user_mobile',
+                        'wupp_mobile',
+                );
+                foreach ( $meta_keys as $mkey ) {
+                        $raw = (string) get_user_meta( $uid, $mkey, true );
+                        $val = self::normalize_phone( $raw );
+                        if ( '' !== $val ) {
+                                return $val;
+                        }
+                }
+                $user = wp_get_current_user();
+                if ( $user && ! empty( $user->user_login ) ) {
+                        $login_phone = self::normalize_phone( (string) $user->user_login );
+                        if ( preg_match( '/^09[0-9]{9}$/', $login_phone ) ) {
+                                return $login_phone;
                         }
                 }
                 return '';
@@ -258,16 +322,31 @@ class HSW_Checkout_Rest {
         }
 
         /**
-         * Latin digits only; a leading + survives (international numbers).
+         * Latin digits only; normalises Iranian mobile numbers (+989..., 00989...,
+         * 989..., 9...) to standard 11-digit 09xxxxxxxxx so Persian WooCommerce
+         * and Iranian payment gateways never reject them.
          *
          * @param string $value Raw input.
          * @return string
          */
-        protected static function normalize_phone( $value ) {
-                $plus  = ( 0 === strpos( ltrim( (string) $value ), '+' ) );
-                $value = HSW_Helpers::en_num( $value );
+        public static function normalize_phone( $value ) {
+                $plus   = ( 0 === strpos( ltrim( (string) $value ), '+' ) );
+                $digits = HSW_Helpers::en_num( $value );
 
-                return ( $plus && '' !== $value ) ? '+' . $value : $value;
+                if ( 0 === strpos( $digits, '00989' ) && 14 === strlen( $digits ) ) {
+                        return '0' . substr( $digits, 4 );
+                }
+                if ( 0 === strpos( $digits, '0989' ) && 13 === strlen( $digits ) ) {
+                        return '0' . substr( $digits, 3 );
+                }
+                if ( 0 === strpos( $digits, '989' ) && 12 === strlen( $digits ) ) {
+                        return '0' . substr( $digits, 2 );
+                }
+                if ( 0 === strpos( $digits, '9' ) && 10 === strlen( $digits ) ) {
+                        return '0' . $digits;
+                }
+
+                return ( $plus && '' !== $digits ) ? '+' . $digits : $digits;
         }
 
         /**

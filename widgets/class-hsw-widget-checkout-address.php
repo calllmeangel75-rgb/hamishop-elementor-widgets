@@ -480,12 +480,17 @@ class HSW_Widget_Checkout_Address extends HSW_Checkout_Base {
                         }
 
                         if ( '' === trim( $phone ) ) {
+                                $phone = (string) $c->get_shipping_phone();
+                        }
+                        if ( '' === trim( $phone ) ) {
                                 $phone = (string) $c->get_billing_phone();
                         }
                 }
 
                 /* The SMS login already proved this number; do not ask again. */
-                if ( '' === trim( (string) $phone ) && $digital && class_exists( 'HSW_Checkout_Digital' ) ) {
+                if ( '' === trim( (string) $phone ) && class_exists( 'HSW_Checkout_Rest' ) ) {
+                        $phone = HSW_Checkout_Rest::resolve_customer_phone( isset( $c ) ? $c : null );
+                } elseif ( '' === trim( (string) $phone ) && class_exists( 'HSW_Checkout_Digital' ) ) {
                         $phone = HSW_Checkout_Digital::verified_phone();
                 }
 
