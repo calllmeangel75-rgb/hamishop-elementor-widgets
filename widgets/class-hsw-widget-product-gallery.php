@@ -299,6 +299,8 @@ class HSW_Widget_Product_Gallery extends HSW_Product_Base {
 
                                 <button type="button" class="hsw-pgal__frame" data-hsw-zoom aria-label="<?php esc_attr_e( 'بزرگ‌نمایی تصویر', 'hamishop-elementor-widgets' ); ?>">
                                         <?php
+                                        $main_alt  = $first_id ? trim( (string) get_post_meta( $first_id, '_wp_attachment_image_alt', true ) ) : '';
+                                        $main_alt  = '' !== $main_alt ? $main_alt : $title;
                                         $main_html = $first_id ? wp_get_attachment_image(
                                                 $first_id,
                                                 'woocommerce_single',
@@ -306,7 +308,7 @@ class HSW_Widget_Product_Gallery extends HSW_Product_Base {
                                                 array(
                                                         'class'         => 'hsw-pgal__img skip-lazy',
                                                         'data-hsw-main' => $images[0],
-                                                        'alt'           => $title,
+                                                        'alt'           => $main_alt,
                                                         'sizes'         => '(max-width: 480px) 170px, 300px',
                                                         'loading'       => 'eager',
                                                         'fetchpriority' => 'high',
@@ -315,7 +317,7 @@ class HSW_Widget_Product_Gallery extends HSW_Product_Base {
                                                 )
                                         ) : '';
                                         if ( ! $main_html ) {
-                                                $main_html = '<img class="hsw-pgal__img skip-lazy" src="' . esc_url( $images[0] ) . '" data-hsw-main="' . esc_url( $images[0] ) . '" alt="' . esc_attr( $title ) . '" width="600" height="600" loading="eager" fetchpriority="high" data-no-lazy="1" decoding="async">';
+                                                $main_html = '<img class="hsw-pgal__img skip-lazy" src="' . esc_url( $images[0] ) . '" data-hsw-main="' . esc_url( $images[0] ) . '" alt="' . esc_attr( $main_alt ) . '" width="600" height="600" loading="eager" fetchpriority="high" data-no-lazy="1" decoding="async">';
                                         }
                                         echo $main_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image markup.
                                         ?>
@@ -327,19 +329,21 @@ class HSW_Widget_Product_Gallery extends HSW_Product_Base {
                                                         <?php foreach ( $thumbs as $i => $url ) : ?>
                                                                 <?php
                                                                 $tid        = isset( $thumb_ids[ $i ] ) ? absint( $thumb_ids[ $i ] ) : 0;
+                                                                $thumb_alt  = $tid ? trim( (string) get_post_meta( $tid, '_wp_attachment_image_alt', true ) ) : '';
+                                                                $thumb_alt  = '' !== $thumb_alt ? $thumb_alt : $title;
                                                                 $thumb_html = $tid ? wp_get_attachment_image(
                                                                         $tid,
                                                                         'woocommerce_gallery_thumbnail',
                                                                         false,
                                                                         array(
-                                                                                'alt'      => '',
+                                                                                'alt'      => $thumb_alt,
                                                                                 'sizes'    => $thumb_px . 'px',
                                                                                 'loading'  => 'lazy',
                                                                                 'decoding' => 'async',
                                                                         )
                                                                 ) : '';
                                                                 if ( ! $thumb_html ) {
-                                                                        $thumb_html = '<img src="' . esc_url( $url ) . '" alt="" width="100" height="100" loading="lazy" decoding="async">';
+                                                                        $thumb_html = '<img src="' . esc_url( $url ) . '" alt="' . esc_attr( $thumb_alt ) . '" width="100" height="100" loading="lazy" decoding="async">';
                                                                 }
                                                                 ?>
                                                                 <button type="button" class="hsw-pgal__thumb<?php echo esc_attr( 0 === $i ? ' is-active' : '' ); ?>" data-hsw-src="<?php echo esc_url( $url ); ?>" aria-label="<?php echo esc_attr( $this->image_label( $i + 1 ) ); ?>">

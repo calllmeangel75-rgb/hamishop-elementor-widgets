@@ -6,6 +6,13 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.310] - 2026-11-23
+
+### Improved (SEO, Accessibility & Performance)
+- **Image `alt` attributes read from Media Library metadata (`_wp_attachment_image_alt`) with sensible fallbacks.** Product gallery main image and thumbnails (`HSW_Widget_Product_Gallery`), related product cards (`HSW_Widget_Product_Related`), and header logo (`HSW_Header_Base`) now read `_wp_attachment_image_alt` and fall back to the product title or brand/site name instead of hardcoding empty `alt=""`.
+- **Eliminated nested `<main>` and invalid `<aside role="dialog">` landmarks.** Removed hardcoded `role="main"` from the inner wrapper in `HSW_Widget_Product_Page` (keeping `id="content" tabindex="-1"` for skip-links so Elementor Theme Builder's `<main>` container never collides with a nested main landmark), and changed `<aside role="dialog">` to `<div role="dialog">` in `HSW_Header_Base` (`.hsw-hd__drawerpanel`) and `HSW_Cart_Drawer` (`.hsw-hd__cartpanel`).
+- **Header logo sizing, search select contrast, and smart font preload.** `HSW_Header_Base::brand_html()` now passes the real rendered logo box size (`array(44, 44)` at default `44px` square, scaling cleanly for wide logos) with `'fetchpriority' => false` so WordPress does not steal high fetch priority from the LCP image; `.hsw-hd__searchselect` sets `#1e222a` on `#ffffff` for WCAG AAA contrast; and `HSW_Assets::preload_font()` automatically skips preloading `vazirmatn.woff2` when the active HSW Palette font is not Vazirmatn (while still honoring the `hsw_preload_font` filter).
+
 ## [1.11.309] - 2026-11-23
 
 ### Fixed

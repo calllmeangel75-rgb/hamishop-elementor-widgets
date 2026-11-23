@@ -4,7 +4,7 @@ Tags: elementor, woocommerce, widgets, product loop, rtl, persian
 Requires at least: 6.0
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 1.11.309
+Stable tag: 1.11.310
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,9 @@ HamiShop مجموعه‌ای از ویجت‌های المنتور است که �
 نه. ویجت‌ها، تنظیمات صفحه‌ها و پالت رنگی جای دیگری ذخیره می‌شوند و آپدیت فقط کد را عوض می‌کند. پاک‌سازی کش‌ها در پس‌زمینه و مرحله‌ای انجام می‌شود.
 
 == Changelog ==
+
+= 1.11.310 =
+* سئو تصاویر و دسترسی‌پذیری (Lighthouse): خواندن مقدار `alt` از متای رسانه (`_wp_attachment_image_alt`) با fallback به عنوان محصول/نام برند در بندانگشتی‌های گالری محصول، محصولات مرتبط و لوگوی هدر؛ حذف `role="main"` تودرتو از رپر داخلی ویجت جامع صفحهٔ محصول؛ تبدیل `<aside role="dialog">` به `<div role="dialog">` در منوی کشویی موبایل و سبد کشویی؛ بهینه‌سازی ابعاد لوگو (`width`/`height` و `sizes` متناسب با عرض تنظیم‌شده و `'fetchpriority' => false`)؛ کنتراست استاندارد `#1E222A` روی `#FFFFFF` برای `.hsw-hd__searchselect`؛ و غیرفعالسازی خودکار preload فونت `vazirmatn.woff2` وقتی سایت فونت دیگری در پالت انتخاب کرده است.
 
 = 1.11.309 =
 * رفع خطای «شماره موبایل معتبر نیست.» در صفحهٔ پرداخت (`/payment/`): چون دکمهٔ پرداخت درخواست JSON به اندپوینت REST (`/hsw/v1/checkout/complete`) می‌فرستد، متغیرهای `$_POST` و `$_REQUEST` هنگام اجرای هوک‌های `woocommerce_checkout_process` و درگاه پرداخت خالی بودند و افزونه‌های اعتبارسنجی موبایل (ووکامرس فارسی، پیامک، دیجیتس و درگاه‌ها) خطای نامعتبر بودن شماره موبایل می‌دادند. اکنون `$_POST` و `$_REQUEST` با داده‌های نرمال‌شدهٔ سفارش پر می‌شوند، شماره موبایل از همهٔ منابع حساب کاربری (`billing_phone`، `shipping_phone`، لاگین پیامکی `_hsw_auth_phone`، متاهای افزونه‌های پیامکی و `user_login`) خوانده و به فرمت ۱۱ رقمی انگلیسی `09xxxxxxxxx` تبدیل می‌شود.

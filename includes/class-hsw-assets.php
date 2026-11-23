@@ -186,7 +186,16 @@ class HSW_Assets {
         }
 
         public function preload_font() {
-        	if ( ! apply_filters( 'hsw_preload_font', true ) ) {
+        	$default_preload = true;
+        	if ( class_exists( 'HSW_Palette' ) ) {
+        		$pal  = HSW_Palette::values();
+        		$font = isset( $pal['font'] ) ? trim( (string) $pal['font'] ) : '';
+        		if ( '' !== $font && false === stripos( $font, 'Vazirmatn' ) ) {
+        			$default_preload = false;
+        		}
+        	}
+
+        	if ( ! apply_filters( 'hsw_preload_font', $default_preload ) ) {
         		return;
         	}
         

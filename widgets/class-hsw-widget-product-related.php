@@ -233,15 +233,17 @@ class HSW_Widget_Product_Related extends HSW_Product_Base {
 				<div class="hsw-prel__track" data-hsw-track>
 					<?php foreach ( $products as $p ) : ?>
 						<?php
-						$pid      = $p->get_id();
-						$link     = get_permalink( $pid );
-						$thumb_id = $p->get_image_id();
-						$img_html = $thumb_id ? wp_get_attachment_image(
+						$pid       = $p->get_id();
+						$link      = get_permalink( $pid );
+						$thumb_id  = $p->get_image_id();
+						$thumb_alt = $thumb_id ? trim( (string) get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) ) : '';
+						$thumb_alt = '' !== $thumb_alt ? $thumb_alt : $p->get_name();
+						$img_html  = $thumb_id ? wp_get_attachment_image(
 							$thumb_id,
 							'woocommerce_thumbnail',
 							false,
 							array(
-								'alt'      => '',
+								'alt'      => $thumb_alt,
 								'sizes'    => '(max-width: 767px) 42vw, 220px',
 								'loading'  => 'lazy',
 								'decoding' => 'async',
@@ -250,7 +252,7 @@ class HSW_Widget_Product_Related extends HSW_Product_Base {
 						if ( ! $img_html ) {
 							$img = get_the_post_thumbnail_url( $pid, 'woocommerce_thumbnail' );
 							if ( $img ) {
-								$img_html = '<img src="' . esc_url( $img ) . '" alt="" width="300" height="300" loading="lazy" decoding="async">';
+								$img_html = '<img src="' . esc_url( $img ) . '" alt="' . esc_attr( $thumb_alt ) . '" width="300" height="300" loading="lazy" decoding="async">';
 							}
 						}
 						$price = HSW_Helpers::price_html_fa( $p->get_price_html() );

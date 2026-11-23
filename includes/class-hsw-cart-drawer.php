@@ -225,13 +225,13 @@ class HSW_Cart_Drawer {
 
 		$html  = '<div class="hsw-hd__cartdrawer" id="' . esc_attr( $id ) . '" data-hsw-cart-drawer aria-hidden="true">';
 		$html .= '<div class="hsw-hd__cartoverlay" data-hsw-cart-close></div>';
-		$html .= '<aside class="hsw-hd__cartpanel" role="dialog" aria-modal="true" aria-labelledby="' . esc_attr( $title_id ) . '">';
+		$html .= '<div class="hsw-hd__cartpanel" role="dialog" aria-modal="true" aria-labelledby="' . esc_attr( $title_id ) . '">';
 		$html .= '<div class="hsw-hd__carthead">';
 		$html .= '<span class="hsw-hd__carttitle" id="' . esc_attr( $title_id ) . '">' . HSW_Helpers::icon( 'shopping_cart' ) . '<span>' . esc_html( $args['title'] ) . '</span>' . self::count_html() . '</span>';
 		$html .= '<button type="button" class="hsw-hd__cartclose" data-hsw-cart-close aria-label="' . esc_attr( $args['close_text'] ) . '">' . HSW_Helpers::icon( 'close' ) . '</button>';
 		$html .= '</div>';
 		$html .= self::contents( $args );
-		$html .= '</aside>';
+		$html .= '</div>';
 		$html .= '</div>';
 
 		return $html;

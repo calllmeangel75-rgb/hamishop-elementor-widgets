@@ -305,7 +305,7 @@ class HSW_Widget_Product_Page extends HSW_Product_Base {
          */
         protected function render() {
                 $root       = $this->root_class( 'cpage', 'hsw-cp hsw-cp--product' );
-                $main_attrs = $this->is_demo() ? '' : ' id="content" role="main" tabindex="-1"';
+                $main_attrs = $this->is_demo() ? '' : ' id="content" tabindex="-1"';
 
                 echo '<div class="' . esc_attr( $root ) . '"' . $main_attrs . '>';
 

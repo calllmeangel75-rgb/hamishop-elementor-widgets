@@ -7,19 +7,19 @@
 
 | مورد | مقدار |
 |---|---|
-| نسخه | **1.11.309** |
+| نسخه | **1.11.310** |
 | تاریخ | 2026-11-23 |
 | کامیت | `pending` |
-| تگ | `v1.11.309` |
-| ریلیز | <https://github.com/calllmeangel75-rgb/hamishop-elementor-widgets/releases/tag/v1.11.309> |
-| ZIP | `release-downloads/hamishop-elementor-widgets-1.11.309.zip` |
-| SHA-256 | `99e5c53a9b2d472899a68b979c70ad263d1ca81a298f247a4a6efa5cfd61ed89` |
+| تگ | `v1.11.310` |
+| ریلیز | <https://github.com/calllmeangel75-rgb/hamishop-elementor-widgets/releases/tag/v1.11.310> |
+| ZIP | `release-downloads/hamishop-elementor-widgets-1.11.310.zip` |
+| SHA-256 | `277d2246b7ceb6f9d6824d40d2cf7681a14fae0895919496c6306f4fc569bc00` |
 | تعداد ویجت | **۶۳** (۱۶ اصلی + ۴۷ بخش مستقل) |
 | CI | main و tag سبز |
 
 SHA فایل commit‌شده و فایل دانلودشده از URL ریلیز یکسان است (`cmp`).
 
-## تغییرات از 1.11.279 تا 1.11.309
+## تغییرات از 1.11.279 تا 1.11.310
 
 - **1.11.279:** throttle تأیید ایمیل قبل از مقایسهٔ ایمیل.
 - **1.11.280:** گاتر loop برای Wonder Deals / Popular / Best Sellers.
@@ -52,12 +52,13 @@ SHA فایل commit‌شده و فایل دانلودشده از URL ریلیز 
 - **1.11.307:** تجهیز تصویر اصلی گالری محصول (`.hsw-pgal__img`) و محصولات مرتبط به `srcset`، `sizes` واکنش‌گرا و `width`/`height` صریح برای حذف هشدار `Improve image delivery` لایت‌هاوس در موبایل و دسکتاپ، استفاده از سایز `woocommerce_gallery_thumbnail` برای بندانگشتی‌ها، پاک‌سازی خودکار `srcset` هنگام تغییر بندانگشتی/واریانت در `hsw-product.js`، و رفع هشدارهای Accessibility لایت‌هاوس در صفحهٔ محصول (`role="main"`، ترتیب هدینگ‌ها و حذف `alt` تکراری).
 - **1.11.308:** افزودن کنترل «حالت نمایش» (`display_mode`) در بخش ویژگی‌های کلیدی ویجت جامع صفحهٔ محصول و ویجت ویژگی‌های شاخص محصول برای انتخاب بین «لیست تیک‌دار ویژگی‌ها (پیش‌فرض)» و «توضیحات کوتاه محصول (متن معمولی)» داخل باکس `.hsw-pfeat__box`.
 - **1.11.309:** رفع خطای «شماره موبایل معتبر نیست.» در صفحهٔ پرداخت (`/payment/`) با پر کردن `$_POST` و `$_REQUEST` قبل از اجرای هوک‌های `woocommerce_checkout_process` و درگاه پرداخت، و استخراج و نرمال‌سازی شماره موبایل از همهٔ منابع حساب کاربری (`billing_phone`، `shipping_phone`، `_hsw_auth_phone`، متاهای افزونه‌های پیامکی و `user_login`) به فرمت ۱۱ رقمی انگلیسی `09xxxxxxxxx`.
+- **1.11.310:** خواندن `alt` تصاویر از `_wp_attachment_image_alt` (با fallback به عنوان محصول/نام برند) در گالری محصول، محصولات مرتبط و لوگوی هدر؛ حذف `role="main"` تودرتو از رپر داخلی صفحهٔ محصول؛ تبدیل `<aside role="dialog">` به `<div role="dialog">` در منو و سبد کشویی؛ بهینه‌سازی ابعاد لوگو (`44x44` / متناسب با عرض لوگو و `'fetchpriority' => false`)؛ کنتراست `#1E222A` روی `#FFFFFF` در `.hsw-hd__searchselect`؛ و غیرفعالسازی خودکار preload فونت `vazirmatn.woff2` وقتی فونت پالت غیر از وزیرمتن است.
 
 ## وضعیت تست
 
 | مورد | وضعیت |
 |---|---|
-| CI main/tag روی 1.11.309 | ✅ آمادهٔ پوش |
+| CI main/tag روی 1.11.310 | ✅ آمادهٔ پوش |
 | `php tools/ci-checks.php` | ✅ ۳۰ چک (۳۰ از ۳۰ پاس) |
 | `tests/qa/product-attribute-keys-wp.php` | ✅ ۱۰ چک (استیجینگ محلی) |
 | `register_controls()` همهٔ کلاس‌های ویجت | ✅ بدون خطا |

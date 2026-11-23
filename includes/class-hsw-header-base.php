@@ -246,36 +246,46 @@ abstract class HSW_Header_Base extends HSW_Widget_Base {
 			 * the viewport on a phone.
 			 */
 			$logo_cap   = isset( $s['logo_width']['size'] ) ? (float) $s['logo_width']['size'] : 44.0;
+			$logo_h     = max( 16, (int) round( $logo_cap ) );
 			$logo_box   = $logo_ratio > 0 ? (int) round( $logo_ratio * max( 1.0, $logo_cap ) ) : 0;
 			/* The CSS also caps at the file's own width, so never claim more. */
 			if ( $logo_box > 0 && $logo_width > 0 ) {
 				$logo_box = min( $logo_box, $logo_width );
 			}
-			$logo_sizes = $logo_box > 0 ? 'min(' . $logo_box . 'px, 38vw)' : '(max-width: 767px) 38vw, 264px';
+			$logo_w     = $logo_box > 0 ? $logo_box : $logo_h;
+			$logo_sizes = $logo_box > 0
+				? ( $logo_box <= 64 ? $logo_box . 'px' : 'min(' . $logo_box . 'px, 38vw)' )
+				: $logo_h . 'px';
+			$logo_alt   = trim( (string) get_post_meta( $logo_id, '_wp_attachment_image_alt', true ) );
+			$logo_alt   = '' !== $logo_alt ? $logo_alt : $aria_name;
 
 			$logo = wp_get_attachment_image(
 				$logo_id,
-				array( 320, 320 ),
+				array( $logo_w, $logo_h ),
 				false,
 				array(
 					/*
 					 * The logo is the top of the page: LiteSpeed Cache and WP
 					 * Rocket swap any image without `skip-lazy` for a 1x1 GIF
 					 * and load it after the JS, which is what turned a static
-					 * brand mark into a late arrival. Same two hints the archive
-					 * card uses for its first image.
+					 * brand mark into a late arrival. Keep `fetchpriority => false`
+					 * so WP core does not steal high priority from the real LCP image.
 					 */
 					'class'         => 'hsw-hd__logoimg skip-lazy',
-					'alt'           => '',
+					'alt'           => $logo_alt,
 					'sizes'         => $logo_sizes,
 					'loading'       => 'eager',
+					'fetchpriority' => false,
 					'data-no-lazy'  => '1',
 					'decoding'      => 'async',
 				)
 			);
 		}
 		if ( ! $logo && ! empty( $s['logo']['url'] ) ) {
-			$logo = '<img class="hsw-hd__logoimg skip-lazy" src="' . esc_url( $s['logo']['url'] ) . '" alt="" width="150" height="150" loading="eager" fetchpriority="high" data-no-lazy="1" decoding="async">';
+			$fallback_h   = isset( $s['logo_width']['size'] ) ? max( 16, (int) round( (float) $s['logo_width']['size'] ) ) : 44;
+			$fallback_alt = $logo_id ? trim( (string) get_post_meta( $logo_id, '_wp_attachment_image_alt', true ) ) : '';
+			$fallback_alt = '' !== $fallback_alt ? $fallback_alt : $aria_name;
+			$logo         = '<img class="hsw-hd__logoimg skip-lazy" src="' . esc_url( $s['logo']['url'] ) . '" alt="' . esc_attr( $fallback_alt ) . '" width="' . esc_attr( (string) $fallback_h ) . '" height="' . esc_attr( (string) $fallback_h ) . '" loading="eager" data-no-lazy="1" decoding="async">';
 		}
 
 		$shine        = isset( $s['logo_shine'] ) && 'yes' === $s['logo_shine'];
@@ -692,7 +702,7 @@ abstract class HSW_Header_Base extends HSW_Widget_Base {
 		 */
 		$out  = '<div class="hsw-hd__drawer" id="' . esc_attr( $id ) . '" data-hsw-hd-drawer aria-hidden="true" inert>';
 		$out .= '<div class="hsw-hd__draweroverlay" data-hsw-hd-drawer-close></div>';
-		$out .= '<aside class="hsw-hd__drawerpanel" role="dialog" aria-modal="true" aria-label="' . esc_attr__( 'منوی موبایل', 'hamishop-elementor-widgets' ) . '">';
+		$out .= '<div class="hsw-hd__drawerpanel" role="dialog" aria-modal="true" aria-label="' . esc_attr__( 'منوی موبایل', 'hamishop-elementor-widgets' ) . '">';
 		$out .= '<div class="hsw-hd__drawerhead">' . $this->brand_html( $s );
 		$out .= '<button class="hsw-hd__drawerclose" type="button" data-hsw-hd-drawer-close aria-label="' . esc_attr__( 'بستن منو', 'hamishop-elementor-widgets' ) . '">' . HSW_Helpers::icon( 'close' ) . '</button>';
 		$out .= '</div>';
@@ -745,7 +755,7 @@ abstract class HSW_Header_Base extends HSW_Widget_Base {
 		}
 		$out .= '</div></div>';
 
-		$out .= '</aside></div>';
+		$out .= '</div></div>';
 
 		return $out;
 	}

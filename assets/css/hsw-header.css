@@ -545,13 +545,18 @@ body.admin-bar .hsw-hd--minimal.hsw-hd--sticky { --hsw-hd-top: 48px; }
 	border: 0 !important;
 	border-inline-end: 1px solid var(--hsw-hd-border) !important;
 	border-radius: 0;
-	background: transparent;
+	background-color: var(--hsw-hd-search-select-bg, #ffffff);
 	box-shadow: none !important;
-	color: var(--hsw-hd-muted-aa);
+	color: var(--hsw-hd-search-select-c, #1e222a);
 	font-size: 11px;
 	font-weight: 600;
 	cursor: pointer;
 	outline: none;
+}
+
+.hsw-hd__searchselect option {
+	background-color: var(--hsw-hd-search-select-bg, #ffffff);
+	color: var(--hsw-hd-search-select-c, #1e222a);
 }
 
 .hsw-hd__searchfield {
