@@ -413,6 +413,79 @@ hsw_ci(
 	( $inline_css_ok ? '' : 'inline qty width rule not scoped ' ) . ( $oos_remove_ok ? '' : 'OOS guard still blocks cart removal' )
 );
 
+/* ---------------------------------------------------------------------
+ * 6k) Every HSW_*::method() static call targets a real method
+ *
+ * Prevents regressions like `HSW_Palette::values()` in `wp_head` (which
+ * caused a WSOD when `HSW_Palette` only had `get()`). Uses PHP's tokenizer
+ * so docblock prose mentioning historical errors is ignored.
+ * ------------------------------------------------------------------- */
+$hsw_class_methods = array();
+$hsw_class_parents = array();
+$hsw_php_files     = array_merge(
+	array( $root . '/hamishop-elementor-widgets.php' ),
+	glob( $root . '/includes/*.php' ) ?: array(),
+	glob( $root . '/widgets/*.php' ) ?: array()
+);
+foreach ( $hsw_php_files as $php_file ) {
+	$src = (string) file_get_contents( $php_file );
+	if ( preg_match_all( '/\b(?:class|trait)\s+(HSW_[A-Za-z0-9_]+)(?:\s+extends\s+(HSW_[A-Za-z0-9_]+))?/', $src, $cm, PREG_SET_ORDER ) ) {
+		preg_match_all( '/\bfunction\s+([A-Za-z0-9_]+)\s*\(/', $src, $fm );
+		$fns = $fm[1] ?? array();
+		foreach ( $cm as $c ) {
+			$cn = $c[1];
+			$hsw_class_methods[ $cn ] = array_unique( array_merge( $hsw_class_methods[ $cn ] ?? array(), $fns ) );
+			if ( ! empty( $c[2] ) ) {
+				$hsw_class_parents[ $cn ] = $c[2];
+			}
+		}
+		if ( preg_match_all( '/\buse\s+(HSW_[A-Za-z0-9_]+)\s*;/', $src, $um ) ) {
+			foreach ( $cm as $c ) {
+				foreach ( $um[1] as $tr ) {
+					$hsw_class_parents[ $c[1] . ':' . $tr ] = $tr;
+				}
+			}
+		}
+	}
+}
+$hsw_has_method = function ( $cls, $fn ) use ( &$hsw_has_method, $hsw_class_methods, $hsw_class_parents ) {
+	if ( in_array( $fn, $hsw_class_methods[ $cls ] ?? array(), true ) ) {
+		return true;
+	}
+	if ( isset( $hsw_class_parents[ $cls ] ) && $hsw_has_method( $hsw_class_parents[ $cls ], $fn ) ) {
+		return true;
+	}
+	foreach ( $hsw_class_parents as $k => $tr ) {
+		if ( 0 === strpos( $k, $cls . ':' ) && in_array( $fn, $hsw_class_methods[ $tr ] ?? array(), true ) ) {
+			return true;
+		}
+	}
+	return false;
+};
+$bad_static_calls = array();
+foreach ( $hsw_php_files as $php_file ) {
+	$tokens   = token_get_all( (string) file_get_contents( $php_file ) );
+	$stripped = '';
+	foreach ( $tokens as $tok ) {
+		if ( is_array( $tok ) && in_array( $tok[0], array( T_COMMENT, T_DOC_COMMENT, T_CONSTANT_ENCAPSED_STRING ), true ) ) {
+			continue;
+		}
+		$stripped .= is_array( $tok ) ? $tok[1] : $tok;
+	}
+	if ( preg_match_all( '/\b(HSW_[A-Za-z0-9_]+)::([A-Za-z0-9_]+)\s*\(/', $stripped, $sm, PREG_SET_ORDER ) ) {
+		foreach ( $sm as $call ) {
+			if ( isset( $hsw_class_methods[ $call[1] ] ) && ! $hsw_has_method( $call[1], $call[2] ) ) {
+				$bad_static_calls[] = basename( $php_file ) . ':' . $call[1] . '::' . $call[2] . '()';
+			}
+		}
+	}
+}
+hsw_ci(
+	'php: every HSW_*::method() static call exists',
+	! $bad_static_calls,
+	$bad_static_calls ? implode( ', ', array_unique( $bad_static_calls ) ) : 'all resolved'
+);
+
 /* -------------------------------------------------------------------------
  * 7) Documentation set
  * ---------------------------------------------------------------------- */

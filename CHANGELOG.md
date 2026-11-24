@@ -6,6 +6,12 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.314] - 2026-11-24
+
+### Fixed (Critical Hotfix — `wp_head` Fatal Error / White Screen of Death)
+- **Fixed `Uncaught Error: Call to undefined method HSW_Palette::values()` in `HSW_Assets::preload_font()` (`includes/class-hsw-assets.php`, `includes/class-hsw-palette.php`).** In `v1.11.310`, `HSW_Assets::preload_font()` (hooked to `wp_head` on every frontend page) called `HSW_Palette::values()`, whereas `HSW_Palette` defines `get()`. When error display is enabled, PHP stopped inside `<head>` with that uncaught error; when error display is off, the aborted `<head>` output produced a blank white screen. Switched `HSW_Assets::preload_font()` to `HSW_Palette::get()` guarded by `method_exists( 'HSW_Palette', 'get' )`, and added `HSW_Palette::values()` as a backwards-compatible alias for `get()` so OPcache mixed states or third-party snippets never fatal.
+- **Static method regression guard (`tools/ci-checks.php`).** Added check `6k` using PHP's tokenizer (`token_get_all`) to verify that every `HSW_*::method()` call across `hamishop-elementor-widgets.php`, `includes/*.php`, and `widgets/*.php` resolves to a declared method on the class, its parent chain, or its traits.
+
 ## [1.11.313] - 2026-11-24
 
 ### Fixed & Improved (Blog Archive: Search Box Layout, Lighthouse 100, Agentic Browsing 3/3 & CLS = 0)

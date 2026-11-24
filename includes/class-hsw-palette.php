@@ -263,6 +263,15 @@ class HSW_Palette {
 	}
 
 	/**
+	 * Backwards-compatible alias for {@see self::get()}.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function values() {
+		return self::get();
+	}
+
+	/**
 	 * CSS custom properties for the current palette.
 	 *
 	 * Two groups on purpose:

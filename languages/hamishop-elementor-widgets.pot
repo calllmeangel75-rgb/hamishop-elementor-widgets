@@ -39,7 +39,7 @@ msgstr ""
 msgid "%s را وارد کنید."
 msgstr ""
 
-#: includes/class-hsw-palette.php:821
+#: includes/class-hsw-palette.php:830
 msgid "%s رنگ"
 msgstr ""
 
@@ -273,7 +273,7 @@ msgstr ""
 msgid "آخرین تراکنش‌ها"
 msgstr ""
 
-#: includes/class-hsw-palette.php:794
+#: includes/class-hsw-palette.php:803
 msgid "آخرین ذخیره‌سازی: %s"
 msgstr ""
 
@@ -651,7 +651,7 @@ msgstr ""
 msgid "آیکون‌های اعتماد"
 msgstr ""
 
-#: includes/class-hsw-palette.php:969
+#: includes/class-hsw-palette.php:978
 msgid "آیکون‌های هدر و هدر پنل حساب"
 msgstr ""
 
@@ -739,7 +739,7 @@ msgstr ""
 msgid "ادامه و ورود به مرحله پرداخت"
 msgstr ""
 
-#: includes/class-hsw-palette.php:931
+#: includes/class-hsw-palette.php:940
 msgid "ادامه و پرداخت"
 msgstr ""
 
@@ -777,7 +777,7 @@ msgid "ارزان‌ترین"
 msgstr ""
 
 #: includes/class-hsw-account-support.php:1219
-#: includes/class-hsw-palette.php:941
+#: includes/class-hsw-palette.php:950
 msgid "ارسال"
 msgstr ""
 
@@ -1708,7 +1708,7 @@ msgstr ""
 msgid "اگر این درخواست از طرف شما نبوده، این ایمیل را نادیده بگیرید."
 msgstr ""
 
-#: includes/class-hsw-palette.php:846
+#: includes/class-hsw-palette.php:855
 msgid "اگر این کادر پر باشد، بر فهرست بالا اولویت دارد."
 msgstr ""
 
@@ -1887,7 +1887,7 @@ msgstr ""
 msgid "این درخواست دیگر در انتظار نیست."
 msgstr ""
 
-#: includes/class-hsw-palette.php:784
+#: includes/class-hsw-palette.php:793
 msgid "این رنگ‌ها به همهٔ ویجت‌های HamiShop اعمال می‌شوند. بخش «پالت رنگ ویجت» از تنظیمات المنتور حذف شده است تا این صفحه تنها منبع رنگ باشد؛ کنترل‌های رنگی عنصربه‌عنصر (مثل بج تخفیف و دکمه‌ها) همچنان اولویت دارند."
 msgstr ""
 
@@ -1971,7 +1971,7 @@ msgstr ""
 msgid "این مقدار روی همهٔ @font-faceها نوشته می‌شود؛ اگر optional یا block باشد فونت گاهی روی Tahoma می‌ماند. آن را swap یا خالی بگذارید."
 msgstr ""
 
-#: includes/class-hsw-palette.php:723
+#: includes/class-hsw-palette.php:732
 msgid "این مقدارها رنگ معتبر نبودند و ذخیره نشدند؛ مقدار قبلی حفظ شد: %s"
 msgstr ""
 
@@ -2150,7 +2150,7 @@ msgid "بازنشانی به تم پیش‌فرض"
 msgstr ""
 
 #: includes/class-hsw-branding.php:657
-#: includes/class-hsw-palette.php:889
+#: includes/class-hsw-palette.php:898
 msgid "بازنشانی به پیش‌فرض"
 msgstr ""
 
@@ -2629,7 +2629,7 @@ msgstr ""
 msgid "برند ذخیره شد."
 msgstr ""
 
-#: includes/class-hsw-palette.php:772
+#: includes/class-hsw-palette.php:781
 msgid "برند و تعامل"
 msgstr ""
 
@@ -3569,7 +3569,7 @@ msgstr ""
 msgid "تب‌های بیشتر"
 msgstr ""
 
-#: includes/class-hsw-palette.php:937
+#: includes/class-hsw-palette.php:946
 msgid "تب‌های صفحهٔ محصول"
 msgstr ""
 
@@ -3979,7 +3979,7 @@ msgstr ""
 msgid "تغییرات ذخیره نشده"
 msgstr ""
 
-#: includes/class-hsw-palette.php:892
+#: includes/class-hsw-palette.php:901
 msgid "تغییرات پس از ذخیره، بلافاصله در فروشگاه اعمال می‌شود."
 msgstr ""
 
@@ -4059,7 +4059,7 @@ msgstr ""
 msgid "تنظیم دستی موجودی توسط مدیر"
 msgstr ""
 
-#: includes/class-hsw-palette.php:820
+#: includes/class-hsw-palette.php:829
 msgid "تنظیم متغیرهای رنگی"
 msgstr ""
 
@@ -5446,7 +5446,7 @@ msgstr ""
 msgid "خروجی درگاه پرداخت"
 msgstr ""
 
-#: includes/class-hsw-palette.php:963
+#: includes/class-hsw-palette.php:972
 #: includes/class-hsw-widget-base.php:869
 #: includes/class-hsw-widget-base.php:3200
 msgid "خرید"
@@ -6023,7 +6023,7 @@ msgstr ""
 msgid "دستورهای درگاه (کارت‌به‌کارت، کد پیگیری و…) مثل صفحهٔ تشکر خود ووکامرس."
 msgstr ""
 
-#: includes/class-hsw-palette.php:959
+#: includes/class-hsw-palette.php:968
 msgid "دستگاه فشارسنج دیجیتال بازویی"
 msgstr ""
 
@@ -6213,7 +6213,7 @@ msgstr ""
 msgid "دکمهٔ اشتراک‌گذاری"
 msgstr ""
 
-#: includes/class-hsw-palette.php:930
+#: includes/class-hsw-palette.php:939
 #: widgets/class-hsw-widget-complete-actions.php:44
 msgid "دکمهٔ اصلی"
 msgstr ""
@@ -6325,7 +6325,7 @@ msgstr ""
 msgid "دکمهٔ شیشه‌ای که به صفحهٔ اصلی برمی‌گردد."
 msgstr ""
 
-#: includes/class-hsw-palette.php:932
+#: includes/class-hsw-palette.php:941
 msgid "دکمهٔ فرعی"
 msgstr ""
 
@@ -6370,7 +6370,7 @@ msgstr ""
 msgid "دکمه‌ها و آواتار"
 msgstr ""
 
-#: includes/class-hsw-palette.php:928
+#: includes/class-hsw-palette.php:937
 msgid "دکمه‌ها و لینک‌ها"
 msgstr ""
 
@@ -6530,7 +6530,7 @@ msgstr ""
 msgid "ذخیره تنظیمات"
 msgstr ""
 
-#: includes/class-hsw-palette.php:886
+#: includes/class-hsw-palette.php:895
 msgid "ذخیره پالت"
 msgstr ""
 
@@ -7933,7 +7933,7 @@ msgstr ""
 msgid "ساخته نشده"
 msgstr ""
 
-#: includes/class-hsw-palette.php:787
+#: includes/class-hsw-palette.php:796
 msgid "سازگار با قالب و ویجت‌های المنتور"
 msgstr ""
 
@@ -8244,7 +8244,7 @@ msgstr ""
 msgid "سلام، برای تأیید ایمیل خود در %s این کد را در پنل حساب کاربری وارد کنید:"
 msgstr ""
 
-#: includes/class-hsw-palette.php:976
+#: includes/class-hsw-palette.php:985
 msgid "سلام، به حساب کاربری خوش آمدید"
 msgstr ""
 
@@ -10018,12 +10018,12 @@ msgstr ""
 msgid "فونت پایه ویجت"
 msgstr ""
 
-#: includes/class-hsw-palette.php:827
-#: includes/class-hsw-palette.php:831
+#: includes/class-hsw-palette.php:836
+#: includes/class-hsw-palette.php:840
 msgid "فونت پیش‌فرض ویجت‌ها"
 msgstr ""
 
-#: includes/class-hsw-palette.php:828
+#: includes/class-hsw-palette.php:837
 msgid "فونت‌های کتابخانهٔ وردپرس، فونت‌های سفارشی المنتور و تایپوگرافی کیت اینجا فهرست می‌شوند. اگر فونت شما در فهرست نیست — مثلاً یک فونت متغیر (variable) که فقط با @font-face در استایل قالب لود شده — نام دقیق خانواده را در کادر پایین بنویسید؛ همان مقدار در CSS استفاده می‌شود."
 msgstr ""
 
@@ -11157,7 +11157,7 @@ msgstr ""
 msgid "متن نقطه فعال"
 msgstr ""
 
-#: includes/class-hsw-palette.php:774
+#: includes/class-hsw-palette.php:783
 msgid "متن و سطوح"
 msgstr ""
 
@@ -11582,7 +11582,7 @@ msgstr ""
 msgid "مراحل ثبت سفارش"
 msgstr ""
 
-#: includes/class-hsw-palette.php:773
+#: includes/class-hsw-palette.php:782
 #: widgets/class-hsw-widget-checkout-top.php:286
 #: widgets/class-hsw-widget-pay-top.php:398
 msgid "مراحل خرید"
@@ -11827,7 +11827,7 @@ msgstr ""
 msgid "مشتریان طلایی — شارژ گروهی"
 msgstr ""
 
-#: includes/class-hsw-palette.php:939
+#: includes/class-hsw-palette.php:948
 msgid "مشخصات"
 msgstr ""
 
@@ -12068,7 +12068,7 @@ msgstr ""
 msgid "موبایل: استفاده خودکار از داده محصول"
 msgstr ""
 
-#: includes/class-hsw-palette.php:948
+#: includes/class-hsw-palette.php:957
 #: widgets/class-hsw-offer.php:894
 msgid "موجود"
 msgstr ""
@@ -12254,7 +12254,7 @@ msgstr ""
 msgid "نام خانوادگی"
 msgstr ""
 
-#: includes/class-hsw-palette.php:841
+#: includes/class-hsw-palette.php:850
 msgid "نام دقیق فونت — مثال: IRANSansXFaNum"
 msgstr ""
 
@@ -12351,7 +12351,7 @@ msgstr ""
 msgid "نام، شماره تماس، استان، شهر و نشانی را کامل کنید."
 msgstr ""
 
-#: includes/class-hsw-palette.php:950
+#: includes/class-hsw-palette.php:959
 #: widgets/class-hsw-offer.php:906
 #: widgets/class-hsw-widget-archive-grid.php:333
 #: widgets/class-hsw-widget-archive-grid.php:516
@@ -12549,7 +12549,7 @@ msgstr ""
 msgid "نظر"
 msgstr ""
 
-#: includes/class-hsw-palette.php:940
+#: includes/class-hsw-palette.php:949
 msgid "نظرات"
 msgstr ""
 
@@ -12858,7 +12858,7 @@ msgid "نمایش گزینهٔ خروج"
 msgstr ""
 
 #: includes/class-hsw-branding.php:624
-#: includes/class-hsw-palette.php:924
+#: includes/class-hsw-palette.php:933
 msgid "نمایشی"
 msgstr ""
 
@@ -13116,7 +13116,7 @@ msgstr ""
 msgid "هدر و ناوبری"
 msgstr ""
 
-#: includes/class-hsw-palette.php:776
+#: includes/class-hsw-palette.php:785
 msgid "هدر و پنل حساب"
 msgstr ""
 
@@ -13152,11 +13152,11 @@ msgstr ""
 msgid "هر ردیفی که اینجا اضافه کنی، داخل همین پنل دیده می‌شود. برای اینکه یک آیتم منو این پنل را باز کند، در «آیتم‌های منو» همین شمارهٔ پنل را انتخاب کن."
 msgstr ""
 
-#: includes/class-hsw-palette.php:809
+#: includes/class-hsw-palette.php:818
 msgid "هر رنگ را از دکمهٔ گزینش رنگ یا با وارد کردن کد HEX تغییر دهید؛ ستون کنار، همان لحظه نشان می‌دهد هر رنگ کجای سایت استفاده می‌شود."
 msgstr ""
 
-#: includes/class-hsw-palette.php:899
+#: includes/class-hsw-palette.php:908
 msgid "هر رنگ کجا دیده می‌شود"
 msgstr ""
 
@@ -13593,11 +13593,11 @@ msgstr ""
 msgid "وضعیت، اقلام و جزئیات هر سفارش را از اینجا پیگیری کنید."
 msgstr ""
 
-#: includes/class-hsw-palette.php:775
+#: includes/class-hsw-palette.php:784
 msgid "وضعیت‌ها"
 msgstr ""
 
-#: includes/class-hsw-palette.php:946
+#: includes/class-hsw-palette.php:955
 msgid "وضعیت‌ها و برچسب‌ها"
 msgstr ""
 
@@ -13760,24 +13760,24 @@ msgstr ""
 msgid "پالت آماده"
 msgstr ""
 
-#: includes/class-hsw-palette.php:679
+#: includes/class-hsw-palette.php:688
 msgid "پالت به مقدار پیش‌فرض بازگشت."
 msgstr ""
 
-#: includes/class-hsw-palette.php:888
+#: includes/class-hsw-palette.php:897
 msgid "پالت به پیش‌فرض بازگردد؟"
 msgstr ""
 
-#: includes/class-hsw-palette.php:539
-#: includes/class-hsw-palette.php:540
+#: includes/class-hsw-palette.php:548
+#: includes/class-hsw-palette.php:549
 msgid "پالت رنگی"
 msgstr ""
 
-#: includes/class-hsw-palette.php:783
+#: includes/class-hsw-palette.php:792
 msgid "پالت رنگی HamiShop"
 msgstr ""
 
-#: includes/class-hsw-palette.php:747
+#: includes/class-hsw-palette.php:756
 msgid "پالت رنگی ذخیره شد."
 msgstr ""
 
@@ -14818,7 +14818,7 @@ msgstr ""
 msgid "پیش‌فرض: یک خط و سرستون‌ها از رنگ اصلی پالت رنگ می‌گیرند و بقیه سیاه‌وسفید است. با روشن‌کردن این گزینه همه‌چیز خالص سیاه‌وسفید چاپ می‌شود."
 msgstr ""
 
-#: includes/class-hsw-palette.php:810
+#: includes/class-hsw-palette.php:819
 msgid "پیش‌نمایش این صفحه فقط نمایشی است و هیچ تغییری در فروشگاه ایجاد نمی‌کند تا زمانی که «ذخیره پالت» را بزنید."
 msgstr ""
 
@@ -14834,7 +14834,7 @@ msgstr ""
 msgid "پیش‌نمایش در ویرایشگر"
 msgstr ""
 
-#: includes/class-hsw-palette.php:923
+#: includes/class-hsw-palette.php:932
 msgid "پیش‌نمایش زنده"
 msgstr ""
 
@@ -15040,7 +15040,7 @@ msgstr ""
 msgid "کارت سفارش اخیر"
 msgstr ""
 
-#: includes/class-hsw-palette.php:956
+#: includes/class-hsw-palette.php:965
 msgid "کارت محصول"
 msgstr ""
 
@@ -15559,7 +15559,7 @@ msgstr ""
 msgid "گارانتی و خدمات پس از فروش"
 msgstr ""
 
-#: includes/class-hsw-palette.php:960
+#: includes/class-hsw-palette.php:969
 msgid "گارانتی ۱۸ ماهه · ارسال سریع"
 msgstr ""
 
@@ -16097,11 +16097,11 @@ msgstr ""
 msgid "۲. یادآوری سفارش (آدرس، روش، زمان)"
 msgstr ""
 
-#: includes/class-hsw-palette.php:951
+#: includes/class-hsw-palette.php:960
 msgid "۲۰٪ تخفیف"
 msgstr ""
 
-#: includes/class-hsw-palette.php:949
+#: includes/class-hsw-palette.php:958
 msgid "۳ روز مانده"
 msgstr ""
 

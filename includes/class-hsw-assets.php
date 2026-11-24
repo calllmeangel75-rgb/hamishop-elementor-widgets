@@ -187,8 +187,8 @@ class HSW_Assets {
 
         public function preload_font() {
         	$default_preload = true;
-        	if ( class_exists( 'HSW_Palette' ) ) {
-        		$pal  = HSW_Palette::values();
+        	if ( class_exists( 'HSW_Palette' ) && method_exists( 'HSW_Palette', 'get' ) ) {
+        		$pal  = HSW_Palette::get();
         		$font = isset( $pal['font'] ) ? trim( (string) $pal['font'] ) : '';
         		if ( '' !== $font && false === stripos( $font, 'Vazirmatn' ) ) {
         			$default_preload = false;
