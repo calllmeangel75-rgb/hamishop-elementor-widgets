@@ -85,9 +85,10 @@ function hsw_uninstall_site() {
 		delete_option( $option );
 	}
 
-	/* ------------------------------------------------------------------
+	/*
 	 * Transients — OTP codes, rate limits, captcha challenges, caches.
-	 * --------------------------------------------------------------- */
+	 */
+	delete_transient( 'hsw_has_archive_grid_tpl' );
 	$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		"DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_hsw\\_%' OR option_name LIKE '\\_transient\\_timeout\\_hsw\\_%'"
 	);
@@ -121,14 +122,18 @@ function hsw_uninstall_site() {
 	);
 
 	/* ------------------------------------------------------------------
-	 * The throttle table (login counters).
+	 * The throttle table (login counters) and optional wallet tables.
 	 *
 	 * The wallet ledger (`{prefix}hsw_wallet_ledger`) and the balance table
-	 * (`{prefix}hsw_wallet`) are deliberately kept: they are a financial
-	 * record of customer credit, and deleting a plugin should not erase money
-	 * that was already paid in.
+	 * (`{prefix}hsw_wallet`) are preserved by default so accidental deletion
+	 * never erases paid customer credit; define HSW_UNINSTALL_DROP_WALLET as true
+	 * in wp-config.php if a complete wipe is intentionally desired.
 	 * --------------------------------------------------------------- */
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}hsw_throttle" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	if ( defined( 'HSW_UNINSTALL_DROP_WALLET' ) && HSW_UNINSTALL_DROP_WALLET ) {
+		$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}hsw_wallet_ledger" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}hsw_wallet" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	}
 
 	/* ------------------------------------------------------------------
 	 * The admin-URL rewrite block.

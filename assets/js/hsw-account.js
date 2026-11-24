@@ -57,6 +57,102 @@
 		element.style.display = hidden ? 'none' : '';
 	}
 
+	function escHtml(value) {
+		return String(value == null ? '' : value)
+			.replace(/&/g, '&amp;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;')
+			.replace(/"/g, '&quot;')
+			.replace(/'/g, '&#039;');
+	}
+
+	function confirmModal(message, onConfirm) {
+		var prev = document.activeElement;
+		var wrap = document.createElement('div');
+		wrap.className = 'hsw-ac__modal';
+
+		var backdrop = document.createElement('div');
+		backdrop.className = 'hsw-ac__modal-backdrop';
+
+		var card = document.createElement('div');
+		card.className = 'hsw-ac__modal-card';
+		card.setAttribute('role', 'dialog');
+		card.setAttribute('aria-modal', 'true');
+		card.setAttribute('aria-labelledby', 'hsw-ac-confirm-title');
+		card.style.maxWidth = '420px';
+
+		var head = document.createElement('header');
+		head.className = 'hsw-ac__modal-head';
+		var title = document.createElement('h2');
+		title.id = 'hsw-ac-confirm-title';
+		title.textContent = 'تأیید عملیات';
+		head.appendChild(title);
+
+		var body = document.createElement('div');
+		body.className = 'hsw-ac__modal-body';
+		var text = document.createElement('p');
+		text.style.margin = '0';
+		text.style.fontSize = '14px';
+		text.style.lineHeight = '1.8';
+		text.textContent = String(message || '');
+		body.appendChild(text);
+
+		var foot = document.createElement('footer');
+		foot.className = 'hsw-ac__modal-foot';
+		var cancelBtn = document.createElement('button');
+		cancelBtn.type = 'button';
+		cancelBtn.className = 'hsw-ac__btn hsw-ac__btn--ghost';
+		cancelBtn.textContent = 'انصراف';
+		var okBtn = document.createElement('button');
+		okBtn.type = 'button';
+		okBtn.className = 'hsw-ac__btn hsw-ac__btn--primary';
+		okBtn.textContent = 'تأیید';
+		foot.appendChild(cancelBtn);
+		foot.appendChild(okBtn);
+
+		card.appendChild(head);
+		card.appendChild(body);
+		card.appendChild(foot);
+		wrap.appendChild(backdrop);
+		wrap.appendChild(card);
+
+		var container = document.querySelector('.hsw-ac') || document.body;
+		container.appendChild(wrap);
+		requestAnimationFrame(function () {
+			wrap.classList.add('is-open');
+		});
+		cancelBtn.focus();
+
+		function close() {
+			document.removeEventListener('keydown', onKey);
+			wrap.classList.remove('is-open');
+			window.setTimeout(function () {
+				if (wrap.parentNode) {
+					wrap.parentNode.removeChild(wrap);
+				}
+			}, 200);
+			if (prev && typeof prev.focus === 'function') {
+				prev.focus();
+			}
+		}
+
+		function onKey(e) {
+			if ('Escape' === e.key) {
+				close();
+			}
+		}
+
+		document.addEventListener('keydown', onKey);
+		backdrop.addEventListener('click', close);
+		cancelBtn.addEventListener('click', close);
+		okBtn.addEventListener('click', function () {
+			close();
+			if (typeof onConfirm === 'function') {
+				onConfirm();
+			}
+		});
+	}
+
 	function wishlistEmpty(page) {
 		var grid = page.querySelector('[data-hsw-wish-grid]');
 		var empty = page.querySelector('[data-hsw-wish-empty]');
@@ -122,7 +218,7 @@
 				if (!grid) {
 					return;
 				}
-				grid.innerHTML = '<div class="hsw-ac__empty hsw-ac__empty--inline"><span class="hsw-ac__empty-ic">!</span><h3>' + (data().errorText || 'خطا در بارگذاری علاقه‌مندی‌ها') + '</h3><p>' + (data().retryText || 'اتصال اینترنت را بررسی کنید و صفحه را دوباره باز کنید.') + '</p></div>';
+				grid.innerHTML = '<div class="hsw-ac__empty hsw-ac__empty--inline"><span class="hsw-ac__empty-ic">!</span><h3>' + escHtml(data().errorText || 'خطا در بارگذاری علاقه‌مندی‌ها') + '</h3><p>' + escHtml(data().retryText || 'اتصال اینترنت را بررسی کنید و صفحه را دوباره باز کنید.') + '</p></div>';
 				setHidden(clear, false);
 			});
 	}
@@ -318,21 +414,20 @@
 			if (!button) {
 				return;
 			}
-			if (!window.confirm(data().closeConfirm || 'بسته شود؟')) {
-				return;
-			}
-			button.disabled = true;
-			ajax('hsw_ticket_close', { ticket_id: button.getAttribute('data-hsw-ticket-close') }, data().ticketNonce)
-				.then(function (response) {
-					if (response && response.success) {
-						main.innerHTML = response.data.html;
-						if (response.data.row) {
-							setRow(wrapRow(response.data.row, chat.getAttribute('data-active')));
+			confirmModal(data().closeConfirm || 'بسته شود؟', function () {
+				button.disabled = true;
+				ajax('hsw_ticket_close', { ticket_id: button.getAttribute('data-hsw-ticket-close') }, data().ticketNonce)
+					.then(function (response) {
+						if (response && response.success) {
+							main.innerHTML = response.data.html;
+							if (response.data.row) {
+								setRow(wrapRow(response.data.row, chat.getAttribute('data-active')));
+							}
+						} else {
+							button.disabled = false;
 						}
-					} else {
-						button.disabled = false;
-					}
-				});
+					});
+			});
 		});
 
 		/* --- search ----------------------------------------------------- */
@@ -405,7 +500,7 @@
 			function renderOrders(orders) {
 				dropdown.innerHTML = '';
 				if (!orders || !orders.length) {
-					dropdown.innerHTML = '<p class="hsw-ac__picker-empty">' + (data().noOrders || 'موردی نیست') + '</p>';
+					dropdown.innerHTML = '<p class="hsw-ac__picker-empty">' + escHtml(data().noOrders || 'موردی نیست') + '</p>';
 					dropdown.hidden = false;
 					return;
 				}
@@ -1477,14 +1572,14 @@
 		var clear = event.target.closest('[data-hsw-wish-clear]');
 		if (clear) {
 			event.preventDefault();
-			if (window.confirm(data().clearConfirm || 'همهٔ محصولات از علاقه‌مندی‌ها حذف شوند؟')) {
+			confirmModal(data().clearConfirm || 'همهٔ محصولات از علاقه‌مندی‌ها حذف شوند؟', function () {
 				saveWish([]);
 				updateCounts();
 				var page = clear.closest('[data-hsw-wishlist]');
 				if (page) {
 					wishlistEmpty(page);
 				}
-			}
+			});
 			return;
 		}
 

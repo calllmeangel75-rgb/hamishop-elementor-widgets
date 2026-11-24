@@ -107,6 +107,34 @@ final class HSW_Plugin {
                 add_action( 'wp_ajax_nopriv_hsw_submit_comment', array( $this, 'submit_comment' ) );
                 add_action( 'admin_post_hsw_submit_comment', array( $this, 'submit_comment' ) );
                 add_action( 'admin_post_nopriv_hsw_submit_comment', array( $this, 'submit_comment' ) );
+                add_filter( 'comment_form_submit_field', array( $this, 'append_comment_nonce_field' ), 20, 2 );
+        }
+
+        /**
+         * Append a CSRF nonce field to comment/review forms for logged-in users.
+         *
+         * Guest pages are full-page cached by LiteSpeed/WP Rocket for hours or days,
+         * so guests rely on same-origin checks + HSW_Throttle rather than a short-lived
+         * WP nonce that would expire in cached HTML. Logged-in traffic bypasses cache
+         * and needs explicit CSRF protection.
+         *
+         * @param string $submit_field Submit field HTML.
+         * @param array  $args         Form arguments.
+         * @return string
+         */
+        public function append_comment_nonce_field( $submit_field, $args = array() ) {
+                if ( ! is_user_logged_in() ) {
+                        return (string) $submit_field;
+                }
+                $post_id = isset( $args['post_id'] ) ? (int) $args['post_id'] : (int) get_the_ID();
+                if ( ! $post_id ) {
+                        return (string) $submit_field;
+                }
+                if ( false !== strpos( (string) $submit_field, 'name="hsw_comment_nonce"' ) ) {
+                        return (string) $submit_field;
+                }
+                $nonce = wp_create_nonce( 'hsw_submit_comment_' . $post_id );
+                return (string) $submit_field . '<input type="hidden" name="hsw_comment_nonce" value="' . esc_attr( $nonce ) . '">';
         }
 
         /**
@@ -152,6 +180,41 @@ final class HSW_Plugin {
                 $post    = $post_id ? get_post( $post_id ) : null;
                 if ( ! $post || ! comments_open( $post_id ) ) {
                         $send_error( __( 'ثبت دیدگاه برای این بخش فعال نیست.', 'hamishop-elementor-widgets' ), 403 );
+                }
+
+                /* Same-origin / Fetch-Metadata guard against cross-site submissions. */
+                $sec_fetch = isset( $_SERVER['HTTP_SEC_FETCH_SITE'] ) ? strtolower( trim( (string) wp_unslash( $_SERVER['HTTP_SEC_FETCH_SITE'] ) ) ) : '';
+                if ( 'cross-site' === $sec_fetch ) {
+                        $send_error( __( 'درخواست از مبدأ نامعتبر رد شد.', 'hamishop-elementor-widgets' ), 403 );
+                }
+                if ( ! empty( $_SERVER['HTTP_ORIGIN'] ) ) {
+                        $origin_host = strtolower( (string) wp_parse_url( (string) wp_unslash( $_SERVER['HTTP_ORIGIN'] ), PHP_URL_HOST ) );
+                        $site_host   = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+                        if ( '' !== $origin_host && '' !== $site_host && $origin_host !== $site_host ) {
+                                $send_error( __( 'درخواست از مبدأ نامعتبر رد شد.', 'hamishop-elementor-widgets' ), 403 );
+                        }
+                }
+
+                /* CSRF nonce verification for authenticated users (including admins). */
+                if ( is_user_logged_in() ) {
+                        $comment_nonce = isset( $_POST['hsw_comment_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['hsw_comment_nonce'] ) ) : '';
+                        $rest_nonce    = isset( $_SERVER['HTTP_X_WP_NONCE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_WP_NONCE'] ) ) : '';
+                        $core_nonce    = isset( $_POST['_wp_unfiltered_html_comment'] ) ? sanitize_text_field( wp_unslash( $_POST['_wp_unfiltered_html_comment'] ) ) : '';
+                        $nonce_ok      = ( '' !== $comment_nonce && wp_verify_nonce( $comment_nonce, 'hsw_submit_comment_' . $post_id ) )
+                                || ( '' !== $rest_nonce && wp_verify_nonce( $rest_nonce, 'wp_rest' ) )
+                                || ( '' !== $core_nonce && wp_verify_nonce( $core_nonce, 'unfiltered-html-comment_' . $post_id ) );
+                        if ( ! $nonce_ok ) {
+                                $send_error( __( 'نشست امنیتی منقضی شده است. لطفاً صفحه را نوسازی کرده و دوباره دیدگاه خود را ثبت کنید.', 'hamishop-elementor-widgets' ), 403 );
+                        }
+                }
+
+                /* Atomic per-IP rate limit for guests and regular commenters. */
+                if ( class_exists( 'HSW_Throttle' ) && ! current_user_can( 'moderate_comments' ) ) {
+                        $max_comments = max( 1, (int) apply_filters( 'hsw_comment_rate_limit', 6 ) );
+                        $rate         = HSW_Throttle::hit( 'comment_ip:' . HSW_Throttle::ip(), $max_comments, 300 );
+                        if ( empty( $rate['allowed'] ) ) {
+                                $send_error( __( 'شما با سرعت زیادی در حال ارسال دیدگاه هستید. لطفاً چند دقیقه صبر کنید.', 'hamishop-elementor-widgets' ), 429 );
+                        }
                 }
 
                 $is_product = ( 'product' === $post->post_type );
@@ -375,6 +438,7 @@ final class HSW_Plugin {
                         return;
                 }
                 \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', HSW_FILE, true );
+                \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', HSW_FILE, true );
         }
 
         /**

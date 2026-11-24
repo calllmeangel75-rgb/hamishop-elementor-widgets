@@ -343,7 +343,32 @@ class HSW_Rest {
          * @return WP_REST_Response
          */
         public function qty_nonce() {
-                return new WP_REST_Response( array( 'nonce' => wp_create_nonce( 'hsw-cart-qty' ) ), 200 );
+                $sec_fetch = isset( $_SERVER['HTTP_SEC_FETCH_SITE'] ) ? strtolower( trim( (string) wp_unslash( $_SERVER['HTTP_SEC_FETCH_SITE'] ) ) ) : '';
+                if ( 'cross-site' === $sec_fetch ) {
+                        return new WP_REST_Response( array( 'message' => 'Forbidden' ), 403 );
+                }
+
+                $source = ! empty( $_SERVER['HTTP_ORIGIN'] ) ? (string) wp_unslash( $_SERVER['HTTP_ORIGIN'] ) : ( ! empty( $_SERVER['HTTP_REFERER'] ) ? (string) wp_unslash( $_SERVER['HTTP_REFERER'] ) : '' );
+                if ( '' !== $source ) {
+                        $source_host = strtolower( (string) wp_parse_url( $source, PHP_URL_HOST ) );
+                        $site_host   = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+                        if ( '' !== $source_host && '' !== $site_host && $source_host !== $site_host ) {
+                                return new WP_REST_Response( array( 'message' => 'Forbidden' ), 403 );
+                        }
+                }
+
+                if ( function_exists( 'nocache_headers' ) ) {
+                        nocache_headers();
+                }
+
+                $response = new WP_REST_Response( array( 'nonce' => wp_create_nonce( 'hsw-cart-qty' ) ), 200 );
+                $response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0, private' );
+                $response->header( 'Pragma', 'no-cache' );
+                $response->header( 'Expires', '0' );
+                $response->header( 'Vary', 'Cookie' );
+                $response->header( 'X-LiteSpeed-Cache-Control', 'no-cache' );
+
+                return $response;
         }
 
         /**

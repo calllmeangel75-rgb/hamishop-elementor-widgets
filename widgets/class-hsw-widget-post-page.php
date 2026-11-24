@@ -236,6 +236,20 @@ class HSW_Widget_Post_Page extends HSW_Blog_Base {
 			)
 		);
 
+		$this->add_control(
+			'wrapper_tag',
+			array(
+				'label'       => __( 'تگ ریشهٔ ویجت (لندمارک)', 'hamishop-elementor-widgets' ),
+				'type'        => Controls_Manager::SELECT,
+				'default'     => 'main',
+				'options'     => array(
+					'main' => __( 'main (پیش‌فرض — استاندارد دسترس‌پذیری)', 'hamishop-elementor-widgets' ),
+					'div'  => __( 'div (برای قالب‌هایی که خودشان main دارند)', 'hamishop-elementor-widgets' ),
+				),
+				'description' => __( 'اگر قالب سایت خودش تگ <main> دور نوشته می‌گذارد، گزینهٔ div را انتخاب کنید تا دو لندمارک main ساخته نشود.', 'hamishop-elementor-widgets' ),
+			)
+		);
+
 		$this->end_controls_section();
 
 		/* ---- in-article product ---- */
@@ -891,8 +905,8 @@ class HSW_Widget_Post_Page extends HSW_Blog_Base {
 			. $this->hsw_font_class()
 			. ( $on( 'show_dock' ) ? ' hsw-pp--dock' : '' );
 		$is_demo  = $this->is_demo();
-		$root_tag = $is_demo ? 'div' : 'main';
-		$root_id  = $is_demo ? '' : ' id="content" tabindex="-1"';
+		$root_tag = ( ! $is_demo && 'div' !== ( $s['wrapper_tag'] ?? 'main' ) ) ? 'main' : 'div';
+		$root_id  = ( 'main' === $root_tag ) ? ' id="content" tabindex="-1"' : '';
 		?>
 		<<?php echo $root_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- literal tag name. ?><?php echo $root_id; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- literal attributes. ?> class="<?php echo esc_attr( $classes ); ?>" data-hsw-pp data-post-id="<?php echo esc_attr( (string) $post->ID ); ?>" data-post-url="<?php echo esc_url( get_permalink( $post ) ); ?>" data-ajax-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
 
@@ -1451,8 +1465,12 @@ class HSW_Widget_Post_Page extends HSW_Blog_Base {
 					$form_html,
 					1
 				);
-				// Supply the admin-post action for the native, non-JavaScript form too.
-				$form_html = preg_replace( '/(<form\b[^>]*>)/i', '$1<input type="hidden" name="action" value="hsw_submit_comment">', $form_html, 1 );
+				// Supply the admin-post action (and CSRF nonce for logged-in users) for the native form too.
+				$hidden_fields = '<input type="hidden" name="action" value="hsw_submit_comment">';
+				if ( is_user_logged_in() && false === strpos( $form_html, 'name="hsw_comment_nonce"' ) ) {
+					$hidden_fields .= '<input type="hidden" name="hsw_comment_nonce" value="' . esc_attr( wp_create_nonce( 'hsw_submit_comment_' . (int) $post->ID ) ) . '">';
+				}
+				$form_html = preg_replace( '/(<form\b[^>]*>)/i', '$1' . $hidden_fields, $form_html, 1 );
 				echo $form_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- native comment_form markup.
 			}
 			?>

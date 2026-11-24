@@ -1342,8 +1342,8 @@ final class HSW_Account_Support {
 	 * @return array{token:string,a:int,b:int}
 	 */
 	private function captcha_new() {
-		$a     = wp_rand( 1, 9 );
-		$b     = wp_rand( 1, 9 );
+		$a     = random_int( 1, 9 );
+		$b     = random_int( 1, 9 );
 		$token = wp_generate_password( 20, false, false );
 
 		set_transient( 'hsw_cap_' . $token, $a + $b, 30 * MINUTE_IN_SECONDS );

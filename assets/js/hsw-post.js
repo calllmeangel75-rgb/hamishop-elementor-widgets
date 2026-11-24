@@ -254,8 +254,18 @@
 				var title = heading ? heading.textContent.trim() : document.title;
 				var url = root.getAttribute('data-post-url') || window.location.href;
 				var manual = function () {
-					shareNotice('کپی خودکار در دسترس نیست؛ آدرس را از کادر کپی کنید.');
-					window.prompt('آدرس مقاله را کپی کنید:', url);
+					var ta = document.createElement('textarea');
+					ta.value = url;
+					ta.setAttribute('readonly', '');
+					ta.style.position = 'fixed';
+					ta.style.opacity = '0';
+					ta.style.pointerEvents = 'none';
+					document.body.appendChild(ta);
+					ta.select();
+					var copied = false;
+					try { copied = document.execCommand('copy'); } catch (err) { copied = false; }
+					document.body.removeChild(ta);
+					shareNotice(copied ? 'آدرس مقاله کپی شد.' : 'آدرس مقاله: ' + url);
 				};
 				var copy = function () {
 					if (!navigator.clipboard || !navigator.clipboard.writeText) { manual(); return; }

@@ -7,19 +7,19 @@
 
 | مورد | مقدار |
 |---|---|
-| نسخه | **1.11.314** |
-| تاریخ | 2026-11-24 |
+| نسخه | **1.11.315** |
+| تاریخ | 2026-11-25 |
 | کامیت | `pending` |
-| تگ | `v1.11.314` |
-| ریلیز | <https://github.com/calllmeangel75-rgb/hamishop-elementor-widgets/releases/tag/v1.11.314> |
-| ZIP | `release-downloads/hamishop-elementor-widgets-1.11.314.zip` |
-| SHA-256 | `7d3fb4d70a9fe151caf31fa44908eb4934763baeace7b7a9d9ae57b056e59495` |
+| تگ | `v1.11.315` |
+| ریلیز | <https://github.com/calllmeangel75-rgb/hamishop-elementor-widgets/releases/tag/v1.11.315> |
+| ZIP | `release-downloads/hamishop-elementor-widgets-1.11.315.zip` |
+| SHA-256 | `424702dfaa9cced75bb9a5bac7408623336c72343c8af670c7388fb1394ed2b6` |
 | تعداد ویجت | **۶۳** (۱۶ اصلی + ۴۷ بخش مستقل) |
 | CI | main و tag سبز |
 
 SHA فایل commit‌شده و فایل دانلودشده از URL ریلیز یکسان است (`cmp`).
 
-## تغییرات از 1.11.279 تا 1.11.314
+## تغییرات از 1.11.279 تا 1.11.315
 
 - **1.11.279:** throttle تأیید ایمیل قبل از مقایسهٔ ایمیل.
 - **1.11.280:** گاتر loop برای Wonder Deals / Popular / Best Sellers.
@@ -57,13 +57,14 @@ SHA فایل commit‌شده و فایل دانلودشده از URL ریلیز 
 - **1.11.312:** بهینه‌سازی کامل ویجت نوشتهٔ تکی (`hsw-post-page`، `hsw-post.js`، `hsw-post.css`): تگ `<main id="content" tabindex="-1">` در فرانت‌اند؛ `decoding="sync"`، `sizes` و fallback `alt` روی تصویر هیرو و تصاویر مرتبط/سایدبار؛ تثبیت ابعاد و `skip-lazy`/`data-no-lazy="1"`/`loading="eager"` روی آواتار نویسنده (CLS = 0)؛ تگ `<time datetime="ISO-8601">` میلادی استاندارد برای انتشار و «به‌روزرسانی» (پس از ۲۴ ساعت)؛ تبدیل `<h3>` نام نویسنده به `<div>` لینک‌دار به آرشیو نویسنده؛ تبدیل نوار پیشرفت مطالعه به GPU `transform: scaleX()`؛ و کنتراست `#3d4250` روی `.hsw-pp__seclink`.
 - **1.11.313:** بهینه‌سازی کامل ویجت‌های آرشیو وبلاگ (`hsw-blog-page`، `hsw-blog.css`): رفع باگ فشرده‌شدن باکس جستجو در دسکتاپ (`flex-direction: column` روی `.hsw-bhero__aside` و عرض `100%` تا `480px` + کادر `#cbd5e1` و `:focus-within`)؛ پشتیبانی `sizes` ریسپانسیو، `decoding="sync"`/`skip-lazy`/`data-no-lazy="1"` روی LCP و fallback `alt` در `HSW_Blog_Base`؛ افزودن آپشن چندسایتی `wrapper_tag` (`main` پیش‌فرض با `id="content" tabindex="-1"` یا `div`) و حذف رپر مقاله ویژه در `?blog_s=` و `?blog_page >= 2`؛ داینامیک‌سازی `<h1>` روی دسته/برچسب/نویسنده؛ `fetchpriority="high"` انحصاری روی مقاله ویژه و حذف تکراری از کارت #۱ گرید؛ تاریخ‌های `<time datetime="ISO-8601">` میلادی؛ `aria-label` روی لینک‌های prev/next صفحه‌بندی؛ تبدیل `<h3 class="hsw-bpop__title">` به `<div>`؛ تغییر رنگ دکمه «جستجو» و بج «مقاله ویژه» به `var(--hswb-primary)`؛ کنتراست WCAG AA متن‌های فرعی هیرو (`--hswb-hero-muted: #475569`)؛ و `aspect-ratio: 3 / 2` روی `.hsw-bfeat__media` (CLS = 0).
 - **1.11.314:** رفع فوری خطای مرگبار صفحه سفید (`Uncaught Error: Call to undefined method HSW_Palette::values()` در `wp_head`): اصلاح `HSW_Assets::preload_font()` به `HSW_Palette::get()` (با `method_exists`)، افزودن `HSW_Palette::values()` به‌عنوان alias سازگاری، و افزودن چک خودکار فراخوانی‌های ایستا در `tools/ci-checks.php` (۳۱ چک).
+- **1.11.315:** سخت‌سازی امنیتی و چندسایتی: Nonce دیدگاه برای کاربران لاگین‌شده + گارد هم‌دامنه‌ای و `HSW_Throttle` در `submit_comment`؛ جایگزینی `wp_rand()` با `random_int()` برای کدهای OTP/تایید ایمیل/کپچا؛ حذف پاک‌سازی سراسری `litespeed_purge_all` در تنظیمات غیرظاهری `hsw_account_settings` و محدودسازی پاک‌سازی ظاهری به صفحه حساب کاربری؛ شرطی‌سازی `preload_archive_lcp()` به وجود ویجت‌های آرشیو حامی‌شاپ؛ هدر `no-store` و گارد هم‌دامنه‌ای روی `/qty-nonce`؛ حذف `aria-disabled="true"` از `<span>` کالای ناموجود؛ پیش‌فرض `block_rest_users = 'no'`؛ اعلام `cart_checkout_blocks`؛ Escaping کامل `innerHTML` و جایگزینی `confirm`/`prompt`/`console.warn` در JS؛ احترام به فونت پالت در ۴۰۴ و گزینهٔ `wrapper_tag` در `HSW_Widget_Post_Page`.
 
 ## وضعیت تست
 
 | مورد | وضعیت |
 |---|---|
-| CI main/tag روی 1.11.314 | ✅ آمادهٔ پوش |
-| `php tools/ci-checks.php` | ✅ ۳۱ چک (۳۱ از ۳۱ پاس) |
+| CI main/tag روی 1.11.315 | ✅ آمادهٔ پوش |
+| `php tools/ci-checks.php` | ✅ ۳۲ چک (۳۲ از ۳۲ پاس) |
 | `tests/qa/product-attribute-keys-wp.php` | ✅ ۱۰ چک (استیجینگ محلی) |
 | `register_controls()` همهٔ کلاس‌های ویجت | ✅ بدون خطا |
 | حذف هوک خراب `editor_style` | ✅ تأییدشده |

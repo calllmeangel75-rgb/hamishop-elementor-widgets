@@ -518,8 +518,8 @@ document.addEventListener( 'click', function ( event ) {
 		if ( form && form.requestSubmit ) { form.requestSubmit(); return; }
 
 		/* Nothing safe to submit: stay put rather than navigate somewhere wrong. */
-		if ( window.console && console.warn ) {
-			console.warn( '[HamiShop] Checkout form not found; the order was not placed. Add the «فرم تسویه» widget to this page.' );
+		if ( window.HSWFeedback && window.HSWFeedback.toast ) {
+			window.HSWFeedback.toast( 'فرم تسویه‌حساب در این صفحه یافت نشد.', { tone: 'error' } );
 		}
 	}
 

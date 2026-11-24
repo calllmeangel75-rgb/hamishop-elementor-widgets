@@ -523,7 +523,7 @@ final class HSW_Account_Auth {
 	private function store_code( $phone, $channel, $context, $user_id = 0 ) {
 		$phone = $this->norm( $phone );
 		$ttl   = max( 60, min( 900, absint( $this->s( 'otp_ttl', 300 ) ) ) );
-		$code  = (string) wp_rand( 100000, 999999 );
+		$code  = (string) random_int( 100000, 999999 );
 		$data  = array(
 			'hash'     => wp_hash_password( $code ),
 			'phone'    => $phone,
@@ -1445,7 +1445,7 @@ final class HSW_Account_Auth {
 			return $limit;
 		}
 		$token = bin2hex( random_bytes( 16 ) ); // 32 hex chars — survives parse_token() untouched.
-		$code  = (string) wp_rand( 100000, 999999 );
+		$code  = (string) random_int( 100000, 999999 );
 		$ttl   = max( 60, min( 900, absint( $this->s( 'otp_ttl', 300 ) ) ) );
 		$data  = array(
 			'user_id' => (int) $user_id,
@@ -1552,7 +1552,7 @@ final class HSW_Account_Auth {
 			wp_send_json_error( array( 'message' => __( 'برای این ورود به اندازهٔ کافی کد فرستاده شده است؛ دوباره وارد شوید.', 'hamishop-elementor-widgets' ) ), 429 );
 		}
 		$old_data = $data;
-		$code = (string) wp_rand( 100000, 999999 );
+		$code = (string) random_int( 100000, 999999 );
 		$data['hash']     = wp_hash_password( $code );
 		$data['attempts'] = 0;
 		/* The expiry is NOT pushed back: a resend must not extend the session. */
@@ -1669,7 +1669,7 @@ final class HSW_Account_Auth {
 		if ( is_wp_error( $limit ) ) {
 			wp_send_json_error( array( 'message' => $limit->get_error_message() ), 429 );
 		}
-		$code = (string) wp_rand( 100000, 999999 );
+		$code = (string) random_int( 100000, 999999 );
 		$data = array(
 			'hash'     => wp_hash_password( $code ),
 			'channel'  => $channel,
@@ -2168,7 +2168,7 @@ final class HSW_Account_Auth {
 		}
 
 		$from = isset( $message['from'] ) && is_array( $message['from'] ) ? $message['from'] : array();
-		$code = (string) wp_rand( 100000, 999999 );
+		$code = (string) random_int( 100000, 999999 );
 
 		$row['state']    = 'sent';
 		$row['chat_id']  = (string) $chat_id;

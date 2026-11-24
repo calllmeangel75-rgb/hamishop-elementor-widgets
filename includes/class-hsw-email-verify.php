@@ -285,7 +285,7 @@ class HSW_Email_Verify {
 			);
 		}
 
-		$code = (string) wp_rand( 100000, 999999 );
+		$code = (string) random_int( 100000, 999999 );
 
 		update_user_meta( $user_id, self::META_CODE, wp_hash( $code . '|' . $user_id ) );
 		update_user_meta( $user_id, self::META_CODE_AT, time() );

@@ -4,7 +4,7 @@ Tags: elementor, woocommerce, widgets, product loop, rtl, persian
 Requires at least: 6.0
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 1.11.314
+Stable tag: 1.11.315
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,13 @@ HamiShop مجموعه‌ای از ویجت‌های المنتور است که �
 نه. ویجت‌ها، تنظیمات صفحه‌ها و پالت رنگی جای دیگری ذخیره می‌شوند و آپدیت فقط کد را عوض می‌کند. پاک‌سازی کش‌ها در پس‌زمینه و مرحله‌ای انجام می‌شود.
 
 == Changelog ==
+
+= 1.11.315 =
+* سخت‌سازی امنیتی، کش، دسترس‌پذیری و تجربه کاربری پیش از استقرار چندسایتی:
+* افزودن بررسی Nonce برای کاربران لاگین‌شده (همراه با تزریق خودکار در فرم دیدگاه/نقد محصول)، گارد هم‌دامنه‌ای (`Sec-Fetch-Site` / `Origin`) و محدودیت نرخ اتمیک `HSW_Throttle` روی `hsw_submit_comment` (با حفظ سازگاری صفحات کش‌شده برای مهمانان).
+* جایگزینی `wp_rand()` با `random_int()` استاندارد CSPRNG در تمام کدهای ۶ رقمی OTP، تایید دو مرحله‌ای، تلگرام، ایمیل و کپچای تیکت برای امنیت کامل در وردپرس ۶.۰ تا ۶.۳ و بالاتر.
+* حذف پاک‌سازی سراسری سایت (`litespeed_purge_all`) هنگام ذخیره تنظیمات غیرظاهری `hsw_account_settings` و محدودسازی پاک‌سازی تغییرات ظاهری حساب کاربری به صفحه حساب کاربری؛ همچنین شرطی‌سازی `preload_archive_lcp()` به سایت‌هایی که واقعاً از ویجت‌های آرشیو HamiShop استفاده می‌کنند.
+* افزودن هدرهای صریح عدم کش (`no-store, no-cache, must-revalidate`) و کنترل هم‌دامنه‌ای روی اندپوینت `/hsw/v1/qty-nonce`، حذف صفت نامعتبر `aria-disabled="true"` از `<span>` کالای ناموجود در لوپ، تنظیم پیش‌فرض `block_rest_users` به `no`، اعلام سازگاری `cart_checkout_blocks`، جایگزینی `window.confirm`/`window.prompt`/`console.warn` با مودال و کپی ایمن، Escaping کامل `innerHTML` در جاوااسکریپت، و حذف `@font-face` وزیرمتن در صفحه ۴۰۴ هنگام انتخاب فونت اختصاصی.
 
 = 1.11.314 =
 * اصلاح فوری خطای مرگبار (`Fatal Error` / صفحه سفید در فرانت‌اند): متد `HSW_Assets::preload_font()` در `wp_head` به اشتباه `HSW_Palette::values()` را صدا می‌زد در حالی که نام متد در کلاس پالت `HSW_Palette::get()` است. اکنون فراخوانی به `HSW_Palette::get()` (با بررسی `method_exists`) اصلاح شد، متد `HSW_Palette::values()` به‌عنوان alias سازگاری اضافه شد تا هنگام آپلود درجا یا کدهای جانبی هیچ خطایی رخ ندهد، و یک تست خودکار در `tools/ci-checks.php` برای بررسی همهٔ فراخوانی‌های ایستا اضافه گردید.

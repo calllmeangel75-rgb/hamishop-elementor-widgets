@@ -486,6 +486,27 @@ hsw_ci(
 	$bad_static_calls ? implode( ', ', array_unique( $bad_static_calls ) ) : 'all resolved'
 );
 
+/* ---------------------------------------------------------------------
+ * 6l) CSPRNG OTPs, OOS a11y span fix, and no-store on /qty-nonce
+ * ------------------------------------------------------------------- */
+$otp_weak = array();
+foreach ( glob( $root . '/includes/*.php' ) ?: array() as $inc ) {
+	$src = (string) file_get_contents( $inc );
+	if ( false !== strpos( $src, 'wp_rand( 100000, 999999 )' ) || false !== strpos( $src, 'wp_rand(100000,999999)' ) ) {
+		$otp_weak[] = basename( $inc );
+	}
+}
+$wbase_php = (string) file_get_contents( $root . '/includes/class-hsw-widget-base.php' );
+$rest_php  = (string) file_get_contents( $root . '/includes/class-hsw-rest.php' );
+$sec_ok    = ! $otp_weak
+	&& false === strpos( $wbase_php, 'hsw-loop__btn--oos" aria-disabled' )
+	&& false !== strpos( $rest_php, 'no-store, no-cache' );
+hsw_ci(
+	'security/a11y: CSPRNG OTPs, OOS span a11y, and qty-nonce no-store',
+	$sec_ok,
+	$otp_weak ? 'wp_rand OTP in: ' . implode( ', ', $otp_weak ) : 'verified'
+);
+
 /* -------------------------------------------------------------------------
  * 7) Documentation set
  * ---------------------------------------------------------------------- */

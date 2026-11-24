@@ -1135,22 +1135,22 @@
 		sheetEl.setAttribute('data-hsw-sheet', '');
 		sheetEl.innerHTML =
 			'<div class="hsw-sheet__backdrop" data-hsw-sheet-close></div>' +
-			'<div class="hsw-sheet__panel" role="dialog" aria-modal="true" aria-label="' + (D.sheetAdded || '') + '">' +
+			'<div class="hsw-sheet__panel" role="dialog" aria-modal="true" aria-label="' + sheetEsc(D.sheetAdded || '') + '">' +
 				'<span class="hsw-sheet__grab" aria-hidden="true"></span>' +
 				/* One row, facing each other: X + «کالا اضافه شد» on the right, cart pill on the left. */
 				'<div class="hsw-sheet__head">' +
 					'<span class="hsw-sheet__state">' +
-						'<button type="button" class="hsw-sheet__x" data-hsw-sheet-close aria-label="' + (D.closeText || 'بستن') + '">' +
+						'<button type="button" class="hsw-sheet__x" data-hsw-sheet-close aria-label="' + sheetEsc(D.closeText || 'بستن') + '">' +
 							'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>' +
 						'</button>' +
-						'<span class="hsw-sheet__ok"><span class="hsw-sheet__okic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"></path></svg></span>' + (D.sheetAdded || '') + '</span>' +
+						'<span class="hsw-sheet__ok"><span class="hsw-sheet__okic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"></path></svg></span>' + sheetEsc(D.sheetAdded || '') + '</span>' +
 					'</span>' +
-					'<a class="hsw-sheet__cart" href="' + (D.cartUrl || '#') + '">' +
+					'<a class="hsw-sheet__cart" href="' + sheetEsc(D.cartUrl || '#') + '">' +
 						'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>' +
-						(D.sheetCart || '') +
+						sheetEsc(D.sheetCart || '') +
 					'</a>' +
 				'</div>' +
-				'<p class="hsw-sheet__title">' + (D.sheetTitle || '') + '</p>' +
+				'<p class="hsw-sheet__title">' + sheetEsc(D.sheetTitle || '') + '</p>' +
 				'<div class="hsw-sheet__list" data-hsw-sheet-list></div>' +
 			'</div>';
 
@@ -1347,7 +1347,8 @@
 		zoomList = Array.isArray(list) ? list : [list];
 		var thumbs = zoomEl.querySelector('[data-hsw-zoom-thumbs]');
 		thumbs.innerHTML = zoomList.map(function (src, i) {
-			return '<button type="button" class="hsw-zoom__thumb" data-hsw-zoom-thumb="' + i + '"><img src="' + src + '" alt=""></button>';
+			var idx = parseInt(i, 10) || 0;
+			return '<button type="button" class="hsw-zoom__thumb" data-hsw-zoom-thumb="' + idx + '"><img src="' + sheetEsc(src) + '" alt=""></button>';
 		}).join('');
 		thumbs.hidden = zoomList.length < 2;
 		zoomShow(index || 0);

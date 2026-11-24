@@ -96,7 +96,7 @@ class HSW_Login {
 		$font = HSW_URL . 'assets/fonts/vazirmatn.woff2';
 		?>
 		<style id="hsw-login-css">
-		@font-face{font-family:"Vazirmatn HSW";src:url("<?php echo esc_url( $font ); ?>") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+		@font-face{font-family:"Vazirmatn HSW";src:url("<?php echo esc_url( $font ); ?>") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 		html body.login,html body.login *{font-family:"Vazirmatn HSW",Vazirmatn,"Segoe UI",Tahoma,sans-serif!important}
 
 		body.login{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px 16px;color:#dfe2f1;background:#070913;background-attachment:fixed}

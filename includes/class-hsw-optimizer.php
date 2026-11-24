@@ -102,6 +102,108 @@ class HSW_Optimizer {
 		add_action( 'admin_notices', array( $this, 'notice' ) );
 		add_action( 'admin_init', array( $this, 'handle_dismiss' ) );
 		add_action( 'wp_head', array( $this, 'preload_archive_lcp' ), 2 );
+		add_action( 'save_post_elementor_library', array( __CLASS__, 'flush_archive_grid_cache' ) );
+		add_action( 'save_post_page', array( __CLASS__, 'flush_archive_grid_cache' ) );
+		add_action( 'deleted_post', array( __CLASS__, 'flush_archive_grid_cache' ) );
+	}
+
+	/**
+	 * Drop cached archive-template detection when pages or Elementor templates change.
+	 */
+	public static function flush_archive_grid_cache() {
+		delete_transient( 'hsw_has_archive_grid_tpl' );
+	}
+
+	/**
+	 * Check whether the current WooCommerce archive actually renders HSW Archive Grid.
+	 *
+	 * Prevents emitting an unused `woocommerce_thumbnail` preload link when a site
+	 * renders its shop/category pages via Astra, Woodmart, native WooCommerce, or
+	 * Elementor Pro Loop Grid instead of `hsw-archive-grid`.
+	 *
+	 * @return bool
+	 */
+	private function archive_uses_hsw_grid() {
+		if ( class_exists( 'HSW_Widget_Manager' ) && ! HSW_Widget_Manager::is_enabled( 'hsw-archive-page' ) && ! HSW_Widget_Manager::is_enabled( 'hsw-archive-grid' ) ) {
+			return false;
+		}
+
+		$has_grid_widget = static function ( $post_id ) {
+			$post_id = (int) $post_id;
+			if ( $post_id <= 0 ) {
+				return false;
+			}
+			$data = (string) get_post_meta( $post_id, '_elementor_data', true );
+			if ( '' === $data ) {
+				$data = (string) get_post_field( 'post_content', $post_id );
+			}
+			return '' !== $data && ( false !== strpos( $data, 'hsw-archive-grid' ) || false !== strpos( $data, 'hsw-archive-page' ) );
+		};
+
+		/* Prefer Elementor Pro's exact matched Theme Builder documents for `archive`. */
+		if ( class_exists( '\ElementorPro\Modules\ThemeBuilder\Module' ) ) {
+			try {
+				$tb   = \ElementorPro\Modules\ThemeBuilder\Module::instance();
+				$mgr  = ( $tb && method_exists( $tb, 'get_conditions_manager' ) ) ? $tb->get_conditions_manager() : null;
+				$docs = ( $mgr && method_exists( $mgr, 'get_documents_for_location' ) ) ? (array) $mgr->get_documents_for_location( 'archive' ) : array();
+				if ( ! empty( $docs ) ) {
+					foreach ( $docs as $doc ) {
+						$doc_id = ( is_object( $doc ) && method_exists( $doc, 'get_main_id' ) ) ? (int) $doc->get_main_id() : 0;
+						if ( $doc_id && $has_grid_widget( $doc_id ) ) {
+							return true;
+						}
+					}
+					return false;
+				}
+			} catch ( \Throwable $e ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch -- fall through safely.
+			}
+		}
+
+		if ( function_exists( 'is_shop' ) && is_shop() && function_exists( 'wc_get_page_id' ) ) {
+			$shop_id = (int) wc_get_page_id( 'shop' );
+			if ( $shop_id > 0 && $has_grid_widget( $shop_id ) ) {
+				return true;
+			}
+		}
+
+		if ( ! post_type_exists( 'elementor_library' ) ) {
+			return false;
+		}
+
+		$cached = get_transient( 'hsw_has_archive_grid_tpl' );
+		if ( false !== $cached ) {
+			return '1' === (string) $cached;
+		}
+
+		$tpl_ids = get_posts(
+			array(
+				'post_type'              => 'elementor_library',
+				'post_status'            => 'publish',
+				'posts_per_page'         => 20,
+				'fields'                 => 'ids',
+				'no_found_rows'          => true,
+				'suppress_filters'       => true,
+				'update_post_term_cache' => false,
+				'meta_query'             => array(
+					array(
+						'key'     => '_elementor_template_type',
+						'value'   => array( 'product-archive', 'archive' ),
+						'compare' => 'IN',
+					),
+				),
+			)
+		);
+
+		$found = false;
+		foreach ( (array) $tpl_ids as $tpl_id ) {
+			if ( $has_grid_widget( $tpl_id ) ) {
+				$found = true;
+				break;
+			}
+		}
+
+		set_transient( 'hsw_has_archive_grid_tpl', $found ? '1' : '0', HOUR_IN_SECONDS );
+		return $found;
 	}
 
 	/**
@@ -109,14 +211,19 @@ class HSW_Optimizer {
 	 *
 	 * Uses the already-executed main $wp_query (0 extra DB queries) and mirrors
 	 * the exact `sizes` attribute emitted by HSW_Widget_Archive_Grid so the
-	 * browser downloads the same srcset candidate once. Filterable via
+	 * browser downloads the same srcset candidate once. Runs only when the
+	 * archive actually uses HSW Archive Grid and is filterable via
 	 * `hsw_preload_archive_lcp`.
 	 */
 	public function preload_archive_lcp() {
-		if ( is_admin() || ! apply_filters( 'hsw_preload_archive_lcp', true ) ) {
+		if ( is_admin() ) {
 			return;
 		}
 		if ( ! function_exists( 'is_shop' ) || ! ( is_shop() || is_product_category() || is_product_tag() ) ) {
+			return;
+		}
+		$should_preload = $this->archive_uses_hsw_grid();
+		if ( ! apply_filters( 'hsw_preload_archive_lcp', $should_preload ) ) {
 			return;
 		}
 		global $wp_query;
@@ -312,6 +419,36 @@ class HSW_Optimizer {
 	}
 
 	/**
+	 * Purge only the My Account page cache (preserving shop, product, and blog caches).
+	 *
+	 * @param string $reason Short reason for cache debug logs.
+	 */
+	public static function purge_account_page( $reason = 'HamiShop: account appearance updated' ) {
+		$page_id = function_exists( 'wc_get_page_id' ) ? (int) wc_get_page_id( 'myaccount' ) : 0;
+		if ( $page_id <= 0 ) {
+			return;
+		}
+
+		clean_post_cache( $page_id );
+
+		if ( self::litespeed_active() ) {
+			do_action( 'litespeed_purge_post', $page_id );
+			$url = get_permalink( $page_id );
+			if ( $url ) {
+				do_action( 'litespeed_purge_url', $url );
+			}
+		}
+		if ( function_exists( 'rocket_clean_post' ) ) {
+			rocket_clean_post( $page_id );
+		}
+		if ( function_exists( 'w3tc_flush_post' ) ) {
+			w3tc_flush_post( $page_id );
+		}
+
+		do_action( 'hsw_optimizer_purged', $reason );
+	}
+
+	/**
 	 * Option-save wrapper (the hooks pass the new value, which we do not need).
 	 */
 	public function purge_on_style_change( $old = null, $new = null, $option = '' ) {
@@ -337,6 +474,63 @@ class HSW_Optimizer {
 			if ( ! $changed ) {
 				return;
 			}
+		}
+
+		/*
+		 * Saving backend-only `hsw_account_settings` (support email, Telegram/WhatsApp
+		 * tokens, wallet gateway settings, OTP TTLs, retention days...) must never
+		 * wipe the entire site's cache. Even when visual account settings change,
+		 * purge only the My Account page.
+		 */
+		if ( 'hsw_account_settings' === $option ) {
+			$visual_groups = array( 'design', 'general', 'dashboard', 'menu' );
+			$auth_visual   = array(
+				'login_title',
+				'login_subtitle',
+				'register_title',
+				'register_subtitle',
+				'brand_title',
+				'brand_subtitle',
+				'show_benefits',
+				'benefits',
+				'show_register',
+				'otp_enabled',
+				'otp_login',
+				'otp_register',
+				'otp_sms',
+				'otp_email',
+				'otp_telegram',
+				'otp_whatsapp',
+				'otp_default_channel',
+			);
+			$changed = false;
+
+			foreach ( $visual_groups as $group ) {
+				$before = is_array( $old ) && isset( $old[ $group ] ) ? $old[ $group ] : null;
+				$after  = is_array( $new ) && isset( $new[ $group ] ) ? $new[ $group ] : null;
+				if ( $before !== $after ) {
+					$changed = true;
+					break;
+				}
+			}
+
+			if ( ! $changed ) {
+				$old_auth = is_array( $old ) && isset( $old['auth'] ) && is_array( $old['auth'] ) ? $old['auth'] : array();
+				$new_auth = is_array( $new ) && isset( $new['auth'] ) && is_array( $new['auth'] ) ? $new['auth'] : array();
+				foreach ( $auth_visual as $key ) {
+					$before = isset( $old_auth[ $key ] ) ? $old_auth[ $key ] : null;
+					$after  = isset( $new_auth[ $key ] ) ? $new_auth[ $key ] : null;
+					if ( $before !== $after ) {
+						$changed = true;
+						break;
+					}
+				}
+			}
+
+			if ( $changed ) {
+				self::purge_account_page( 'HamiShop: account appearance settings saved' );
+			}
+			return;
 		}
 
 		self::purge( 'HamiShop: design settings saved' );

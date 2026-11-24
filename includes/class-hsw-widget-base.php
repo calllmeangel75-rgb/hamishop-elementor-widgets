@@ -742,9 +742,9 @@ abstract class HSW_Widget_Base extends Widget_Base {
                 }
 
                 if ( ! $product->is_in_stock() ) {
-                        /* No «خبرم کن» feature exists: an out-of-stock card is simply disabled. */
+                        /* No «خبرم کن» feature exists: render non-interactive out-of-stock chip cleanly for a11y. */
                         return '<div class="hsw-loop__actions">' .
-                                '<span class="hsw-loop__btn hsw-loop__btn--oos" aria-disabled="true">' .
+                                '<span class="hsw-loop__btn hsw-loop__btn--oos">' .
                                 HSW_Helpers::icon( 'inventory_2' ) . '<span class="hsw-loop__btn-label">' . esc_html( $args['txt_oos'] ) . '</span></span>' .
                                 '</div>';
                 }

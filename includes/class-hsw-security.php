@@ -471,7 +471,7 @@ class HSW_Security {
 		return array(
 			'admin_slug'       => '',
 			'admin_verified'   => 'no',
-			'block_rest_users' => 'yes',
+			'block_rest_users' => 'no',
 			'disable_xmlrpc'   => 'no',
 			/* Front-end cleanup — off until the shop owner ticks the box. */
 			'clean_head'       => 'no',
