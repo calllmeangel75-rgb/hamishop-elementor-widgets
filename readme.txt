@@ -4,7 +4,7 @@ Tags: elementor, woocommerce, widgets, product loop, rtl, persian
 Requires at least: 6.0
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 1.11.312
+Stable tag: 1.11.313
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,9 @@ HamiShop مجموعه‌ای از ویجت‌های المنتور است که �
 نه. ویجت‌ها، تنظیمات صفحه‌ها و پالت رنگی جای دیگری ذخیره می‌شوند و آپدیت فقط کد را عوض می‌کند. پاک‌سازی کش‌ها در پس‌زمینه و مرحله‌ای انجام می‌شود.
 
 == Changelog ==
+
+= 1.11.313 =
+* بهینه‌سازی جامع ویجت‌های آرشیو وبلاگ (`hsw-blog-page` و زیرمجموعه‌ها) برای رفع باگ فشرده‌شدن باکس جستجو، Lighthouse 100، Agentic Browsing 3/3 و CLS = 0: پشتیبانی از پارامتر `sizes` ریسپانسیو، `decoding="sync"` / `skip-lazy` / `data-no-lazy="1"` روی تصویر LCP و fallback `alt` از عنوان نوشته در `HSW_Blog_Base::post_image()`؛ افزودن کنترل `wrapper_tag` (`main` پیش‌فرض با `id="content" tabindex="-1"` یا `div` برای سازگاری با قالب‌هایی که خودشان `<main>` دارند) و حذف رندر رپر مقاله ویژه در `?blog_s=` و `?blog_page >= 2`؛ داینامیک‌سازی `<h1>` سربرگ مجله روی آرشیوهای دسته، برچسب و نویسنده با حفظ عنوان تنظیمی ویجت روی `/blog/`؛ `fetchpriority="high"` انحصاری روی مقاله ویژه (و حذف `fetchpriority="high"` تکراری از کارت #۱ گرید وقتی مقاله ویژه فعال است)؛ پیچیدن تاریخ‌ها درون `<time datetime="ISO-8601">` میلادی استاندارد؛ افزودن `aria-label="صفحه قبلی"` و `"صفحه بعدی"` روی لینک‌های صفحه‌بندی؛ تبدیل `<h3 class="hsw-bpop__title">` به `<div>`؛ رفع فشرده‌شدن باکس جستجو در دسکتاپ (`flex-direction: column` روی `.hsw-bhero__aside` و عرض `100%` تا `480px` + کادر `#CBD5E1` و `:focus-within` روی `.hsw-bhero__search`)؛ تغییر رنگ دکمه «جستجو» و بج «مقاله ویژه» به `var(--hswb-primary)` با کنتراست WCAG AA؛ تیره‌تر کردن رنگ متن‌های فرعی هیرو (`--hswb-hero-muted: #475569`)؛ و تثبیت `aspect-ratio: 3 / 2` روی `.hsw-bfeat__media` برای CLS = 0.
 
 = 1.11.312 =
 * بهینه‌سازی جامع ویجت نوشتهٔ تکی (`hsw-post-page`) برای Lighthouse Accessibility 100، CLS = 0 و سئو/E-E-A-T: تبدیل تگ بیرونی به `<main id="content" tabindex="-1">` (در فرانت‌اند)؛ افزودن `decoding="sync"`، `sizes="(max-width: 767px) calc(100vw - 32px), 750px"` و fallback `alt` روی تصویر هیرو؛ تثبیت ابعاد و `skip-lazy`/`data-no-lazy="1"`/`loading="eager"` و `alt` معنادار روی آواتار نویسنده؛ چاپ تاریخ انتشار و تاریخ «به‌روزرسانی» (در صورت گذشت بیش از ۲۴ ساعت) داخل `<time datetime="ISO-8601">` میلادی استاندارد؛ تبدیل `<h3>` نام نویسنده در باکس نویسنده و سایدبار به `<div>` لینک‌دار به آرشیو نویسنده؛ افزودن fallback `alt` و `sizes`/`decoding="async"` روی تصاویر مقالات مرتبط و سایدبار؛ تبدیل انیمیشن نوار پیشرفت مطالعه به GPU `transform: scaleX()`؛ و تیره‌تر کردن کنتراست `.hsw-pp__seclink` به `#3d4250`.

@@ -6,6 +6,15 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.313] - 2026-11-24
+
+### Fixed & Improved (Blog Archive: Search Box Layout, Lighthouse 100, Agentic Browsing 3/3 & CLS = 0)
+- **Blog image LCP & `alt` helper (`includes/class-hsw-blog-base.php`).** Extended `post_image()` with responsive `$sizes`, `decoding="sync"` + `skip-lazy` + `data-no-lazy="1"` on the priority LCP image (`decoding="async"` on non-LCP images), and `_wp_attachment_image_alt` → `get_the_title()` fallback; added `post_iso_date()` returning Gregorian `DATE_ATOM` via `get_post_datetime()`.
+- **Multi-site `<main>` landmark & featured wrapper gating (`widgets/class-hsw-widget-blog-page.php`).** Added `wrapper_tag` control (`main` default emitting `<main id="content" tabindex="-1">` on frontend, or `div` for themes that render their own `<main>`), and skipped rendering the `.hsw-cp--blog__wide` featured wrapper whenever `?blog_s=` is active or `?blog_page >= 2`.
+- **Dynamic archive `<h1>` (`widgets/class-hsw-widget-blog-hero.php`).** Automatically renders the real archive title on `is_category()`, `is_tag()`, and `is_author()`, while preserving the widget's configured `title` on `/blog/` and editor preview; added `.hsw-bhero__stat-l` class on stat labels.
+- **Exclusive `fetchpriority="high"`, responsive `sizes`, `<time datetime>` & pagination `aria-label` (`widgets/class-hsw-widget-blog-featured.php`, `widgets/class-hsw-widget-blog-grid.php`, `widgets/class-hsw-widget-blog-popular.php`).** Passed responsive `sizes` and Gregorian `<time datetime="DATE_ATOM">` on both featured and grid cards; suppressed duplicate `fetchpriority="high"` on grid card `#1` whenever the featured article is active; injected `aria-label="صفحه قبلی"` and `aria-label="صفحه بعدی"` on pagination prev/next links (fixing mobile `link-name` and Agentic Browsing); converted `<h3 class="hsw-bpop__title">` to `<div class="hsw-bpop__title">`.
+- **Squished desktop search box, WCAG AA contrast & 3:2 featured media (`assets/css/hsw-blog.css`).** Switched `.hsw-bhero__aside` to `flex-direction: column; align-items: stretch; gap: 14px;` and gave `.hsw-bhero__search` `width: 100%; max-width: 480px; border: 1.5px solid #cbd5e1;` + `:focus-within` ring; switched `.hsw-bhero__search button` and `.hsw-bfeat__badge` from `#fc593a` to `var(--hswb-primary)` (hover `var(--hswb-navy)`); darkened light-hero secondary text via `--hswb-hero-muted: #475569` (keeping `#d0d7e6` on dark `.hsw-bhero`); locked `.hsw-bfeat__media` to `aspect-ratio: 3 / 2` across mobile and desktop for CLS = 0.
+
 ## [1.11.312] - 2026-11-24
 
 ### Improved (Single Post Page: Lighthouse Accessibility 100, CLS = 0 & E-E-A-T SEO)

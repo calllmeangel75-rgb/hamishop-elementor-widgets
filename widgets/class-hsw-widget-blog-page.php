@@ -105,6 +105,20 @@ class HSW_Widget_Blog_Page extends HSW_Blog_Base {
 
                 $this->a_color( 'bpage_bg', __( 'پس‌زمینهٔ کلی آرشیو', 'hamishop-elementor-widgets' ), '{{WRAPPER}} .hsw-cp--blog', 'background-color' );
 
+                $this->add_control(
+                        'wrapper_tag',
+                        array(
+                                'label'       => __( 'تگ ریشهٔ ویجت (لندمارک)', 'hamishop-elementor-widgets' ),
+                                'type'        => Controls_Manager::SELECT,
+                                'default'     => 'main',
+                                'options'     => array(
+                                        'main' => __( 'main (پیش‌فرض — استاندارد دسترس‌پذیری)', 'hamishop-elementor-widgets' ),
+                                        'div'  => __( 'div (برای قالب‌هایی که خودشان main دارند)', 'hamishop-elementor-widgets' ),
+                                ),
+                                'description' => __( 'اگر قالب سایت خودش تگ <main> دور محتوا می‌گذارد، گزینهٔ div را انتخاب کنید تا دو لندمارک main ساخته نشود.', 'hamishop-elementor-widgets' ),
+                        )
+                );
+
                 $this->end_controls_section();
 
                 /* ---- hero description typography (native: mirroring drops CHOOSE controls) ---- */
@@ -451,9 +465,14 @@ class HSW_Widget_Blog_Page extends HSW_Blog_Base {
          * Render the full blog page.
          */
         protected function render() {
+                $s    = $this->effective_settings();
+                $f    = $this->blog_filters();
                 $root = $this->root_class( 'cblog', 'hsw-cp hsw-cp--blog' );
+                $demo = $this->is_demo();
+                $tag  = ( ! $demo && 'div' !== ( $s['wrapper_tag'] ?? 'main' ) ) ? 'main' : 'div';
+                $attr = ( 'main' === $tag ) ? ' id="content" tabindex="-1"' : '';
 
-                echo '<div class="' . esc_attr( $root ) . '">';
+                echo '<' . $tag . $attr . ' class="' . esc_attr( $root ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static landmark tag.
 
                 if ( $this->part_on( 'bhero_' ) ) {
                         $this->print_part( 'bhero_', '\HSW_Widget_Blog_Hero' );
@@ -471,7 +490,7 @@ class HSW_Widget_Blog_Page extends HSW_Blog_Base {
                         $this->print_part( 'btabs_', '\HSW_Widget_Blog_Tabs' );
                         echo '</div>';
                 }
-                if ( $this->part_on( 'bfeat_' ) ) {
+                if ( $this->part_on( 'bfeat_' ) && '' === $f['s'] && $f['page'] <= 1 ) {
                         echo '<div class="hsw-cp--blog__wide">';
                         $this->print_part( 'bfeat_', '\HSW_Widget_Blog_Featured' );
                         echo '</div>';
@@ -499,7 +518,6 @@ class HSW_Widget_Blog_Page extends HSW_Blog_Base {
 
                 echo '</div>'; // .hsw-cp__body
 
-                $s = $this->effective_settings();
                 if ( 'yes' === ( $s['bgrid_show_cat_desc'] ?? 'yes' ) ) {
                         $desc_title = ( isset( $s['bgrid_cat_desc_title'] ) && '' !== trim( (string) $s['bgrid_cat_desc_title'] ) )
                                 ? (string) $s['bgrid_cat_desc_title']
@@ -509,6 +527,6 @@ class HSW_Widget_Blog_Page extends HSW_Blog_Base {
                         echo '</div>';
                 }
 
-                echo '</div>';
+                echo '</' . $tag . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static closing landmark tag.
         }
 }

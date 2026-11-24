@@ -99,7 +99,7 @@ class HSW_Widget_Blog_Popular extends HSW_Blog_Base {
                 echo '<div class="' . esc_attr( $this->root_class( 'blog-popular', 'hsw-bpop' ) ) . '">';
 
                 if ( ! empty( $s['title'] ) ) {
-                        echo '<h3 class="hsw-bpop__title">' . HSW_Helpers::icon( 'local_fire_department' ) . esc_html( $s['title'] ) . '</h3>';
+                        echo '<div class="hsw-bpop__title">' . HSW_Helpers::icon( 'local_fire_department' ) . esc_html( $s['title'] ) . '</div>';
                 }
 
                 echo '<ol class="hsw-bpop__list">';

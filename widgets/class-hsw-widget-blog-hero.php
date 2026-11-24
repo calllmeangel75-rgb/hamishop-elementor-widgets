@@ -178,8 +178,31 @@ class HSW_Widget_Blog_Hero extends HSW_Blog_Base {
                 if ( ! empty( $s['eyebrow'] ) ) {
                         echo '<span class="hsw-bhero__badge">' . esc_html( $s['eyebrow'] ) . '</span>';
                 }
-                if ( ! empty( $s['title'] ) ) {
-                        echo '<h1 class="hsw-bhero__title">' . esc_html( $s['title'] ) . '</h1>';
+
+                $hero_title = (string) ( $s['title'] ?? '' );
+                if ( ! $this->is_demo() ) {
+                        if ( is_category() ) {
+                                $cat_title = single_cat_title( '', false );
+                                if ( '' !== (string) $cat_title ) {
+                                        $hero_title = (string) $cat_title;
+                                }
+                        } elseif ( is_tag() ) {
+                                $tag_title = single_tag_title( '', false );
+                                if ( '' !== (string) $tag_title ) {
+                                        $hero_title = (string) $tag_title;
+                                }
+                        } elseif ( is_author() ) {
+                                $queried     = get_queried_object();
+                                $author_name = ( $queried instanceof WP_User && '' !== (string) $queried->display_name )
+                                        ? (string) $queried->display_name
+                                        : (string) get_the_author();
+                                if ( '' !== $author_name ) {
+                                        $hero_title = $author_name;
+                                }
+                        }
+                }
+                if ( '' !== $hero_title ) {
+                        echo '<h1 class="hsw-bhero__title">' . esc_html( $hero_title ) . '</h1>';
                 }
                 if ( ! empty( $s['sub'] ) ) {
                         echo '<p class="hsw-bhero__sub">' . esc_html( $s['sub'] ) . '</p>';
@@ -195,17 +218,17 @@ class HSW_Widget_Blog_Hero extends HSW_Blog_Base {
                 if ( 'yes' === ( $s['show_stats'] ?? 'yes' ) ) {
                         echo '<div class="hsw-bhero__stats">';
                         printf(
-                                '<div class="hsw-bhero__stat"><b>%s</b><span>%s</span></div>',
+                                '<div class="hsw-bhero__stat"><b>%s</b><span class="hsw-bhero__stat-l">%s</span></div>',
                                 esc_html( HSW_Helpers::fa_num( $posts ) ),
                                 esc_html( $s['stat_articles_label'] ?? '' )
                         );
                         printf(
-                                '<div class="hsw-bhero__stat"><b>%s</b><span>%s</span></div>',
+                                '<div class="hsw-bhero__stat"><b>%s</b><span class="hsw-bhero__stat-l">%s</span></div>',
                                 esc_html( HSW_Helpers::fa_num( $cats ) ),
                                 esc_html( $s['stat_cats_label'] ?? '' )
                         );
                         printf(
-                                '<div class="hsw-bhero__stat"><b>%s</b><span>%s</span></div>',
+                                '<div class="hsw-bhero__stat"><b>%s</b><span class="hsw-bhero__stat-l">%s</span></div>',
                                 esc_html( HSW_Helpers::fa_num( $comments ) ),
                                 esc_html( $s['stat_comments_label'] ?? '' )
                         );

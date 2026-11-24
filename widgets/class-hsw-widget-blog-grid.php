@@ -174,12 +174,20 @@ class HSW_Widget_Blog_Grid extends HSW_Blog_Base {
                 }
 
                 echo '<div class="hsw-bgrid__grid">';
-                $hsw_i = 0;
+                /*
+                 * When the featured card is shown above (page 1 without search
+                 * and skip_first enabled), it already owns fetchpriority="high";
+                 * avoid emitting a duplicate high-priority hint on card #1.
+                 */
+                $has_featured = $skip && $f['page'] <= 1;
+                $card_sizes   = '(max-width: 575px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 32px), 300px';
+                $hsw_i        = 0;
                 foreach ( $q->posts as $post ) {
-                        $cat = $this->post_category( $post );
+                        $cat    = $this->post_category( $post );
+                        $is_lcp = ( 0 === $hsw_i && ! $has_featured );
 
                         echo '<article class="hsw-bgrid__card">';
-                        echo '<a class="hsw-bgrid__media" href="' . esc_url( get_permalink( $post ) ) . '">' . $this->post_image( $post, 'medium_large', 0 === $hsw_i ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                        echo '<a class="hsw-bgrid__media" href="' . esc_url( get_permalink( $post ) ) . '">' . $this->post_image( $post, 'medium_large', $is_lcp, $card_sizes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                         echo '</a>';
                         echo '<div class="hsw-bgrid__body">';
                         if ( $cat ) {
@@ -196,7 +204,7 @@ class HSW_Widget_Blog_Grid extends HSW_Blog_Base {
                         if ( 'yes' === ( $s['show_author'] ?? 'yes' ) ) {
                                 echo '<span>' . HSW_Helpers::icon( 'person' ) . esc_html( $this->post_author( $post ) ) . '</span>';
                         }
-                        echo '<span>' . HSW_Helpers::icon( 'calendar_today' ) . esc_html( $this->post_date( $post ) ) . '</span>';
+                        echo '<span>' . HSW_Helpers::icon( 'calendar_today' ) . '<time datetime="' . esc_attr( $this->post_iso_date( $post ) ) . '">' . esc_html( $this->post_date( $post ) ) . '</time></span>';
                         if ( 'yes' === ( $s['show_read'] ?? 'yes' ) ) {
                                 echo '<span>' . HSW_Helpers::icon( 'schedule' ) . esc_html( HSW_Helpers::fa_num( $this->read_time( $post ) ) . ' ' . __( 'دقیقه', 'hamishop-elementor-widgets' ) ) . '</span>';
                         }
@@ -230,6 +238,14 @@ class HSW_Widget_Blog_Grid extends HSW_Blog_Base {
                                         )
                                 );
                                 if ( $links ) {
+                                        $links = str_replace(
+                                                array( 'class="prev page-numbers"', 'class="next page-numbers"' ),
+                                                array(
+                                                        'class="prev page-numbers" aria-label="' . esc_attr__( 'صفحه قبلی', 'hamishop-elementor-widgets' ) . '"',
+                                                        'class="next page-numbers" aria-label="' . esc_attr__( 'صفحه بعدی', 'hamishop-elementor-widgets' ) . '"',
+                                                ),
+                                                $links
+                                        );
                                         echo '<nav class="hsw-bgrid__pagi" aria-label="' . esc_attr__( 'صفحه‌بندی مقالات', 'hamishop-elementor-widgets' ) . '">' . $links . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                                 }
                         }

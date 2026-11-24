@@ -131,6 +131,14 @@ msgstr ""
 msgid "admin-ajax.php و admin-post.php باز می‌مانند، چون فرم‌ها و فیلترهای فروشگاه از آن‌ها استفاده می‌کنند."
 msgstr ""
 
+#: widgets/class-hsw-widget-blog-page.php:116
+msgid "div (برای قالب‌هایی که خودشان main دارند)"
+msgstr ""
+
+#: widgets/class-hsw-widget-blog-page.php:115
+msgid "main (پیش‌فرض — استاندارد دسترس‌پذیری)"
+msgstr ""
+
 #: widgets/class-hsw-widget-footer-sticky.php:141
 msgid "nofollow"
 msgstr ""
@@ -506,7 +514,7 @@ msgstr ""
 msgid "آیکن حساب کاربری"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:182
+#: widgets/class-hsw-widget-blog-page.php:196
 msgid "آیکن داخل فیلد جستجو"
 msgstr ""
 
@@ -1207,7 +1215,7 @@ msgstr ""
 msgid "اطلاعات نویسنده و تاریخ"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:378
+#: widgets/class-hsw-widget-blog-page.php:392
 msgid "اطلاعات هر مطلب"
 msgstr ""
 
@@ -1619,7 +1627,7 @@ msgstr ""
 msgid "اندازهٔ آیکن"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:202
+#: widgets/class-hsw-widget-blog-page.php:216
 msgid "اندازهٔ آیکن جستجو"
 msgstr ""
 
@@ -1627,7 +1635,7 @@ msgstr ""
 msgid "اندازهٔ آیکن منو"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:389
+#: widgets/class-hsw-widget-blog-page.php:403
 msgid "اندازهٔ آیکن‌های اطلاعات"
 msgstr ""
 
@@ -1639,7 +1647,7 @@ msgstr ""
 msgid "اندازهٔ دکمه‌های آیکنی"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:119
+#: widgets/class-hsw-widget-blog-page.php:133
 msgid "اندازهٔ فونت توضیح"
 msgstr ""
 
@@ -1734,6 +1742,10 @@ msgstr ""
 
 #: widgets/class-hsw-widget-complete-actions.php:76
 msgid "اگر سفارش هنوز پرداخت نشده باشد (پرداخت ناموفق یا کارت‌به‌کارت)، دکمهٔ اصلی به «پرداخت سفارش» تبدیل می‌شود."
+msgstr ""
+
+#: widgets/class-hsw-widget-blog-page.php:118
+msgid "اگر قالب سایت خودش تگ <main> دور محتوا می‌گذارد، گزینهٔ div را انتخاب کنید تا دو لندمارک main ساخته نشود."
 msgstr ""
 
 #: widgets/class-hsw-widget-cart-top.php:98
@@ -1854,7 +1866,7 @@ msgstr ""
 msgid "این تراکنش قبلاً ثبت شده است."
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:297
+#: widgets/class-hsw-widget-blog-page.php:311
 msgid "این تنظیمات روی همهٔ کارت‌های فهرست اعمال می‌شود؛ مطلب شاخص کنترل‌های جدا دارد."
 msgstr ""
 
@@ -3082,7 +3094,7 @@ msgstr ""
 msgid "بعد از پرداخت (و بازگشت از درگاه)، مشتری به این صفحه هدایت می‌شود و شماره و جزئیات سفارش را می‌بیند. خالی = رفتار پیش‌فرض ووکامرس."
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-grid.php:228
+#: widgets/class-hsw-widget-blog-grid.php:236
 #: widgets/class-hsw-widget-product-related.php:281
 msgid "بعدی"
 msgstr ""
@@ -3705,7 +3717,7 @@ msgstr ""
 msgid "تراز و جهت متن مقاله"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:132
+#: widgets/class-hsw-widget-blog-page.php:146
 msgid "تراز، جهت و ارتفاع خط"
 msgstr ""
 
@@ -3837,7 +3849,7 @@ msgstr ""
 msgid "تعداد تلاش‌ها بیش از حد مجاز است. کد جدید بگیرید."
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:363
+#: widgets/class-hsw-widget-blog-page.php:377
 msgid "تعداد خط عنوان"
 msgstr ""
 
@@ -4213,7 +4225,7 @@ msgstr ""
 msgid "توضیحات برگهٔ فروشگاه"
 msgstr ""
 
-#: includes/class-hsw-blog-base.php:499
+#: includes/class-hsw-blog-base.php:531
 msgid "توضیحات دسته‌بندی"
 msgstr ""
 
@@ -4287,8 +4299,12 @@ msgstr ""
 msgid "تکمیل نشانی تحویل"
 msgstr ""
 
-#: includes/class-hsw-blog-base.php:435
+#: includes/class-hsw-blog-base.php:467
 msgid "تکنولوژی و گجت"
+msgstr ""
+
+#: widgets/class-hsw-widget-blog-page.php:111
+msgid "تگ ریشهٔ ویجت (لندمارک)"
 msgstr ""
 
 #: widgets/class-hsw-offer.php:89
@@ -4545,7 +4561,7 @@ msgstr ""
 msgid "جدول‌های کیف پول موتور InnoDB ندارند و جابه‌جایی پول بدون تراکنش و بدون قفل سطری انجام می‌شود. از یک نفر با دسترسی دیتابیس بخواهید این را اجرا کند:"
 msgstr ""
 
-#: includes/class-hsw-blog-base.php:389
+#: includes/class-hsw-blog-base.php:421
 #: includes/class-hsw-widget-base.php:1204
 #: includes/class-hsw-widget-base.php:2876
 msgid "جدیدترین"
@@ -4591,7 +4607,7 @@ msgstr ""
 #: includes/class-hsw-header-base.php:1075
 #: includes/class-hsw-header-base.php:1114
 #: widgets/class-hsw-widget-archive-grid.php:146
-#: widgets/class-hsw-widget-blog-hero.php:219
+#: widgets/class-hsw-widget-blog-hero.php:242
 #: widgets/class-hsw-widget-footer-sticky.php:132
 #: templates/404.php:36
 msgid "جستجو"
@@ -4605,7 +4621,7 @@ msgstr ""
 msgid "جستجو در محصولات…"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-hero.php:218
+#: widgets/class-hsw-widget-blog-hero.php:241
 msgid "جستجو در مقالات"
 msgstr ""
 
@@ -4613,7 +4629,7 @@ msgstr ""
 msgid "جستجو در مقالات…"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:177
+#: widgets/class-hsw-widget-blog-page.php:191
 msgid "جستجو و تب‌های دسته"
 msgstr ""
 
@@ -4829,16 +4845,16 @@ msgstr ""
 msgid "حاشیهٔ فیلد تعداد"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:443
+#: widgets/class-hsw-widget-blog-page.php:457
 msgid "حاشیهٔ کادر توضیحات دسته‌بندی"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:303
+#: widgets/class-hsw-widget-blog-page.php:317
 #: widgets/class-hsw-widget-post-page.php:509
 msgid "حاشیهٔ کارت"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:235
+#: widgets/class-hsw-widget-blog-page.php:249
 msgid "حاشیهٔ کارت شاخص"
 msgstr ""
 
@@ -4944,7 +4960,7 @@ msgstr ""
 msgid "حالت‌های دکمه"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:437
+#: widgets/class-hsw-widget-blog-page.php:451
 msgid "حالت‌های ویژه"
 msgstr ""
 
@@ -5689,7 +5705,7 @@ msgstr ""
 msgid "در انتظار پرداخت شارژ کیف پول"
 msgstr ""
 
-#: includes/class-hsw-blog-base.php:436
+#: includes/class-hsw-blog-base.php:468
 msgid "در این بخش جدیدترین مقالات تخصصی، راهنمای خرید، بررسی عمیق محصولات و اخبار روز دنیای فناوری را مطالعه می‌کنید. برای نمایش این کادر در سایت، کافی است در پیشخوان وردپرس (نوشته‌ها ← دسته‌ها) متن «توضیح» دسته‌بندی مورد نظر را تکمیل کنید."
 msgstr ""
 
@@ -5786,15 +5802,15 @@ msgstr ""
 msgid "درباره ما"
 msgstr ""
 
-#: includes/class-hsw-blog-base.php:496
+#: includes/class-hsw-blog-base.php:528
 msgid "دربارهٔ %s"
 msgstr ""
 
 #: includes/class-hsw-archive-base.php:701
 #: widgets/class-hsw-widget-archive-header.php:196
 #: widgets/class-hsw-widget-blog-grid.php:106
-#: widgets/class-hsw-widget-blog-grid.php:239
-#: widgets/class-hsw-widget-blog-page.php:506
+#: widgets/class-hsw-widget-blog-grid.php:255
+#: widgets/class-hsw-widget-blog-page.php:524
 msgid "دربارهٔ {name}"
 msgstr ""
 
@@ -6041,7 +6057,7 @@ msgstr ""
 msgid "دقیقاً چه چیزی محافظت می‌شود؟"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-grid.php:201
+#: widgets/class-hsw-widget-blog-grid.php:209
 msgid "دقیقه"
 msgstr ""
 
@@ -6255,11 +6271,11 @@ msgstr ""
 msgid "دکمهٔ جستجو"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:181
+#: widgets/class-hsw-widget-blog-page.php:195
 msgid "دکمهٔ جستجو — متن و آیکن"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:180
+#: widgets/class-hsw-widget-blog-page.php:194
 msgid "دکمهٔ جستجو — پس‌زمینه"
 msgstr ""
 
@@ -6937,7 +6953,7 @@ msgstr ""
 msgid "رنگ تأکید (دکمه/قیمت)"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:384
+#: widgets/class-hsw-widget-blog-page.php:398
 msgid "رنگ تاریخ/نویسنده/دیدگاه"
 msgstr ""
 
@@ -6968,7 +6984,7 @@ msgstr ""
 msgid "رنگ توضیح"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:147
+#: widgets/class-hsw-widget-blog-page.php:161
 msgid "رنگ توضیح زیر عنوان"
 msgstr ""
 
@@ -7158,7 +7174,7 @@ msgstr ""
 msgid "رنگ شعار / زیرنویس"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:405
+#: widgets/class-hsw-widget-blog-page.php:419
 msgid "رنگ شماره‌ها"
 msgstr ""
 
@@ -7189,7 +7205,7 @@ msgstr ""
 msgid "رنگ عنوان بنر"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:444
+#: widgets/class-hsw-widget-blog-page.php:458
 msgid "رنگ عنوان توضیحات دسته‌بندی"
 msgstr ""
 
@@ -7360,7 +7376,7 @@ msgstr ""
 msgid "رنگ متن «افزوده شد»"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:440
+#: widgets/class-hsw-widget-blog-page.php:454
 msgid "رنگ متن «مطلبی یافت نشد»"
 msgstr ""
 
@@ -7387,7 +7403,7 @@ msgstr ""
 msgid "رنگ متن توست"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:445
+#: widgets/class-hsw-widget-blog-page.php:459
 msgid "رنگ متن توضیحات دسته‌بندی"
 msgstr ""
 
@@ -7961,7 +7977,7 @@ msgstr ""
 msgid "سایه پیل"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:341
+#: widgets/class-hsw-widget-blog-page.php:355
 msgid "سایهٔ هاور کارت"
 msgstr ""
 
@@ -7969,12 +7985,12 @@ msgstr ""
 msgid "سایهٔ هاور کارت‌ها"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:332
+#: widgets/class-hsw-widget-blog-page.php:346
 #: widgets/class-hsw-widget-post-page.php:526
 msgid "سایهٔ کارت"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:252
+#: widgets/class-hsw-widget-blog-page.php:266
 msgid "سایهٔ کارت شاخص"
 msgstr ""
 
@@ -8605,6 +8621,10 @@ msgstr ""
 msgid "صفحه بعد"
 msgstr ""
 
+#: widgets/class-hsw-widget-blog-grid.php:245
+msgid "صفحه بعدی"
+msgstr ""
+
 #: includes/class-hsw-widget-manager.php:303
 msgid "صفحه تشکر با جزئیات سفارش، تحویل و مراحل بعدی."
 msgstr ""
@@ -8614,6 +8634,10 @@ msgstr ""
 #: widgets/class-hsw-widget-archive-pagination.php:95
 #: widgets/class-hsw-widget-archive-pagination.php:110
 msgid "صفحه قبل"
+msgstr ""
+
+#: widgets/class-hsw-widget-blog-grid.php:244
+msgid "صفحه قبلی"
 msgstr ""
 
 #: includes/class-hsw-widget-manager.php:219
@@ -8757,7 +8781,7 @@ msgstr ""
 msgid "صفحه‌ای که ویجت «صفحه کامل پرداخت — حامی» دارد. دکمهٔ «ادامه و ورود به مرحله پرداخت» در صفحهٔ تسویه به این صفحه می‌رود. خالی = همان صفحهٔ تسویه ووکامرس."
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:402
+#: widgets/class-hsw-widget-blog-page.php:416
 msgid "صفحه‌بندی"
 msgstr ""
 
@@ -8777,7 +8801,7 @@ msgstr ""
 msgid "صفحه‌بندی محصولات"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-grid.php:233
+#: widgets/class-hsw-widget-blog-grid.php:249
 msgid "صفحه‌بندی مقالات"
 msgstr ""
 
@@ -9280,7 +9304,7 @@ msgstr ""
 msgid "عنوان هدر موبایل"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:142
+#: widgets/class-hsw-widget-blog-page.php:156
 msgid "عنوان و سربرگ آرشیو"
 msgstr ""
 
@@ -9573,7 +9597,7 @@ msgstr ""
 msgid "فاصلهٔ بین ردیف‌های اطلاعات"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:424
+#: widgets/class-hsw-widget-blog-page.php:438
 msgid "فاصلهٔ بین شماره‌ها"
 msgstr ""
 
@@ -9609,7 +9633,7 @@ msgstr ""
 msgid "فاصلهٔ داخلی آیتم سفارش"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:276
+#: widgets/class-hsw-widget-blog-page.php:290
 msgid "فاصلهٔ داخلی بخش متن"
 msgstr ""
 
@@ -9621,7 +9645,7 @@ msgstr ""
 msgid "فاصلهٔ داخلی دکمه‌ها"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:152
+#: widgets/class-hsw-widget-blog-page.php:166
 msgid "فاصلهٔ داخلی سربرگ"
 msgstr ""
 
@@ -9633,7 +9657,7 @@ msgstr ""
 msgid "فاصلهٔ داخلی هدر"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:319
+#: widgets/class-hsw-widget-blog-page.php:333
 msgid "فاصلهٔ داخلی کارت"
 msgstr ""
 
@@ -9645,7 +9669,7 @@ msgstr ""
 msgid "فاصلهٔ داخلی کارت‌ها"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:164
+#: widgets/class-hsw-widget-blog-page.php:178
 msgid "فاصلهٔ عنوان تا فهرست مطالب"
 msgstr ""
 
@@ -10121,12 +10145,12 @@ msgstr ""
 msgid "قبل از متن"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-grid.php:227
+#: widgets/class-hsw-widget-blog-grid.php:235
 #: widgets/class-hsw-widget-product-related.php:282
 msgid "قبلی"
 msgstr ""
 
-#: includes/class-hsw-blog-base.php:391
+#: includes/class-hsw-blog-base.php:423
 msgid "قدیمی‌ترین"
 msgstr ""
 
@@ -10134,19 +10158,19 @@ msgstr ""
 msgid "قرص تعداد کالا"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:211
+#: widgets/class-hsw-widget-blog-page.php:225
 msgid "قرص دسته — متن"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:210
+#: widgets/class-hsw-widget-blog-page.php:224
 msgid "قرص دسته — پس‌زمینه"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:213
+#: widgets/class-hsw-widget-blog-page.php:227
 msgid "قرص فعال — متن"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:212
+#: widgets/class-hsw-widget-blog-page.php:226
 msgid "قرص فعال — پس‌زمینه"
 msgstr ""
 
@@ -10754,8 +10778,8 @@ msgstr ""
 msgid "متن برچسب توصیه"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:271
-#: widgets/class-hsw-widget-blog-page.php:382
+#: widgets/class-hsw-widget-blog-page.php:285
+#: widgets/class-hsw-widget-blog-page.php:396
 msgid "متن برچسب دسته"
 msgstr ""
 
@@ -10795,7 +10819,7 @@ msgstr ""
 msgid "متن توضیح"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:113
+#: widgets/class-hsw-widget-blog-page.php:127
 msgid "متن توضیح سربرگ مجله"
 msgstr ""
 
@@ -11025,7 +11049,7 @@ msgstr ""
 msgid "متن صفحات دیگر"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:408
+#: widgets/class-hsw-widget-blog-page.php:422
 msgid "متن صفحهٔ فعال"
 msgstr ""
 
@@ -11860,7 +11884,7 @@ msgstr ""
 msgid "مطالب مرتبط"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:231
+#: widgets/class-hsw-widget-blog-page.php:245
 msgid "مطلب شاخص"
 msgstr ""
 
@@ -12367,12 +12391,12 @@ msgstr ""
 msgid "نسبت تصویر"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:260
+#: widgets/class-hsw-widget-blog-page.php:274
 msgid "نسبت تصویر شاخص"
 msgstr ""
 
 #: includes/trait-hsw-product-page-style-parts-4.php:136
-#: widgets/class-hsw-widget-blog-page.php:349
+#: widgets/class-hsw-widget-blog-page.php:363
 #: widgets/class-hsw-widget-post-page.php:534
 msgid "نسبت تصویر کارت"
 msgstr ""
@@ -13849,7 +13873,7 @@ msgstr ""
 msgid "پربازدیدترین‌های هفته"
 msgstr ""
 
-#: includes/class-hsw-blog-base.php:390
+#: includes/class-hsw-blog-base.php:422
 msgid "پربحث‌ترین"
 msgstr ""
 
@@ -14418,8 +14442,8 @@ msgstr ""
 msgid "پس‌زمینه کپسول تایمر"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:270
-#: widgets/class-hsw-widget-blog-page.php:381
+#: widgets/class-hsw-widget-blog-page.php:284
+#: widgets/class-hsw-widget-blog-page.php:395
 msgid "پس‌زمینهٔ برچسب دسته"
 msgstr ""
 
@@ -14439,7 +14463,7 @@ msgstr ""
 msgid "پس‌زمینهٔ دکمهٔ سبد خرید"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:406
+#: widgets/class-hsw-widget-blog-page.php:420
 msgid "پس‌زمینهٔ دکمه‌ها"
 msgstr ""
 
@@ -14455,11 +14479,11 @@ msgstr ""
 msgid "پس‌زمینهٔ ردیف"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:145
+#: widgets/class-hsw-widget-blog-page.php:159
 msgid "پس‌زمینهٔ سربرگ"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:407
+#: widgets/class-hsw-widget-blog-page.php:421
 msgid "پس‌زمینهٔ صفحهٔ فعال"
 msgstr ""
 
@@ -14467,7 +14491,7 @@ msgstr ""
 msgid "پس‌زمینهٔ فیلد تعداد"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:183
+#: widgets/class-hsw-widget-blog-page.php:197
 msgid "پس‌زمینهٔ فیلد جستجو"
 msgstr ""
 
@@ -14508,16 +14532,16 @@ msgstr ""
 msgid "پس‌زمینهٔ پیل"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:442
+#: widgets/class-hsw-widget-blog-page.php:456
 msgid "پس‌زمینهٔ کادر توضیحات دسته‌بندی"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:302
+#: widgets/class-hsw-widget-blog-page.php:316
 #: widgets/class-hsw-widget-post-page.php:508
 msgid "پس‌زمینهٔ کارت"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:234
+#: widgets/class-hsw-widget-blog-page.php:248
 msgid "پس‌زمینهٔ کارت شاخص"
 msgstr ""
 
@@ -14719,9 +14743,9 @@ msgstr ""
 #: includes/class-hsw-widget-manager.php:985
 #: widgets/class-hsw-widget-account.php:270
 #: widgets/class-hsw-widget-blog-page.php:78
-#: widgets/class-hsw-widget-blog-page.php:263
-#: widgets/class-hsw-widget-blog-page.php:352
+#: widgets/class-hsw-widget-blog-page.php:277
 #: widgets/class-hsw-widget-blog-page.php:366
+#: widgets/class-hsw-widget-blog-page.php:380
 #: widgets/class-hsw-widget-post-page.php:436
 #: widgets/class-hsw-widget-post-page.php:492
 #: widgets/class-hsw-widget-post-page.php:537
@@ -15064,7 +15088,7 @@ msgstr ""
 msgid "کارت‌های محصول هماهنگ با بقیه ویجت‌ها."
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:290
+#: widgets/class-hsw-widget-blog-page.php:304
 msgid "کارت‌های مطالب (مشترک)"
 msgstr ""
 
@@ -15653,7 +15677,7 @@ msgstr ""
 msgid "گردی دکمه‌های آیکنی"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:413
+#: widgets/class-hsw-widget-blog-page.php:427
 msgid "گردی دکمه‌های صفحه‌بندی"
 msgstr ""
 
@@ -15669,11 +15693,11 @@ msgstr ""
 msgid "گردی فیلد تعداد"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:188
+#: widgets/class-hsw-widget-blog-page.php:202
 msgid "گردی فیلد و دکمهٔ جستجو"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:218
+#: widgets/class-hsw-widget-blog-page.php:232
 msgid "گردی قرص‌های دسته"
 msgstr ""
 
@@ -15744,11 +15768,11 @@ msgstr ""
 msgid "گردی گوشهٔ هدر"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:308
+#: widgets/class-hsw-widget-blog-page.php:322
 msgid "گردی گوشهٔ کارت"
 msgstr ""
 
-#: widgets/class-hsw-widget-blog-page.php:240
+#: widgets/class-hsw-widget-blog-page.php:254
 msgid "گردی گوشهٔ کارت شاخص"
 msgstr ""
 

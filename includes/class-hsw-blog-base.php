@@ -291,21 +291,53 @@ abstract class HSW_Blog_Base extends HSW_Widget_Base {
         }
 
         /**
-         * Card image (or a neutral gradient placeholder when no thumbnail).
+         * Gregorian ISO-8601 datetime attribute for <time datetime="...">.
+         * Uses WP's post datetime object so Jalali date filters never leak into datetime.
          */
-        protected function post_image( $post, $size = 'medium_large', $priority = false ) {
+        protected function post_iso_date( $post ) {
+                $post = get_post( $post );
+                if ( ! $post instanceof WP_Post ) {
+                        return '';
+                }
+                $dt = get_post_datetime( $post );
+                if ( $dt instanceof DateTimeImmutable ) {
+                        return $dt->format( DATE_ATOM );
+                }
+                return (string) get_post_time( DATE_ATOM, false, $post );
+        }
+
+        /**
+         * Card image (or a neutral gradient placeholder when no thumbnail).
+         *
+         * @param WP_Post|int $post     Post object or ID.
+         * @param string      $size     Registered WordPress image size.
+         * @param bool        $priority True for the single LCP image on the page.
+         * @param string      $sizes    Optional responsive sizes attribute.
+         */
+        protected function post_image( $post, $size = 'medium_large', $priority = false, $sizes = '' ) {
                 if ( has_post_thumbnail( $post ) ) {
-                        return get_the_post_thumbnail(
-                                $post,
-                                $size,
-                                array(
-                                        /* skip-lazy / data-no-lazy opt out of LiteSpeed + WP Rocket lazy load. */
-                                        'class'         => $priority ? 'hsw-blog__img skip-lazy' : 'hsw-blog__img',
-                                        'loading'       => $priority ? 'eager' : 'lazy',
-                                        'fetchpriority' => $priority ? 'high' : 'auto',
-                                        'data-no-lazy'  => $priority ? '1' : '',
-                                )
+                        $thumb_id = (int) get_post_thumbnail_id( $post );
+                        $alt      = $thumb_id ? trim( (string) get_post_meta( $thumb_id, '_wp_attachment_image_alt', true ) ) : '';
+                        if ( '' === $alt ) {
+                                $alt = (string) get_the_title( $post );
+                        }
+
+                        $attrs = array(
+                                /* skip-lazy / data-no-lazy opt out of LiteSpeed + WP Rocket lazy load. */
+                                'class'         => $priority ? 'hsw-blog__img skip-lazy' : 'hsw-blog__img',
+                                'loading'       => $priority ? 'eager' : 'lazy',
+                                'decoding'      => $priority ? 'sync' : 'async',
+                                'fetchpriority' => $priority ? 'high' : 'auto',
+                                'alt'           => $alt,
                         );
+                        if ( $priority ) {
+                                $attrs['data-no-lazy'] = '1';
+                        }
+                        if ( '' !== (string) $sizes ) {
+                                $attrs['sizes'] = (string) $sizes;
+                        }
+
+                        return get_the_post_thumbnail( $post, $size, $attrs );
                 }
                 return '<span class="hsw-blog__img hsw-blog__img--ph" aria-hidden="true"></span>';
         }

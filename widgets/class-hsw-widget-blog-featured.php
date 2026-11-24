@@ -105,7 +105,7 @@ class HSW_Widget_Blog_Featured extends HSW_Blog_Base {
 
                 echo '<div class="' . esc_attr( $this->root_class( 'blog-featured', 'hsw-bfeat' ) ) . '">';
                 echo '<a class="hsw-bfeat__media" href="' . esc_url( get_permalink( $post ) ) . '">';
-                echo $this->post_image( $post, 'large', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- leading image, never lazy.
+                echo $this->post_image( $post, 'large', true, '(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) 52vw, 58vw' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- leading LCP image, never lazy.
                 echo '<span class="hsw-bfeat__badge">' . esc_html( $s['badge_text'] ?? '' ) . '</span>';
                 echo '</a>';
 
@@ -126,7 +126,7 @@ class HSW_Widget_Blog_Featured extends HSW_Blog_Base {
                 if ( 'yes' === ( $s['show_author'] ?? 'yes' ) ) {
                         echo '<span class="hsw-bfeat__author">' . HSW_Helpers::icon( 'person' ) . esc_html( $this->post_author( $post ) ) . '</span>';
                 }
-                echo '<span class="hsw-bfeat__date">' . HSW_Helpers::icon( 'calendar_today' ) . esc_html( $this->post_date( $post ) ) . '</span>';
+                echo '<span class="hsw-bfeat__date">' . HSW_Helpers::icon( 'calendar_today' ) . '<time datetime="' . esc_attr( $this->post_iso_date( $post ) ) . '">' . esc_html( $this->post_date( $post ) ) . '</time></span>';
                 echo '<span class="hsw-bfeat__read">' . HSW_Helpers::icon( 'schedule' ) . esc_html( HSW_Helpers::fa_num( $this->read_time( $post ) ) . ' ' . __( 'دقیقه مطالعه', 'hamishop-elementor-widgets' ) ) . '</span>';
                 echo '</div>';
 

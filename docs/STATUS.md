@@ -7,19 +7,19 @@
 
 | مورد | مقدار |
 |---|---|
-| نسخه | **1.11.312** |
+| نسخه | **1.11.313** |
 | تاریخ | 2026-11-24 |
 | کامیت | `pending` |
-| تگ | `v1.11.312` |
-| ریلیز | <https://github.com/calllmeangel75-rgb/hamishop-elementor-widgets/releases/tag/v1.11.312> |
-| ZIP | `release-downloads/hamishop-elementor-widgets-1.11.312.zip` |
-| SHA-256 | `320bc966d9ac0772a420f0101226715cd86578ed3d0fb2e13dc06b2c8ba3e1e1` |
+| تگ | `v1.11.313` |
+| ریلیز | <https://github.com/calllmeangel75-rgb/hamishop-elementor-widgets/releases/tag/v1.11.313> |
+| ZIP | `release-downloads/hamishop-elementor-widgets-1.11.313.zip` |
+| SHA-256 | `1d7bc9b42913d08def5dd30530d9425eaee64c846f916ad2125a92e03caa240c` |
 | تعداد ویجت | **۶۳** (۱۶ اصلی + ۴۷ بخش مستقل) |
 | CI | main و tag سبز |
 
 SHA فایل commit‌شده و فایل دانلودشده از URL ریلیز یکسان است (`cmp`).
 
-## تغییرات از 1.11.279 تا 1.11.312
+## تغییرات از 1.11.279 تا 1.11.313
 
 - **1.11.279:** throttle تأیید ایمیل قبل از مقایسهٔ ایمیل.
 - **1.11.280:** گاتر loop برای Wonder Deals / Popular / Best Sellers.
@@ -55,12 +55,13 @@ SHA فایل commit‌شده و فایل دانلودشده از URL ریلیز 
 - **1.11.310:** خواندن `alt` تصاویر از `_wp_attachment_image_alt` (با fallback به عنوان محصول/نام برند) در گالری محصول، محصولات مرتبط و لوگوی هدر؛ حذف `role="main"` تودرتو از رپر داخلی صفحهٔ محصول؛ تبدیل `<aside role="dialog">` به `<div role="dialog">` در منو و سبد کشویی؛ بهینه‌سازی ابعاد لوگو (`44x44` / متناسب با عرض لوگو و `'fetchpriority' => false`)؛ کنتراست `#1E222A` روی `#FFFFFF` در `.hsw-hd__searchselect`؛ و غیرفعالسازی خودکار preload فونت `vazirmatn.woff2` وقتی فونت پالت غیر از وزیرمتن است.
 - **1.11.311:** رفع نامرئی شدن مودال راهنمای موبایل هنگام وجود `content-visibility: auto` (`.hsw-agd.hsw-vis-auto`)؛ تکمیل ARIA مودال و تبدیل سوالات موبایل به `<details><summary>` بومی؛ محدودسازی توضیحات آرشیو، راهنما، دکمهٔ موبایل راهنما و اسکیمای FAQPage به صفحهٔ اول (`! is_paged()`)؛ تیره‌تر کردن `--hswa-soft-aa` به `#4a505c` برای WCAG AAA؛ بهینه‌سازی LCP گرید آرشیو (کارت ۱ و ۲، بارگذاری تصویر دوم هاور فقط روی هاور واقعی دسکتاپ با `data-hsw-hover-src`، و Preload خودکار کارت اول در `HSW_Optimizer`)؛ و حذف Forced Reflow در `hsw-header.js`.
 - **1.11.312:** بهینه‌سازی کامل ویجت نوشتهٔ تکی (`hsw-post-page`، `hsw-post.js`، `hsw-post.css`): تگ `<main id="content" tabindex="-1">` در فرانت‌اند؛ `decoding="sync"`، `sizes` و fallback `alt` روی تصویر هیرو و تصاویر مرتبط/سایدبار؛ تثبیت ابعاد و `skip-lazy`/`data-no-lazy="1"`/`loading="eager"` روی آواتار نویسنده (CLS = 0)؛ تگ `<time datetime="ISO-8601">` میلادی استاندارد برای انتشار و «به‌روزرسانی» (پس از ۲۴ ساعت)؛ تبدیل `<h3>` نام نویسنده به `<div>` لینک‌دار به آرشیو نویسنده؛ تبدیل نوار پیشرفت مطالعه به GPU `transform: scaleX()`؛ و کنتراست `#3d4250` روی `.hsw-pp__seclink`.
+- **1.11.313:** بهینه‌سازی کامل ویجت‌های آرشیو وبلاگ (`hsw-blog-page`، `hsw-blog.css`): رفع باگ فشرده‌شدن باکس جستجو در دسکتاپ (`flex-direction: column` روی `.hsw-bhero__aside` و عرض `100%` تا `480px` + کادر `#cbd5e1` و `:focus-within`)؛ پشتیبانی `sizes` ریسپانسیو، `decoding="sync"`/`skip-lazy`/`data-no-lazy="1"` روی LCP و fallback `alt` در `HSW_Blog_Base`؛ افزودن آپشن چندسایتی `wrapper_tag` (`main` پیش‌فرض با `id="content" tabindex="-1"` یا `div`) و حذف رپر مقاله ویژه در `?blog_s=` و `?blog_page >= 2`؛ داینامیک‌سازی `<h1>` روی دسته/برچسب/نویسنده؛ `fetchpriority="high"` انحصاری روی مقاله ویژه و حذف تکراری از کارت #۱ گرید؛ تاریخ‌های `<time datetime="ISO-8601">` میلادی؛ `aria-label` روی لینک‌های prev/next صفحه‌بندی؛ تبدیل `<h3 class="hsw-bpop__title">` به `<div>`؛ تغییر رنگ دکمه «جستجو» و بج «مقاله ویژه» به `var(--hswb-primary)`؛ کنتراست WCAG AA متن‌های فرعی هیرو (`--hswb-hero-muted: #475569`)؛ و `aspect-ratio: 3 / 2` روی `.hsw-bfeat__media` (CLS = 0).
 
 ## وضعیت تست
 
 | مورد | وضعیت |
 |---|---|
-| CI main/tag روی 1.11.312 | ✅ آمادهٔ پوش |
+| CI main/tag روی 1.11.313 | ✅ آمادهٔ پوش |
 | `php tools/ci-checks.php` | ✅ ۳۰ چک (۳۰ از ۳۰ پاس) |
 | `tests/qa/product-attribute-keys-wp.php` | ✅ ۱۰ چک (استیجینگ محلی) |
 | `register_controls()` همهٔ کلاس‌های ویجت | ✅ بدون خطا |
