@@ -22,20 +22,20 @@ msgstr ""
 msgid "%1$s — پاسخ جدید در گفتگوی «%2$s»"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:977
+#: widgets/class-hsw-widget-post-page.php:1002
 msgid "%s بازدید"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:975
-#: widgets/class-hsw-widget-post-page.php:1095
+#: widgets/class-hsw-widget-post-page.php:1000
+#: widgets/class-hsw-widget-post-page.php:1143
 msgid "%s دقیقه مطالعه"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:979
+#: widgets/class-hsw-widget-post-page.php:1004
 msgid "%s دیدگاه"
 msgstr ""
 
-#: includes/class-hsw-checkout-rest.php:334
+#: includes/class-hsw-checkout-rest.php:413
 msgid "%s را وارد کنید."
 msgstr ""
 
@@ -65,7 +65,7 @@ msgstr ""
 
 #: widgets/class-hsw-offer.php:1009
 #: widgets/class-hsw-widget-cart-items.php:501
-#: widgets/class-hsw-widget-post-page.php:1193
+#: widgets/class-hsw-widget-post-page.php:1279
 msgid "%s٪ تخفیف"
 msgstr ""
 
@@ -94,7 +94,7 @@ msgstr ""
 msgid "Could not write the image file."
 msgstr ""
 
-#: includes/class-hsw-assets.php:1063
+#: includes/class-hsw-assets.php:1072
 msgid "HamiShop (لوکال)"
 msgstr ""
 
@@ -107,7 +107,7 @@ msgstr ""
 msgid "HamiShop:"
 msgstr ""
 
-#: includes/class-hsw-optimizer.php:337
+#: includes/class-hsw-optimizer.php:372
 msgid "HamiShop: سازگاری با بهینه‌ساز لایت‌اسپید"
 msgstr ""
 
@@ -119,7 +119,7 @@ msgstr ""
 msgid "REST API"
 msgstr ""
 
-#: includes/class-hsw-optimizer.php:345
+#: includes/class-hsw-optimizer.php:380
 msgid "UCSS/Critical CSS قاعده‌های سبد کشویی، تب‌ها و آکاردئون‌ها را «استفاده‌نشده» می‌بیند و حذفشان می‌کند؛ اگر استایل این‌ها پرید، UCSS را برای این صفحه‌ها خاموش کن."
 msgstr ""
 
@@ -249,7 +249,7 @@ msgstr ""
 msgid "«متن خودکار + توضیحات دسته» یک جملهٔ ثابت برای همهٔ آرشیوها می‌گذارد و بعد توضیحات واقعی همان دسته را زیرش اضافه می‌کند؛ اگر دسته توضیح نداشته باشد فقط متن خودکار می‌ماند."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:892
+#: includes/class-hsw-header-base.php:902
 msgid "«منوی موقعیت قالب» از منوی ثبت‌شده برای هدر قالب استفاده می‌کند. برای فروشگاه معمولاً منوی دسته‌بندی محصولات مناسب‌تر است."
 msgstr ""
 
@@ -312,7 +312,7 @@ msgstr ""
 msgid "آدرس دکمه"
 msgstr ""
 
-#: includes/class-hsw-checkout-rest.php:391
+#: includes/class-hsw-checkout-rest.php:470
 msgid "آدرس ذخیره شد."
 msgstr ""
 
@@ -374,7 +374,7 @@ msgstr ""
 msgid "آدرس:"
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:183
+#: includes/class-hsw-checkout-complete.php:184
 msgid "آدرسی برای تحویل ثبت نشده است؛ ابتدا در حساب کاربری آدرس را کامل کنید."
 msgstr ""
 
@@ -402,7 +402,7 @@ msgstr ""
 msgid "آستانه کمبود موجودی"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:961
+#: includes/class-hsw-header-base.php:971
 msgid "آستانهٔ شروع (پیکسل)"
 msgstr ""
 
@@ -502,7 +502,7 @@ msgstr ""
 msgid "آیکن حالت خالی"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1223
+#: includes/class-hsw-header-base.php:1233
 msgid "آیکن حساب کاربری"
 msgstr ""
 
@@ -518,7 +518,7 @@ msgstr ""
 msgid "آیکن دکمهٔ اقدام"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1212
+#: includes/class-hsw-header-base.php:1222
 msgid "آیکن دکمهٔ جستجو"
 msgstr ""
 
@@ -526,7 +526,7 @@ msgstr ""
 msgid "آیکن دکمهٔ دوم"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1192
+#: includes/class-hsw-header-base.php:1202
 msgid "آیکن دکمه‌ها"
 msgstr ""
 
@@ -534,7 +534,7 @@ msgstr ""
 msgid "آیکن دکمه‌های + و −"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1234
+#: includes/class-hsw-header-base.php:1244
 msgid "آیکن سبد خرید"
 msgstr ""
 
@@ -553,7 +553,7 @@ msgstr ""
 msgid "آیکن فلش (هاور)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1201
+#: includes/class-hsw-header-base.php:1211
 msgid "آیکن منوی همبرگری"
 msgstr ""
 
@@ -672,7 +672,7 @@ msgstr ""
 msgid "اتصال به ربات تلگرام"
 msgstr ""
 
-#: includes/class-hsw-assets.php:873
+#: includes/class-hsw-assets.php:882
 msgid "اتصال را بررسی کنید و صفحه را دوباره باز کنید."
 msgstr ""
 
@@ -703,9 +703,9 @@ msgstr ""
 msgid "اختیاری. اگر خالی باشد، جای مهر در فاکتور خالی می‌ماند."
 msgstr ""
 
-#: includes/class-hsw-assets.php:946
-#: includes/class-hsw-assets.php:967
-#: includes/class-hsw-assets.php:995
+#: includes/class-hsw-assets.php:955
+#: includes/class-hsw-assets.php:976
+#: includes/class-hsw-assets.php:1004
 #: includes/class-hsw-checkout-base.php:164
 #: includes/class-hsw-checkout-base.php:189
 #: includes/class-hsw-checkout-base.php:250
@@ -760,7 +760,7 @@ msgstr ""
 msgid "ارتفاع نوار"
 msgstr ""
 
-#: includes/class-hsw-assets.php:516
+#: includes/class-hsw-assets.php:525
 msgid "ارث‌بری فونت از قالب سایت"
 msgstr ""
 
@@ -805,7 +805,7 @@ msgstr ""
 msgid "ارسال دیدگاه"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1430
+#: widgets/class-hsw-widget-post-page.php:1529
 msgid "ارسال دیدگاه یا پرسش درباره این مقاله"
 msgstr ""
 
@@ -879,7 +879,7 @@ msgstr ""
 msgid "ارسال کد دوعاملی ناموفق بود. لطفاً دوباره وارد شوید یا با پشتیبانی تماس بگیرید."
 msgstr ""
 
-#: includes/class-hsw-assets.php:900
+#: includes/class-hsw-assets.php:909
 msgid "ارسال کد ناموفق بود."
 msgstr ""
 
@@ -928,8 +928,8 @@ msgid "از:"
 msgstr ""
 
 #: includes/class-hsw-checkout-rest.php:189
-#: widgets/class-hsw-widget-checkout-address.php:601
-#: widgets/class-hsw-widget-checkout-address.php:613
+#: widgets/class-hsw-widget-checkout-address.php:606
+#: widgets/class-hsw-widget-checkout-address.php:618
 msgid "استان"
 msgstr ""
 
@@ -1077,7 +1077,7 @@ msgstr ""
 msgid "استایل نوار موجودی"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1258
+#: includes/class-hsw-header-base.php:1268
 msgid "استایل هدر"
 msgstr ""
 
@@ -1144,8 +1144,8 @@ msgstr ""
 msgid "اسکیمای سوالات متداول (FAQ JSON-LD)"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:919
-#: widgets/class-hsw-widget-post-page.php:991
+#: widgets/class-hsw-widget-post-page.php:922
+#: widgets/class-hsw-widget-post-page.php:1016
 msgid "اشتراک‌گذاری"
 msgstr ""
 
@@ -1282,7 +1282,7 @@ msgstr ""
 msgid "افزایش تعداد"
 msgstr ""
 
-#: includes/class-hsw-assets.php:979
+#: includes/class-hsw-assets.php:988
 msgid "افزودن"
 msgstr ""
 
@@ -1298,22 +1298,22 @@ msgstr ""
 
 #: includes/class-hsw-widget-base.php:868
 #: includes/class-hsw-widget-base.php:3199
-#: widgets/class-hsw-widget-archive-grid.php:568
-#: widgets/class-hsw-widget-archive-grid.php:568
-#: widgets/class-hsw-widget-archive-grid.php:571
+#: widgets/class-hsw-widget-archive-grid.php:555
+#: widgets/class-hsw-widget-archive-grid.php:555
+#: widgets/class-hsw-widget-archive-grid.php:558
 msgid "افزودن به سبد خرید"
 msgstr ""
 
-#: includes/class-hsw-assets.php:943
-#: includes/class-hsw-assets.php:990
+#: includes/class-hsw-assets.php:952
+#: includes/class-hsw-assets.php:999
 msgid "افزودن به سبد خرید ممکن نشد. دوباره تلاش کنید."
 msgstr ""
 
-#: widgets/class-hsw-widget-archive-grid.php:520
+#: widgets/class-hsw-widget-archive-grid.php:507
 msgid "افزودن به علاقه‌مندی‌ها"
 msgstr ""
 
-#: includes/class-hsw-assets.php:980
+#: includes/class-hsw-assets.php:989
 msgid "افزوده شد"
 msgstr ""
 
@@ -1333,7 +1333,7 @@ msgstr ""
 msgid "افقی (۴:۳)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:863
+#: includes/class-hsw-header-base.php:873
 msgid "افکت شاین گرادیانت روی لوگو"
 msgstr ""
 
@@ -1436,7 +1436,7 @@ msgstr ""
 msgid "انتخاب از کتابخانه"
 msgstr ""
 
-#: widgets/class-hsw-widget-checkout-address.php:606
+#: widgets/class-hsw-widget-checkout-address.php:611
 msgid "انتخاب استان"
 msgstr ""
 
@@ -1445,7 +1445,7 @@ msgstr ""
 msgid "انتخاب بازه زمانی تحویل:"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1092
+#: includes/class-hsw-header-base.php:1102
 msgid "انتخاب دسته‌بندی کنار جستجو"
 msgstr ""
 
@@ -1533,7 +1533,7 @@ msgstr ""
 msgid "انتقال موجودی از متای قدیمی کیف پول"
 msgstr ""
 
-#: includes/class-hsw-assets.php:892
+#: includes/class-hsw-assets.php:901
 msgid "انجام نشد. دوباره تلاش کنید."
 msgstr ""
 
@@ -1541,7 +1541,7 @@ msgstr ""
 msgid "اندازه"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2062
+#: includes/class-hsw-header-base.php:2072
 #: includes/class-hsw-product-base.php:1989
 #: includes/class-hsw-widget-base.php:2021
 msgid "اندازه آیکون"
@@ -1559,11 +1559,11 @@ msgstr ""
 msgid "اندازه بندانگشتی"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2211
+#: includes/class-hsw-header-base.php:2221
 msgid "اندازه تصویر محصول"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2084
+#: includes/class-hsw-header-base.php:2094
 msgid "اندازه تعداد محصولات"
 msgstr ""
 
@@ -1635,7 +1635,7 @@ msgstr ""
 msgid "اندازهٔ تصویر"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1564
+#: includes/class-hsw-header-base.php:1574
 msgid "اندازهٔ دکمه‌های آیکنی"
 msgstr ""
 
@@ -1771,7 +1771,7 @@ msgstr ""
 msgid "ایمیل"
 msgstr ""
 
-#: widgets/class-hsw-widget-checkout-address.php:584
+#: widgets/class-hsw-widget-checkout-address.php:589
 msgid "ایمیل (ارسال لینک دانلود)"
 msgstr ""
 
@@ -1785,7 +1785,7 @@ msgstr ""
 msgid "ایمیل شما"
 msgstr ""
 
-#: includes/class-hsw-assets.php:891
+#: includes/class-hsw-assets.php:900
 msgid "ایمیل شما تأیید شد."
 msgstr ""
 
@@ -1805,11 +1805,11 @@ msgstr ""
 msgid "ایمیل فروشگاه"
 msgstr ""
 
-#: includes/class-hsw-assets.php:889
+#: includes/class-hsw-assets.php:898
 msgid "ایمیل معتبر وارد کنید."
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:743
+#: includes/class-hsw-checkout-complete.php:858
 msgid "ایمیل وارد شده معتبر نیست."
 msgstr ""
 
@@ -1955,7 +1955,7 @@ msgstr ""
 msgid "این محصول موجود نیست."
 msgstr ""
 
-#: includes/class-hsw-optimizer.php:342
+#: includes/class-hsw-optimizer.php:377
 msgid "این مقدار روی همهٔ @font-faceها نوشته می‌شود؛ اگر optional یا block باشد فونت گاهی روی Tahoma می‌ماند. آن را swap یا خالی بگذارید."
 msgstr ""
 
@@ -1986,7 +1986,7 @@ msgstr ""
 msgid "این کد تا %s دقیقه معتبر است. اگر شما درخواست نداده‌اید، این ایمیل را نادیده بگیرید."
 msgstr ""
 
-#: includes/class-hsw-checkout-rest.php:557
+#: includes/class-hsw-checkout-rest.php:636
 msgid "این کد روی سبد اعمال نشده است."
 msgstr ""
 
@@ -2006,7 +2006,7 @@ msgstr ""
 msgid "این گفتگو بسته شده است. برای موضوع جدید یک گفتگوی تازه بسازید."
 msgstr ""
 
-#: includes/class-hsw-assets.php:886
+#: includes/class-hsw-assets.php:895
 msgid "این گفتگو بسته شود؟ بعد از بستن نمی‌توانید پیام بفرستید."
 msgstr ""
 
@@ -2030,7 +2030,7 @@ msgstr ""
 msgid "با احتساب مالیات بر ارزش افزوده"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:954
+#: includes/class-hsw-header-base.php:964
 msgid "با اسکرول به پایین هدر کنار می‌رود و با کوچک‌ترین اسکرول به بالا دوباره ظاهر می‌شود — موبایل و دسکتاپ."
 msgstr ""
 
@@ -2082,7 +2082,7 @@ msgstr ""
 msgid "بارگذاری این دسته ناموفق بود. دوباره تلاش کنید."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1942
+#: includes/class-hsw-header-base.php:1952
 msgid "باز / فعال"
 msgstr ""
 
@@ -2106,7 +2106,7 @@ msgstr ""
 msgid "باز کردن ربات تلگرام"
 msgstr ""
 
-#: includes/class-hsw-assets.php:903
+#: includes/class-hsw-assets.php:912
 msgid "باز کردن لینک"
 msgstr ""
 
@@ -2218,7 +2218,7 @@ msgstr ""
 
 #: includes/class-hsw-account.php:3545
 #: widgets/class-hsw-widget-archive-grid.php:200
-#: widgets/class-hsw-widget-archive-grid.php:683
+#: widgets/class-hsw-widget-archive-grid.php:670
 #: widgets/class-hsw-widget-cart-items.php:203
 #: widgets/class-hsw-widget-cart-items.php:585
 msgid "بازگشت به فروشگاه"
@@ -2228,7 +2228,7 @@ msgstr ""
 msgid "بازگشت به فروشگاه و مشاهده سفارش‌ها."
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:902
+#: widgets/class-hsw-widget-post-page.php:905
 msgid "بازگشت به مجله"
 msgstr ""
 
@@ -2263,7 +2263,7 @@ msgstr ""
 msgid "بازیابی موجودی قدیمی (ردیف در میانهٔ مهاجرت ساخته شده بود)"
 msgstr ""
 
-#: includes/class-hsw-optimizer.php:349
+#: includes/class-hsw-optimizer.php:384
 msgid "باشه، فعلاً نشان نده"
 msgstr ""
 
@@ -2413,11 +2413,11 @@ msgstr ""
 msgid "برای ادامه، ابتدا نشانی تحویل را در فرم بالا کامل کنید."
 msgstr ""
 
-#: includes/class-hsw-assets.php:922
+#: includes/class-hsw-assets.php:931
 msgid "برای ادامه، این موارد را کامل کنید: %s"
 msgstr ""
 
-#: widgets/class-hsw-widget-checkout-address.php:563
+#: widgets/class-hsw-widget-checkout-address.php:568
 msgid "برای ادامهٔ خرید، نشانی تحویل را کامل کنید. این آدرس در حساب کاربری شما هم ذخیره می‌شود."
 msgstr ""
 
@@ -2433,7 +2433,7 @@ msgstr ""
 msgid "برای انجام این کار دسترسی مدیریت لازم است."
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:756
+#: includes/class-hsw-checkout-complete.php:871
 msgid "برای این آدرس روش ارسال در دسترس نیست؛ آدرس را بررسی کنید."
 msgstr ""
 
@@ -2450,7 +2450,7 @@ msgstr ""
 msgid "برای این سفارش ایمیل صورتحساب ثبت نشده است؛ تأیید با ایمیل ممکن نیست. برای مشاهدهٔ جزئیات، ابتدا وارد حساب کاربری خود شوید."
 msgstr ""
 
-#: widgets/class-hsw-widget-checkout-address.php:561
+#: widgets/class-hsw-widget-checkout-address.php:566
 msgid "برای این سفارش فقط نام و شماره تماس لازم است؛ لینک دانلود پس از پرداخت به ایمیل شما ارسال می‌شود."
 msgstr ""
 
@@ -2482,12 +2482,12 @@ msgstr ""
 msgid "برای ثبت دیدگاه باید %1$sوارد حساب کاربری شوید%2$s."
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:171
-#: includes/class-hsw-checkout-complete.php:394
+#: includes/class-hsw-checkout-complete.php:172
+#: includes/class-hsw-checkout-complete.php:395
 msgid "برای ثبت سفارش باید قوانین و شرایط فروشگاه را بپذیرید."
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:184
+#: includes/class-hsw-checkout-complete.php:185
 msgid "برای ثبت سفارش، وارد حساب کاربری شوید و آدرس تحویل را ذخیره کنید."
 msgstr ""
 
@@ -2554,7 +2554,7 @@ msgstr ""
 msgid "برای ورود دوباره باید نام کاربری و رمز عبور خود را وارد کنید."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1033
+#: includes/class-hsw-header-base.php:1043
 msgid "برای وسط‌چین کردن هدر در موبایل، آیکون «وسط» را در حالت موبایل (آیکون گوشی) انتخاب کنید."
 msgstr ""
 
@@ -2624,7 +2624,7 @@ msgstr ""
 #: includes/class-hsw-branding.php:243
 #: includes/class-hsw-branding.php:244
 #: includes/class-hsw-branding.php:385
-#: includes/class-hsw-header-base.php:793
+#: includes/class-hsw-header-base.php:803
 #: widgets/class-hsw-widget-header-gc.php:69
 msgid "برند و لوگو"
 msgstr ""
@@ -2633,7 +2633,7 @@ msgstr ""
 msgid "برند/دسته بالای عنوان"
 msgstr ""
 
-#: includes/class-hsw-assets.php:978
+#: includes/class-hsw-assets.php:987
 msgid "برو به سبد خرید"
 msgstr ""
 
@@ -2777,7 +2777,7 @@ msgstr ""
 msgid "برچسب حالت پرداخت سفارش"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1136
+#: includes/class-hsw-header-base.php:1146
 msgid "برچسب حساب"
 msgstr ""
 
@@ -2831,7 +2831,7 @@ msgstr ""
 msgid "برچسب زبان / واحد پول"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1156
+#: includes/class-hsw-header-base.php:1166
 msgid "برچسب سبد خرید"
 msgstr ""
 
@@ -2953,7 +2953,7 @@ msgstr ""
 msgid "برچسب پستی سفارش %s"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1177
+#: includes/class-hsw-header-base.php:1187
 #: widgets/class-hsw-widget-checkout-top.php:85
 msgid "برچسب پشتیبانی"
 msgstr ""
@@ -3019,7 +3019,7 @@ msgstr ""
 msgid "برچسب‌های مبالغ"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1054
+#: widgets/class-hsw-widget-post-page.php:1085
 msgid "برچسب‌های مرتبط:"
 msgstr ""
 
@@ -3038,12 +3038,12 @@ msgstr ""
 #: includes/class-hsw-account-support.php:1186
 #: includes/class-hsw-account-support.php:1272
 #: includes/class-hsw-archive-base.php:690
-#: includes/class-hsw-assets.php:947
-#: includes/class-hsw-assets.php:968
-#: includes/class-hsw-assets.php:996
+#: includes/class-hsw-assets.php:956
+#: includes/class-hsw-assets.php:977
+#: includes/class-hsw-assets.php:1005
 #: includes/class-hsw-invoice.php:217
 #: widgets/class-hsw-widget-archive-filters.php:1431
-#: widgets/class-hsw-widget-archive-guide.php:188
+#: widgets/class-hsw-widget-archive-guide.php:193
 #: widgets/class-hsw-widget-archive-header.php:229
 #: widgets/class-hsw-widget-archive-toolbar.php:189
 msgid "بستن"
@@ -3057,7 +3057,7 @@ msgstr ""
 msgid "بستن سبد خرید"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:697
+#: includes/class-hsw-header-base.php:707
 #: widgets/class-hsw-widget-header-gc.php:1238
 msgid "بستن منو"
 msgstr ""
@@ -3083,7 +3083,7 @@ msgid "بعد از پرداخت (و بازگشت از درگاه)، مشتری �
 msgstr ""
 
 #: widgets/class-hsw-widget-blog-grid.php:228
-#: widgets/class-hsw-widget-product-related.php:279
+#: widgets/class-hsw-widget-product-related.php:281
 msgid "بعدی"
 msgstr ""
 
@@ -3123,14 +3123,14 @@ msgstr ""
 msgid "به دلیل تلاش‌های ناموفق، ورود دوعاملی تا %s دقیقه قفل است."
 msgstr ""
 
-#: includes/class-hsw-assets.php:942
-#: includes/class-hsw-assets.php:948
-#: includes/class-hsw-assets.php:969
-#: includes/class-hsw-assets.php:997
+#: includes/class-hsw-assets.php:951
+#: includes/class-hsw-assets.php:957
+#: includes/class-hsw-assets.php:978
+#: includes/class-hsw-assets.php:1006
 msgid "به سبد خرید اضافه شد"
 msgstr ""
 
-#: includes/class-hsw-assets.php:989
+#: includes/class-hsw-assets.php:998
 msgid "به سبد خرید اضافه شد ✓"
 msgstr ""
 
@@ -3152,12 +3152,16 @@ msgstr ""
 msgid "به‌روزرسانی سبد"
 msgstr ""
 
-#: includes/class-hsw-assets.php:658
+#: includes/class-hsw-assets.php:667
 msgid "به‌روزرسانی سبد خرید انجام نشد. دوباره تلاش کنید."
 msgstr ""
 
 #: widgets/class-hsw-widget-archive-header.php:68
 msgid "به‌روزرسانی قیمت‌ها: امروز، ساعت ۱۴:۳۰"
+msgstr ""
+
+#: widgets/class-hsw-widget-post-page.php:998
+msgid "به‌روزرسانی:"
 msgstr ""
 
 #: widgets/class-hsw-widget-product-purchase.php:118
@@ -3221,7 +3225,7 @@ msgstr ""
 msgid "تأیید دوعاملی"
 msgstr ""
 
-#: includes/class-hsw-assets.php:899
+#: includes/class-hsw-assets.php:908
 msgid "تأیید شد."
 msgstr ""
 
@@ -3253,13 +3257,13 @@ msgid "تأییدیهٔ سفارش به ایمیل {email} ارسال شد."
 msgstr ""
 
 #: includes/class-hsw-widget-base.php:518
-#: widgets/class-hsw-widget-archive-grid.php:512
-#: widgets/class-hsw-widget-archive-grid.php:512
+#: widgets/class-hsw-widget-archive-grid.php:499
+#: widgets/class-hsw-widget-archive-grid.php:499
 #: widgets/class-hsw-widget-product-gallery.php:286
 msgid "تا"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:970
+#: includes/class-hsw-header-base.php:980
 msgid "تا این ارتفاع اسکرول، هدر همیشه می‌ماند؛ بعد از آن با اسکرول به پایین مخفی می‌شود."
 msgstr ""
 
@@ -3357,7 +3361,7 @@ msgstr ""
 msgid "تایپوگرافی دسته/برند"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1842
+#: includes/class-hsw-header-base.php:1852
 msgid "تایپوگرافی دسته‌بندی‌ها"
 msgstr ""
 
@@ -3371,7 +3375,7 @@ msgstr ""
 msgid "تایپوگرافی زیرعنوان"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1487
+#: includes/class-hsw-header-base.php:1497
 msgid "تایپوگرافی شعار / زیرنویس"
 msgstr ""
 
@@ -3397,7 +3401,7 @@ msgstr ""
 msgid "تایپوگرافی عنوان داخل پنل"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1775
+#: includes/class-hsw-header-base.php:1785
 msgid "تایپوگرافی عنوان سرستون"
 msgstr ""
 
@@ -3414,7 +3418,7 @@ msgstr ""
 msgid "تایپوگرافی قرص"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2203
+#: includes/class-hsw-header-base.php:2213
 #: includes/class-hsw-widget-base.php:2640
 #: includes/trait-hsw-product-page-style-parts-2.php:17
 #: widgets/class-hsw-offer.php:658
@@ -3454,15 +3458,15 @@ msgstr ""
 msgid "تایپوگرافی متن‌ها"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1543
+#: includes/class-hsw-header-base.php:1553
 msgid "تایپوگرافی منو"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1470
+#: includes/class-hsw-header-base.php:1480
 msgid "تایپوگرافی نام برند"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2182
+#: includes/class-hsw-header-base.php:2192
 msgid "تایپوگرافی نام محصول"
 msgstr ""
 
@@ -3613,9 +3617,9 @@ msgstr ""
 #: includes/class-hsw-invoice.php:407
 #: includes/class-hsw-widget-base.php:864
 #: includes/class-hsw-widget-base.php:3195
-#: widgets/class-hsw-widget-archive-grid.php:512
+#: widgets/class-hsw-widget-archive-grid.php:499
 #: widgets/class-hsw-widget-product-gallery.php:286
-#: widgets/class-hsw-widget-product-related.php:267
+#: widgets/class-hsw-widget-product-related.php:269
 msgid "تخفیف"
 msgstr ""
 
@@ -3750,11 +3754,11 @@ msgstr ""
 msgid "تصادفی"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-gallery.php:352
+#: widgets/class-hsw-widget-product-gallery.php:356
 msgid "تصاویر بعدی"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-gallery.php:353
+#: widgets/class-hsw-widget-product-gallery.php:357
 msgid "تصاویر قبلی"
 msgstr ""
 
@@ -3951,7 +3955,7 @@ msgstr ""
 msgid "تغییر امنیتی حساب در %s"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:982
+#: widgets/class-hsw-widget-post-page.php:1007
 msgid "تغییر اندازه قلم"
 msgstr ""
 
@@ -3988,7 +3992,7 @@ msgstr ""
 msgid "تلاش‌های ناموفق زیاد بود؛ تا %s دقیقه دیگر نمی‌توانید ورود دوعاملی را غیرفعال کنید."
 msgstr ""
 
-#: includes/class-hsw-checkout-rest.php:666
+#: includes/class-hsw-checkout-rest.php:745
 msgid "تلاش‌های ناموفق زیاد بود؛ چند دقیقه بعد دوباره امتحان کنید."
 msgstr ""
 
@@ -4265,7 +4269,7 @@ msgstr ""
 msgid "تکسانومی صفت رنگ محصول (پیش‌فرض ووکامرس: pa_color). اگر محصول چنین صفتی نداشته باشد، اولین صفت متغیر مناسب به‌صورت خودکار انتخاب می‌شود."
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:189
+#: includes/class-hsw-checkout-complete.php:190
 msgid "تکمیل آدرس در حساب کاربری"
 msgstr ""
 
@@ -4279,7 +4283,7 @@ msgstr ""
 msgid "تکمیل سفارش و ثبت آدرس"
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:213
+#: includes/class-hsw-checkout-complete.php:214
 msgid "تکمیل نشانی تحویل"
 msgstr ""
 
@@ -4342,7 +4346,7 @@ msgid "تیکت شما ثبت شد"
 msgstr ""
 
 #: includes/class-hsw-account-support.php:1523
-#: includes/class-hsw-assets.php:882
+#: includes/class-hsw-assets.php:891
 msgid "تیکت شما ثبت شد."
 msgstr ""
 
@@ -4354,7 +4358,7 @@ msgstr ""
 msgid "تیکت‌های پشتیبانی"
 msgstr ""
 
-#: widgets/class-hsw-widget-checkout-address.php:647
+#: widgets/class-hsw-widget-checkout-address.php:652
 msgid "ثبت آدرس و ادامه"
 msgstr ""
 
@@ -4374,7 +4378,7 @@ msgstr ""
 msgid "ثبت تیکت ناموفق بود. دوباره تلاش کنید."
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1571
+#: widgets/class-hsw-widget-post-page.php:1701
 msgid "ثبت دیدگاه"
 msgstr ""
 
@@ -4402,7 +4406,7 @@ msgstr ""
 msgid "ثبت رسید درخواست ناموفق بود؛ مبلغی جابه‌جا نشد."
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:253
+#: includes/class-hsw-checkout-complete.php:254
 msgid "ثبت سفارش انجام نشد؛ دوباره تلاش کنید."
 msgstr ""
 
@@ -4429,7 +4433,7 @@ msgstr ""
 msgid "ثبت نشده"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1299
+#: widgets/class-hsw-widget-post-page.php:1398
 msgid "ثبت نظر"
 msgstr ""
 
@@ -4437,7 +4441,7 @@ msgstr ""
 msgid "ثبت نهایی سفارش پس از تایید اطلاعات در درگاه بانکی"
 msgstr ""
 
-#: widgets/class-hsw-widget-checkout-address.php:647
+#: widgets/class-hsw-widget-checkout-address.php:652
 msgid "ثبت و ادامه"
 msgstr ""
 
@@ -4583,9 +4587,9 @@ msgstr ""
 msgid "جزئیات کامل"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:324
-#: includes/class-hsw-header-base.php:1065
-#: includes/class-hsw-header-base.php:1104
+#: includes/class-hsw-header-base.php:334
+#: includes/class-hsw-header-base.php:1075
+#: includes/class-hsw-header-base.php:1114
 #: widgets/class-hsw-widget-archive-grid.php:146
 #: widgets/class-hsw-widget-blog-hero.php:219
 #: widgets/class-hsw-widget-footer-sticky.php:132
@@ -4593,11 +4597,11 @@ msgstr ""
 msgid "جستجو"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:342
+#: includes/class-hsw-header-base.php:352
 msgid "جستجو در محصولات"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:322
+#: includes/class-hsw-header-base.php:332
 msgid "جستجو در محصولات…"
 msgstr ""
 
@@ -4617,7 +4621,7 @@ msgstr ""
 msgid "جستجو..."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1346
+#: includes/class-hsw-header-base.php:1356
 msgid "جستجو، حساب کاربری، سبد خرید و منو. خالی = همان رنگ متن هدر."
 msgstr ""
 
@@ -4651,7 +4655,7 @@ msgstr ""
 msgid "جستجوی محصول"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1084
+#: includes/class-hsw-header-base.php:1094
 msgid "جستجوی محصول، برند یا دسته‌بندی…"
 msgstr ""
 
@@ -4746,7 +4750,7 @@ msgstr ""
 msgid "جواب رو بنویس…"
 msgstr ""
 
-#: includes/class-hsw-assets.php:884
+#: includes/class-hsw-assets.php:893
 msgid "جواب سؤال امنیتی درست نیست."
 msgstr ""
 
@@ -5001,11 +5005,11 @@ msgstr ""
 msgid "حداقل ۱۵٪ برای متن سفید روی روشن‌ترین نقطهٔ گرادیان لازم است تا کنتراست AA شود."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1729
+#: includes/class-hsw-header-base.php:1739
 msgid "حداکثر ارتفاع ستون‌ها"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:829
+#: includes/class-hsw-header-base.php:839
 msgid "حداکثر ارتفاع لوگو"
 msgstr ""
 
@@ -5143,14 +5147,14 @@ msgstr ""
 msgid "حساب فعال"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:390
+#: includes/class-hsw-header-base.php:400
 msgid "حساب من"
 msgstr ""
 
 #: includes/class-hsw-account.php:3565
-#: includes/class-hsw-header-base.php:392
-#: includes/class-hsw-header-base.php:583
-#: includes/class-hsw-header-base.php:1138
+#: includes/class-hsw-header-base.php:402
+#: includes/class-hsw-header-base.php:593
+#: includes/class-hsw-header-base.php:1148
 #: includes/class-hsw-widget-manager.php:518
 #: widgets/class-hsw-widget-header-gc.php:753
 msgid "حساب کاربری"
@@ -5166,7 +5170,7 @@ msgstr ""
 msgid "حساب کاربری پیدا نشد."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1119
+#: includes/class-hsw-header-base.php:1129
 msgid "حساب، سبد و پشتیبانی"
 msgstr ""
 
@@ -5174,7 +5178,7 @@ msgstr ""
 msgid "حسابی به این تلگرام متصل نیست و ثبت‌نام غیرفعال است. با رمز عبور وارد شوید."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:420
+#: includes/class-hsw-header-base.php:430
 #: includes/class-hsw-plugin.php:402
 msgid "خالی"
 msgstr ""
@@ -5204,7 +5208,7 @@ msgstr ""
 msgid "خالی = رنگ اصلی تیرهٔ پالت."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1293
+#: includes/class-hsw-header-base.php:1303
 #: widgets/class-hsw-widget-header-gc.php:461
 msgid "خالی = رنگ اصلی پالت."
 msgstr ""
@@ -5222,8 +5226,8 @@ msgstr ""
 msgid "خالی = رنگ تیرهٔ نشان."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1402
-#: includes/class-hsw-header-base.php:1665
+#: includes/class-hsw-header-base.php:1412
+#: includes/class-hsw-header-base.php:1675
 #: widgets/class-hsw-widget-header-gc.php:469
 msgid "خالی = رنگ حاشیهٔ پالت."
 msgstr ""
@@ -5242,7 +5246,7 @@ msgstr ""
 msgid "خالی = رنگ متن اصلی پالت."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1317
+#: includes/class-hsw-header-base.php:1327
 #: widgets/class-hsw-widget-header-gc.php:466
 msgid "خالی = رنگ متن پالت."
 msgstr ""
@@ -5271,7 +5275,7 @@ msgstr ""
 msgid "خالی = صفحهٔ فروشگاه."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1329
+#: includes/class-hsw-header-base.php:1339
 #: widgets/class-hsw-widget-header-gc.php:467
 msgid "خالی = متن کم‌رنگ پالت."
 msgstr ""
@@ -5305,14 +5309,14 @@ msgstr ""
 msgid "خالی = هوشمند: برای سفارش پرداخت‌نشده «پرداخت سفارش»، برای کاربر واردشده «مشاهدهٔ سفارش» و در غیر این صورت «حساب کاربری»."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1414
-#: includes/class-hsw-header-base.php:1752
+#: includes/class-hsw-header-base.php:1424
+#: includes/class-hsw-header-base.php:1762
 #: widgets/class-hsw-widget-header-store.php:292
 msgid "خالی = پس‌زمینهٔ ملایم پالت."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1305
-#: includes/class-hsw-header-base.php:1653
+#: includes/class-hsw-header-base.php:1315
+#: includes/class-hsw-header-base.php:1663
 #: widgets/class-hsw-widget-header-gc.php:465
 msgid "خالی = پس‌زمینهٔ کارت پالت."
 msgstr ""
@@ -5391,9 +5395,9 @@ msgstr ""
 msgid "خاموش‌کردن یک ویجت چه معنایی دارد؟"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:571
+#: includes/class-hsw-header-base.php:581
 #: widgets/class-hsw-widget-footer-sticky.php:122
-#: widgets/class-hsw-widget-post-page.php:934
+#: widgets/class-hsw-widget-post-page.php:937
 #: widgets/class-hsw-widget-product-breadcrumb.php:177
 msgid "خانه"
 msgstr ""
@@ -5410,7 +5414,7 @@ msgstr ""
 msgid "خروج"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:737
+#: includes/class-hsw-header-base.php:747
 msgid "خروج از حساب"
 msgstr ""
 
@@ -5439,11 +5443,11 @@ msgstr ""
 msgid "خرید آنلاین"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1565
+#: widgets/class-hsw-widget-post-page.php:1695
 msgid "خرید این کالا"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1221
+#: widgets/class-hsw-widget-post-page.php:1307
 msgid "خرید سریع و بررسی مشخصات"
 msgstr ""
 
@@ -5473,7 +5477,7 @@ msgstr ""
 msgid "خریداران پیشنهاد کرده‌اند"
 msgstr ""
 
-#: includes/class-hsw-assets.php:976
+#: includes/class-hsw-assets.php:985
 msgid "خریدت رو کامل‌تر کن"
 msgstr ""
 
@@ -5507,15 +5511,15 @@ msgstr ""
 msgid "خطا / ناموجود"
 msgstr ""
 
-#: includes/class-hsw-assets.php:902
+#: includes/class-hsw-assets.php:911
 msgid "خطا در ارتباط با سرور. دوباره تلاش کنید."
 msgstr ""
 
-#: includes/class-hsw-assets.php:872
+#: includes/class-hsw-assets.php:881
 msgid "خطا در بارگذاری علاقه‌مندی‌ها"
 msgstr ""
 
-#: includes/class-hsw-assets.php:913
+#: includes/class-hsw-assets.php:922
 msgid "خطا در بروزرسانی روش ارسال"
 msgstr ""
 
@@ -5697,7 +5701,7 @@ msgstr ""
 msgid "در تنظیمات مسیر خرید صفحهٔ «%s» انتخاب شده، ولی ویجت این مرحله را ندارد. با دکمهٔ پایین یک صفحهٔ تازه ساخته و جایگزین می‌شود؛ خودِ آن صفحه دست نمی‌خورد و noindex نمی‌شود."
 msgstr ""
 
-#: includes/class-hsw-assets.php:896
+#: includes/class-hsw-assets.php:905
 msgid "در حال ارسال کد..."
 msgstr ""
 
@@ -5709,7 +5713,7 @@ msgstr ""
 msgid "در حال بارگذاری علاقه‌مندی‌ها…"
 msgstr ""
 
-#: includes/class-hsw-assets.php:897
+#: includes/class-hsw-assets.php:906
 msgid "در حال بررسی کد..."
 msgstr ""
 
@@ -5722,7 +5726,7 @@ msgstr ""
 msgid "در حال حاضر هیچ درگاه پرداخت آنلاینی روی سایت فعال نیست؛ برای شارژ کیف پول با پشتیبانی تماس بگیرید."
 msgstr ""
 
-#: includes/class-hsw-assets.php:914
+#: includes/class-hsw-assets.php:923
 msgid "در حال ذخیره روش ارسال…"
 msgstr ""
 
@@ -5819,7 +5823,7 @@ msgstr ""
 msgid "درخواست صدور فاکتور رسمی حقوقی (ویژه شرکت‌ها و اشخاص حقوقی)"
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:812
+#: includes/class-hsw-checkout-complete.php:927
 msgid "درخواست فاکتور رسمی از سوی مشتری ثبت شد."
 msgstr ""
 
@@ -5963,12 +5967,12 @@ msgstr ""
 msgid "دسته‌بندی فعال"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:332
+#: includes/class-hsw-header-base.php:342
 msgid "دسته‌بندی محصول"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:616
-#: includes/class-hsw-header-base.php:650
+#: includes/class-hsw-header-base.php:626
+#: includes/class-hsw-header-base.php:660
 #: widgets/class-hsw-widget-header-store.php:154
 #: widgets/class-hsw-widget-header-store.php:313
 msgid "دسته‌بندی محصولات"
@@ -6029,7 +6033,7 @@ msgstr ""
 msgid "دسکتاپ: استفاده خودکار از داده محصول"
 msgstr ""
 
-#: includes/class-hsw-assets.php:526
+#: includes/class-hsw-assets.php:535
 msgid "دقیقاً همان نام font-face که قالب لود کرده؛ مثلاً Peyda یا IRANSansX"
 msgstr ""
 
@@ -6219,7 +6223,7 @@ msgstr ""
 msgid "دکمهٔ اعمال فیلتر"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1623
+#: includes/class-hsw-header-base.php:1633
 msgid "دکمهٔ اقدام (CTA)"
 msgstr ""
 
@@ -6247,7 +6251,7 @@ msgstr ""
 msgid "دکمهٔ ثبت سفارش (ووکامرس)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1610
+#: includes/class-hsw-header-base.php:1620
 msgid "دکمهٔ جستجو"
 msgstr ""
 
@@ -6279,7 +6283,7 @@ msgstr ""
 msgid "دکمهٔ خرید کارت محصول"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1603
+#: includes/class-hsw-header-base.php:1613
 msgid "دکمهٔ دسته‌بندی محصولات"
 msgstr ""
 
@@ -6395,7 +6399,7 @@ msgstr ""
 msgid "دکمه‌های معمولی — پس‌زمینه"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1390
+#: includes/class-hsw-header-base.php:1400
 msgid "دکمه‌های منو، حساب کاربری و سبد خرید. خالی = پس‌زمینهٔ پیش‌فرض هدر."
 msgstr ""
 
@@ -6444,7 +6448,7 @@ msgid "دیدگاه شما"
 msgstr ""
 
 #: includes/class-hsw-plugin.php:263
-#: widgets/class-hsw-widget-post-page.php:1339
+#: widgets/class-hsw-widget-post-page.php:1438
 msgid "دیدگاه شما با موفقیت ثبت شد و پس از تأیید مدیر نمایش داده می‌شود."
 msgstr ""
 
@@ -6457,7 +6461,7 @@ msgstr ""
 msgid "دیدگاه شما ثبت شد و پس از تأیید مدیر نمایش داده می‌شود."
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1407
+#: widgets/class-hsw-widget-post-page.php:1506
 msgid "دیدگاه شما در انتظار تایید است."
 msgstr ""
 
@@ -6490,7 +6494,7 @@ msgstr ""
 msgid "دیدگاه‌ها و نظرات خریداران"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1294
+#: widgets/class-hsw-widget-post-page.php:1393
 msgid "دیدگاه‌ها و نظرات کاربران (%s)"
 msgstr ""
 
@@ -6514,11 +6518,11 @@ msgstr ""
 msgid "ذخیره پالت"
 msgstr ""
 
-#: includes/class-hsw-optimizer.php:340
+#: includes/class-hsw-optimizer.php:375
 msgid "را هم در «CSS Excludes» بگذارید؛ CSS المنتور با هر ذخیره عوض می‌شود و ادغام آن باعث تولید مداوم فایل ترکیبی و بی‌اعتبارشدن کش می‌شود."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1027
+#: includes/class-hsw-header-base.php:1037
 #: widgets/class-hsw-widget-account.php:163
 #: widgets/class-hsw-widget-archive-grid.php:261
 msgid "راست"
@@ -6528,7 +6532,7 @@ msgstr ""
 msgid "راست به چپ (RTL)"
 msgstr ""
 
-#: widgets/class-hsw-widget-archive-header.php:552
+#: widgets/class-hsw-widget-archive-header.php:553
 msgid "راهنما"
 msgstr ""
 
@@ -6544,12 +6548,12 @@ msgstr ""
 msgid "راهنمای آیکن ارسال"
 msgstr ""
 
-#: widgets/class-hsw-widget-archive-guide.php:187
+#: widgets/class-hsw-widget-archive-guide.php:192
 msgid "راهنمای خرید و دسته‌بندی"
 msgstr ""
 
 #: widgets/class-hsw-widget-archive-guide.php:48
-#: widgets/class-hsw-widget-archive-guide.php:146
+#: widgets/class-hsw-widget-archive-guide.php:151
 msgid "راهنمای خرید و سوالات متداول {name}"
 msgstr ""
 
@@ -6815,7 +6819,7 @@ msgstr ""
 msgid "رنگ آیکن‌ها"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1879
+#: includes/class-hsw-header-base.php:1889
 #: includes/class-hsw-product-base.php:1983
 #: includes/class-hsw-widget-base.php:2017
 #: includes/trait-hsw-product-page-style-parts-1.php:147
@@ -6836,11 +6840,11 @@ msgstr ""
 msgid "رنگ آیکون بزرگ‌نمایی"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1049
+#: includes/class-hsw-header-base.php:1059
 msgid "رنگ آیکون بستن (×)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1040
+#: includes/class-hsw-header-base.php:1050
 msgid "رنگ آیکون جستجو"
 msgstr ""
 
@@ -6848,7 +6852,7 @@ msgstr ""
 msgid "رنگ آیکون دکمه‌های هدر"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1362
+#: includes/class-hsw-header-base.php:1372
 msgid "رنگ آیکون دکمه‌های هدر (سبد خرید، حساب کاربری، همبرگری)"
 msgstr ""
 
@@ -6856,7 +6860,7 @@ msgstr ""
 msgid "رنگ آیکون گارانتی"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1345
+#: includes/class-hsw-header-base.php:1355
 #: widgets/class-hsw-widget-archive-breadcrumb.php:71
 #: widgets/class-hsw-widget-archive-filters.php:331
 #: widgets/class-hsw-widget-archive-toolbar.php:90
@@ -6872,7 +6876,7 @@ msgstr ""
 msgid "رنگ اسکرول‌بار"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1292
+#: includes/class-hsw-header-base.php:1302
 #: includes/class-hsw-palette.php:58
 #: widgets/class-hsw-widget-header-gc.php:461
 msgid "رنگ اصلی"
@@ -6955,7 +6959,7 @@ msgstr ""
 msgid "رنگ تب فعال"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1890
+#: includes/class-hsw-header-base.php:1900
 msgid "رنگ تعداد محصولات"
 msgstr ""
 
@@ -7011,7 +7015,7 @@ msgstr ""
 msgid "رنگ حاشیه دکمه"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1664
+#: includes/class-hsw-header-base.php:1674
 msgid "رنگ حاشیه و جداکننده ستون‌ها"
 msgstr ""
 
@@ -7023,7 +7027,7 @@ msgstr ""
 msgid "رنگ حاشیهٔ پیل"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1401
+#: includes/class-hsw-header-base.php:1411
 msgid "رنگ حاشیه‌ها"
 msgstr ""
 
@@ -7069,7 +7073,7 @@ msgstr ""
 msgid "رنگ خط و حاشیه"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1505
+#: includes/class-hsw-header-base.php:1515
 #: includes/class-hsw-widget-base.php:3023
 msgid "رنگ درخشش"
 msgstr ""
@@ -7150,7 +7154,7 @@ msgstr ""
 msgid "رنگ شروع گرادیان"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1481
+#: includes/class-hsw-header-base.php:1491
 msgid "رنگ شعار / زیرنویس"
 msgstr ""
 
@@ -7197,7 +7201,7 @@ msgstr ""
 msgid "رنگ عنوان ستون"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1763
+#: includes/class-hsw-header-base.php:1773
 msgid "رنگ عنوان سرستون"
 msgstr ""
 
@@ -7209,7 +7213,7 @@ msgstr ""
 msgid "رنگ عنوان محصول (هاور)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1901
+#: includes/class-hsw-header-base.php:1911
 msgid "رنگ فلش"
 msgstr ""
 
@@ -7225,7 +7229,7 @@ msgstr ""
 msgid "رنگ فیلتر فعال"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2191
+#: includes/class-hsw-header-base.php:2201
 #: includes/trait-hsw-product-page-style-parts-2.php:18
 #: includes/trait-hsw-product-page-style-parts-4.php:164
 msgid "رنگ قیمت"
@@ -7285,7 +7289,7 @@ msgstr ""
 msgid "رنگ لینک دیدگاه‌ها (هاور)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1552
+#: includes/class-hsw-header-base.php:1562
 msgid "رنگ لینک منو در هاور"
 msgstr ""
 
@@ -7306,7 +7310,7 @@ msgstr ""
 msgid "رنگ لینک‌های متن"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1548
+#: includes/class-hsw-header-base.php:1558
 msgid "رنگ لینک‌های منو"
 msgstr ""
 
@@ -7314,8 +7318,8 @@ msgstr ""
 msgid "رنگ متا"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1316
-#: includes/class-hsw-header-base.php:1868
+#: includes/class-hsw-header-base.php:1326
+#: includes/class-hsw-header-base.php:1878
 #: includes/class-hsw-palette.php:75
 #: includes/class-hsw-product-base.php:1965
 #: includes/class-hsw-widget-base.php:1815
@@ -7335,7 +7339,7 @@ msgstr ""
 msgid "رنگ متن"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1959
+#: includes/class-hsw-header-base.php:1969
 msgid "رنگ متن (باز)"
 msgstr ""
 
@@ -7343,8 +7347,8 @@ msgstr ""
 msgid "رنگ متن (موجود)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1930
-#: includes/class-hsw-header-base.php:2167
+#: includes/class-hsw-header-base.php:1940
+#: includes/class-hsw-header-base.php:2177
 #: includes/class-hsw-product-base.php:1971
 #: includes/class-hsw-widget-base.php:3558
 #: includes/trait-hsw-product-page-style-parts-2.php:206
@@ -7387,7 +7391,7 @@ msgstr ""
 msgid "رنگ متن توضیحات دسته‌بندی"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2321
+#: includes/class-hsw-header-base.php:2331
 msgid "رنگ متن حالت خالی"
 msgstr ""
 
@@ -7411,7 +7415,7 @@ msgstr ""
 msgid "رنگ متن دیدگاه"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2138
+#: includes/class-hsw-header-base.php:2148
 msgid "رنگ متن ردیف محصول"
 msgstr ""
 
@@ -7451,7 +7455,7 @@ msgstr ""
 msgid "رنگ متن و آیکون دکمه (هاور)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:999
+#: includes/class-hsw-header-base.php:1009
 msgid "رنگ متن و آیکون دکمهٔ سبد خرید"
 msgstr ""
 
@@ -7475,7 +7479,7 @@ msgstr ""
 msgid "رنگ متن چیپ تخفیف"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1328
+#: includes/class-hsw-header-base.php:1338
 #: includes/class-hsw-widget-base.php:1824
 msgid "رنگ متن کم‌رنگ"
 msgstr ""
@@ -7600,7 +7604,7 @@ msgstr ""
 msgid "رنگ پس‌زمینه"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1373
+#: includes/class-hsw-header-base.php:1383
 msgid "رنگ پس‌زمینهٔ دکمه‌های هدر (سبد خرید، حساب کاربری، همبرگری)"
 msgstr ""
 
@@ -7699,15 +7703,15 @@ msgstr ""
 msgid "روش ارسال در دسترس نیست"
 msgstr ""
 
-#: includes/class-hsw-checkout-rest.php:439
+#: includes/class-hsw-checkout-rest.php:518
 msgid "روش ارسال در دسترس نیست."
 msgstr ""
 
-#: includes/class-hsw-checkout-rest.php:447
+#: includes/class-hsw-checkout-rest.php:526
 msgid "روش ارسال نامعتبر است."
 msgstr ""
 
-#: includes/class-hsw-assets.php:894
+#: includes/class-hsw-assets.php:903
 msgid "روش دریافت کد را انتخاب کنید."
 msgstr ""
 
@@ -7725,15 +7729,15 @@ msgstr ""
 msgid "روش پرداخت"
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:266
-#: includes/class-hsw-checkout-complete.php:406
-#: includes/class-hsw-checkout-complete.php:415
-#: includes/class-hsw-checkout-complete.php:766
+#: includes/class-hsw-checkout-complete.php:267
+#: includes/class-hsw-checkout-complete.php:407
+#: includes/class-hsw-checkout-complete.php:416
+#: includes/class-hsw-checkout-complete.php:881
 #: includes/class-hsw-wallet-pay.php:1064
 msgid "روش پرداخت انتخاب‌شده در دسترس نیست؛ روش دیگری را انتخاب کنید."
 msgstr ""
 
-#: includes/class-hsw-checkout-rest.php:510
+#: includes/class-hsw-checkout-rest.php:589
 msgid "روش پرداخت نامعتبر است."
 msgstr ""
 
@@ -7799,7 +7803,7 @@ msgstr ""
 msgid "زمان باقی‌مانده:"
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:678
+#: includes/class-hsw-checkout-complete.php:793
 msgid "زمان تحویل: %s"
 msgstr ""
 
@@ -7917,7 +7921,7 @@ msgstr ""
 msgid "سازگار با قالب و ویجت‌های المنتور"
 msgstr ""
 
-#: includes/class-hsw-assets.php:501
+#: includes/class-hsw-assets.php:510
 msgid "سازگاری با قالب (فونت)"
 msgstr ""
 
@@ -7933,7 +7937,7 @@ msgstr ""
 msgid "سایر جزئیات"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1513
+#: widgets/class-hsw-widget-post-page.php:1624
 msgid "سایر مقالات نویسنده"
 msgstr ""
 
@@ -7949,7 +7953,7 @@ msgstr ""
 msgid "سایه هاور کارت"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1677
+#: includes/class-hsw-header-base.php:1687
 msgid "سایه پنل"
 msgstr ""
 
@@ -7983,8 +7987,8 @@ msgid "سبد خالی"
 msgstr ""
 
 #: includes/class-hsw-cart-drawer.php:27
-#: includes/class-hsw-header-base.php:422
-#: includes/class-hsw-header-base.php:1158
+#: includes/class-hsw-header-base.php:432
+#: includes/class-hsw-header-base.php:1168
 #: includes/class-hsw-widget-manager.php:308
 #: widgets/class-hsw-widget-cart-top.php:175
 #: widgets/class-hsw-widget-cart-top.php:175
@@ -8042,8 +8046,8 @@ msgid "سبد خرید کامل با مراحل، بنر ارسال و خلاص�
 msgstr ""
 
 #: includes/class-hsw-checkout-complete.php:59
-#: includes/class-hsw-checkout-rest.php:421
-#: includes/class-hsw-checkout-rest.php:531
+#: includes/class-hsw-checkout-rest.php:500
+#: includes/class-hsw-checkout-rest.php:610
 msgid "سبد خرید یافت نشد."
 msgstr ""
 
@@ -8165,7 +8169,7 @@ msgstr ""
 msgid "سفارش شما ثبت شد و برای بررسی و تأیید نهایی در صف پردازش قرار گرفت."
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:491
+#: includes/class-hsw-checkout-complete.php:531
 msgid "سفارش شما در حال ثبت است؛ چند ثانیه صبر کنید و صفحه را دوباره بارگذاری نکنید."
 msgstr ""
 
@@ -8182,7 +8186,7 @@ msgstr ""
 msgid "سفارش یافت نشد یا لینک مشاهدهٔ آن منقضی شده است."
 msgstr ""
 
-#: includes/class-hsw-assets.php:888
+#: includes/class-hsw-assets.php:897
 msgid "سفارشی پیدا نشد."
 msgstr ""
 
@@ -8311,7 +8315,7 @@ msgstr ""
 msgid "شارژ کیف پول — سفارش #%s"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1495
+#: includes/class-hsw-header-base.php:1505
 msgid "شاین لوگو"
 msgstr ""
 
@@ -8369,7 +8373,7 @@ msgstr ""
 msgid "شروع سطر (راست در RTL)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:819
+#: includes/class-hsw-header-base.php:829
 msgid "شعار / زیرنویس برند"
 msgstr ""
 
@@ -8414,8 +8418,8 @@ msgid "شمارش معکوس"
 msgstr ""
 
 #: includes/class-hsw-checkout-rest.php:187
-#: widgets/class-hsw-widget-checkout-address.php:581
-#: widgets/class-hsw-widget-checkout-address.php:590
+#: widgets/class-hsw-widget-checkout-address.php:586
+#: widgets/class-hsw-widget-checkout-address.php:595
 msgid "شماره تماس"
 msgstr ""
 
@@ -8459,7 +8463,7 @@ msgstr ""
 msgid "شماره موبایل را به‌صورت ۰۹xxxxxxxxx وارد کنید."
 msgstr ""
 
-#: includes/class-hsw-assets.php:893
+#: includes/class-hsw-assets.php:902
 msgid "شماره موبایل را وارد کنید."
 msgstr ""
 
@@ -8468,7 +8472,7 @@ msgstr ""
 msgid "شماره موبایل معتبر نیست."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1166
+#: includes/class-hsw-header-base.php:1176
 msgid "شماره پشتیبانی"
 msgstr ""
 
@@ -8550,7 +8554,7 @@ msgid "شنبه"
 msgstr ""
 
 #: includes/class-hsw-checkout-rest.php:190
-#: widgets/class-hsw-widget-checkout-address.php:617
+#: widgets/class-hsw-widget-checkout-address.php:622
 msgid "شهر"
 msgstr ""
 
@@ -8926,8 +8930,8 @@ msgstr ""
 msgid "ظرف صفحه"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1851
-#: includes/class-hsw-header-base.php:2121
+#: includes/class-hsw-header-base.php:1861
+#: includes/class-hsw-header-base.php:2131
 #: includes/class-hsw-widget-base.php:3517
 msgid "عادی"
 msgstr ""
@@ -8990,7 +8994,7 @@ msgstr ""
 msgid "عرض ستون کناری (دسکتاپ)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1447
+#: includes/class-hsw-header-base.php:1457
 #: widgets/class-hsw-widget-post-page.php:300
 msgid "عرض محتوا"
 msgstr ""
@@ -8999,7 +9003,7 @@ msgstr ""
 msgid "عرض منوی کناری"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1707
+#: includes/class-hsw-header-base.php:1717
 msgid "عرض هر ستون"
 msgstr ""
 
@@ -9341,7 +9345,7 @@ msgstr ""
 msgid "عکس"
 msgstr ""
 
-#: includes/class-hsw-assets.php:887
+#: includes/class-hsw-assets.php:896
 msgid "عکس خیلی بزرگ است. یک عکس دیگر انتخاب کنید."
 msgstr ""
 
@@ -9374,7 +9378,7 @@ msgstr ""
 msgid "فارسی (تومان)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2040
+#: includes/class-hsw-header-base.php:2050
 msgid "فاصله آیکون و متن"
 msgstr ""
 
@@ -9405,7 +9409,7 @@ msgstr ""
 msgid "فاصله از پایین"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2018
+#: includes/class-hsw-header-base.php:2028
 msgid "فاصله افقی ردیف"
 msgstr ""
 
@@ -9417,7 +9421,7 @@ msgstr ""
 msgid "فاصله بین تب‌ها"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2277
+#: includes/class-hsw-header-base.php:2287
 msgid "فاصله بین محصولات"
 msgstr ""
 
@@ -9459,11 +9463,11 @@ msgstr ""
 msgid "فاصله داخلی ردیف"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2299
+#: includes/class-hsw-header-base.php:2309
 msgid "فاصله داخلی ردیف محصول"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1805
+#: includes/class-hsw-header-base.php:1815
 msgid "فاصله داخلی لیست"
 msgstr ""
 
@@ -9507,7 +9511,7 @@ msgstr ""
 msgid "فاصله ستون‌ها و بخش‌ها"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1996
+#: includes/class-hsw-header-base.php:2006
 msgid "فاصله عمودی ردیف"
 msgstr ""
 
@@ -9545,7 +9549,7 @@ msgstr ""
 msgid "فاصلهٔ آیکن تا متن"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1011
+#: includes/class-hsw-header-base.php:1021
 msgid "فاصلهٔ آیکن‌ها / اکشن‌ها"
 msgstr ""
 
@@ -9561,7 +9565,7 @@ msgstr ""
 msgid "فاصلهٔ بالا و پایین تیترها"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1017
+#: includes/class-hsw-header-base.php:1027
 msgid "فاصلهٔ بین آیکون‌های سبد، حساب، جستجو و برگر را تنظیم می‌کند؛ برای موبایل/تبلت/دسکتاپ جداگانه قابل تنظیم است."
 msgstr ""
 
@@ -9686,7 +9690,7 @@ msgstr ""
 msgid "فایل .htaccess قابل نوشتن نیست، پس آدرس سفارشی فعال نشد. دسترسی نوشتن بدهید یا قواعد را دستی اضافه کنید."
 msgstr ""
 
-#: includes/class-hsw-optimizer.php:338
+#: includes/class-hsw-optimizer.php:373
 msgid "فایل‌های CSS و JS این افزونه از ادغام، از حذف قاعده‌های UCSS و از defer خودکار خارج می‌شوند؛ استایل‌های inline (پالت، گاردِ چیدمان و شیت‌ها) هم با data-no-optimize دست‌نخورده می‌مانند (تنظیمات شما تغییر نمی‌کند). برای اینکه ساختار صفحه و فونت وزیرمتن همیشه درست بماند، این موارد را هم در نظر بگیرید:"
 msgstr ""
 
@@ -9740,7 +9744,7 @@ msgid "فروشنده"
 msgstr ""
 
 #: includes/class-hsw-archive-base.php:803
-#: includes/class-hsw-header-base.php:575
+#: includes/class-hsw-header-base.php:585
 #: includes/class-hsw-header-cascade.php:297
 #: widgets/class-hsw-widget-archive-grid.php:148
 #: widgets/class-hsw-widget-cart-top.php:116
@@ -9833,7 +9837,7 @@ msgstr ""
 #: includes/class-hsw-archive-base.php:917
 #: includes/class-hsw-blog-base.php:53
 #: includes/class-hsw-cart-base.php:790
-#: includes/class-hsw-header-base.php:779
+#: includes/class-hsw-header-base.php:789
 #: includes/class-hsw-product-base.php:1849
 #: widgets/class-hsw-widget-checkout-schedule.php:51
 msgid "فقط دسکتاپ"
@@ -9870,7 +9874,7 @@ msgstr ""
 #: includes/class-hsw-archive-base.php:918
 #: includes/class-hsw-blog-base.php:54
 #: includes/class-hsw-cart-base.php:791
-#: includes/class-hsw-header-base.php:780
+#: includes/class-hsw-header-base.php:790
 #: includes/class-hsw-product-base.php:1850
 #: widgets/class-hsw-widget-checkout-schedule.php:52
 msgid "فقط موبایل"
@@ -9925,7 +9929,7 @@ msgstr ""
 msgid "فهرست سایدبار"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1027
+#: widgets/class-hsw-widget-post-page.php:1058
 msgid "فهرست سرفصل‌های این مقاله"
 msgstr ""
 
@@ -9938,7 +9942,7 @@ msgstr ""
 msgid "فهرست مطالب خودکار"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1496
+#: widgets/class-hsw-widget-post-page.php:1595
 msgid "فهرست مطالب مقاله"
 msgstr ""
 
@@ -9970,11 +9974,11 @@ msgstr ""
 msgid "فونت آیتم‌های منو"
 msgstr ""
 
-#: includes/class-hsw-assets.php:515
+#: includes/class-hsw-assets.php:524
 msgid "فونت سفارشی"
 msgstr ""
 
-#: includes/class-hsw-assets.php:514
+#: includes/class-hsw-assets.php:523
 msgid "فونت طرح (وزیرمتن لوکال)"
 msgstr ""
 
@@ -9982,11 +9986,11 @@ msgstr ""
 msgid "فونت نام برند"
 msgstr ""
 
-#: includes/class-hsw-assets.php:513
+#: includes/class-hsw-assets.php:522
 msgid "فونت پالت (سراسری)"
 msgstr ""
 
-#: includes/class-hsw-assets.php:509
+#: includes/class-hsw-assets.php:518
 msgid "فونت پایه ویجت"
 msgstr ""
 
@@ -10118,7 +10122,7 @@ msgid "قبل از متن"
 msgstr ""
 
 #: widgets/class-hsw-widget-blog-grid.php:227
-#: widgets/class-hsw-widget-product-related.php:280
+#: widgets/class-hsw-widget-product-related.php:282
 msgid "قبلی"
 msgstr ""
 
@@ -10323,11 +10327,11 @@ msgid "لوپ محصولات"
 msgstr ""
 
 #: includes/class-hsw-branding.php:431
-#: includes/class-hsw-header-base.php:801
+#: includes/class-hsw-header-base.php:811
 msgid "لوگو"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:842
+#: includes/class-hsw-header-base.php:852
 msgid "لوگو با نسبت تصویر خودش نمایش داده می‌شود؛ این مقدار فقط ارتفاع را محدود می‌کند تا لوگوهای افقی و عمودی هر وب‌سایتی بدون فشرده شدن جا شوند."
 msgstr ""
 
@@ -10378,11 +10382,11 @@ msgstr ""
 msgid "لینک (مراحل گذشته)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1783
+#: includes/class-hsw-header-base.php:1793
 msgid "لینک «مشاهده همه» — عادی"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1794
+#: includes/class-hsw-header-base.php:1804
 msgid "لینک «مشاهده همه» — هاور"
 msgstr ""
 
@@ -10891,7 +10895,7 @@ msgstr ""
 msgid "متن دکمه بسته"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1102
+#: includes/class-hsw-header-base.php:1112
 msgid "متن دکمه جستجو"
 msgstr ""
 
@@ -10946,7 +10950,7 @@ msgstr ""
 msgid "متن دکمهٔ حساب"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:908
+#: includes/class-hsw-header-base.php:918
 msgid "متن دکمهٔ سبد خرید (منوی موبایل)"
 msgstr ""
 
@@ -10963,7 +10967,7 @@ msgstr ""
 msgid "متن دیدگاه"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1434
+#: widgets/class-hsw-widget-post-page.php:1533
 msgid "متن دیدگاه شما"
 msgstr ""
 
@@ -10983,7 +10987,7 @@ msgstr ""
 msgid "متن راهنمای ایمیل"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1082
+#: includes/class-hsw-header-base.php:1092
 #: widgets/class-hsw-widget-blog-hero.php:95
 msgid "متن راهنمای جستجو"
 msgstr ""
@@ -11215,7 +11219,7 @@ msgstr ""
 msgid "متن پیام ایمیل"
 msgstr ""
 
-#: includes/class-hsw-assets.php:885
+#: includes/class-hsw-assets.php:894
 msgid "متن پیام را بنویسید."
 msgstr ""
 
@@ -11276,7 +11280,7 @@ msgstr ""
 msgid "متن‌های اعتماد زیر دکمه"
 msgstr ""
 
-#: widgets/class-hsw-widget-archive-guide.php:205
+#: widgets/class-hsw-widget-archive-guide.php:210
 msgid "متوجه شدم"
 msgstr ""
 
@@ -11312,8 +11316,8 @@ msgstr ""
 msgid "مثلاً: جواد نکویی"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:579
-#: widgets/class-hsw-widget-post-page.php:946
+#: includes/class-hsw-header-base.php:589
+#: widgets/class-hsw-widget-post-page.php:949
 msgid "مجله"
 msgstr ""
 
@@ -11398,7 +11402,7 @@ msgstr ""
 msgid "محصول با موفقیت به سبد خرید اضافه شد"
 msgstr ""
 
-#: includes/class-hsw-assets.php:965
+#: includes/class-hsw-assets.php:974
 msgid "محصول به سبد خرید اضافه شد"
 msgstr ""
 
@@ -11465,7 +11469,7 @@ msgid "محصولاتی که در این مرورگر ذخیره کرده‌ای
 msgstr ""
 
 #: widgets/class-hsw-widget-archive-grid.php:180
-#: widgets/class-hsw-widget-archive-grid.php:674
+#: widgets/class-hsw-widget-archive-grid.php:661
 msgid "محصولی با این فیلترها یافت نشد"
 msgstr ""
 
@@ -11491,7 +11495,7 @@ msgstr ""
 msgid "مخفی"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:950
+#: includes/class-hsw-header-base.php:960
 msgid "مخفی شدن هوشمند هنگام اسکرول"
 msgstr ""
 
@@ -11507,7 +11511,7 @@ msgstr ""
 msgid "مدت کش نتایج (ثانیه)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1518
+#: includes/class-hsw-header-base.php:1528
 msgid "مدت یک دور (ثانیه)"
 msgstr ""
 
@@ -11515,7 +11519,7 @@ msgstr ""
 msgid "مدیر دریافت وجه را برای محاسبه امتیاز قابل تبدیل تأیید کرد."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:704
+#: includes/class-hsw-header-base.php:714
 msgid "مدیریت حساب و سفارش‌ها"
 msgstr ""
 
@@ -11668,7 +11672,7 @@ msgid "مسیر خرید با ویجت‌های جامع حامی: سبد خری
 msgstr ""
 
 #: widgets/class-hsw-widget-archive-breadcrumb.php:117
-#: widgets/class-hsw-widget-post-page.php:933
+#: widgets/class-hsw-widget-post-page.php:936
 #: widgets/class-hsw-widget-product-breadcrumb.php:134
 #: widgets/class-hsw-widget-product-page.php:225
 msgid "مسیر راهنما"
@@ -11717,7 +11721,7 @@ msgstr ""
 msgid "مشاهده جزئیات"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1271
+#: widgets/class-hsw-widget-post-page.php:1370
 msgid "مشاهده سایر مقالات نویسنده"
 msgstr ""
 
@@ -11725,17 +11729,17 @@ msgstr ""
 msgid "مشاهده سبد"
 msgstr ""
 
-#: includes/class-hsw-assets.php:945
-#: includes/class-hsw-assets.php:966
-#: includes/class-hsw-assets.php:994
+#: includes/class-hsw-assets.php:954
+#: includes/class-hsw-assets.php:975
+#: includes/class-hsw-assets.php:1003
 #: includes/class-hsw-cart-drawer.php:31
-#: includes/class-hsw-header-base.php:732
-#: includes/class-hsw-header-base.php:910
+#: includes/class-hsw-header-base.php:742
+#: includes/class-hsw-header-base.php:920
 msgid "مشاهده سبد خرید"
 msgstr ""
 
 #: includes/class-hsw-account.php:2736
-#: includes/class-hsw-header-base.php:721
+#: includes/class-hsw-header-base.php:731
 #: widgets/class-hsw-widget-header-minimal.php:63
 #: widgets/class-hsw-widget-header-minimal.php:301
 msgid "مشاهده فروشگاه"
@@ -11746,10 +11750,10 @@ msgid "مشاهده فهرست کامل"
 msgstr ""
 
 #: includes/class-hsw-account.php:3406
-#: widgets/class-hsw-widget-archive-grid.php:575
-#: widgets/class-hsw-widget-archive-grid.php:575
-#: widgets/class-hsw-widget-archive-grid.php:578
-#: widgets/class-hsw-widget-product-related.php:272
+#: widgets/class-hsw-widget-archive-grid.php:562
+#: widgets/class-hsw-widget-archive-grid.php:562
+#: widgets/class-hsw-widget-archive-grid.php:565
+#: widgets/class-hsw-widget-product-related.php:274
 msgid "مشاهده محصول"
 msgstr ""
 
@@ -11768,7 +11772,7 @@ msgstr ""
 #: includes/class-hsw-widget-base.php:1583
 #: widgets/class-hsw-best-sellers.php:60
 #: widgets/class-hsw-offer.php:133
-#: widgets/class-hsw-widget-post-page.php:1079
+#: widgets/class-hsw-widget-post-page.php:1110
 #: widgets/class-hsw-widget-product-related.php:121
 msgid "مشاهده همه"
 msgstr ""
@@ -11791,7 +11795,7 @@ msgstr ""
 msgid "مشتری"
 msgstr ""
 
-#: includes/class-hsw-checkout-rest.php:291
+#: includes/class-hsw-checkout-rest.php:370
 msgid "مشتری یافت نشد."
 msgstr ""
 
@@ -11864,7 +11868,7 @@ msgstr ""
 msgid "مقالات مرتبط"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1078
+#: widgets/class-hsw-widget-post-page.php:1109
 msgid "مقالات پیشنهادی و مرتبط"
 msgstr ""
 
@@ -11894,7 +11898,7 @@ msgstr ""
 msgid "مقدار"
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:736
+#: includes/class-hsw-checkout-complete.php:851
 msgid "مقدار «%s» را کامل کنید."
 msgstr ""
 
@@ -11973,11 +11977,11 @@ msgstr ""
 msgid "منتخب هوشمند کالاها"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:880
+#: includes/class-hsw-header-base.php:890
 msgid "منو و ناوبری"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:713
+#: includes/class-hsw-header-base.php:723
 #: widgets/class-hsw-widget-header-gc.php:166
 #: widgets/class-hsw-widget-header-gc.php:1068
 #: widgets/class-hsw-widget-header-minimal.php:261
@@ -11998,12 +12002,12 @@ msgstr ""
 msgid "منوی سایت"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:695
+#: includes/class-hsw-header-base.php:705
 #: widgets/class-hsw-widget-header-gc.php:1241
 msgid "منوی موبایل"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:982
+#: includes/class-hsw-header-base.php:992
 msgid "منوی موبایل (رنگ‌ها)"
 msgstr ""
 
@@ -12015,7 +12019,7 @@ msgstr ""
 msgid "منوی موقعیت قالب (پیش‌فرض)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:888
+#: includes/class-hsw-header-base.php:898
 msgid "منوی وردپرس"
 msgstr ""
 
@@ -12130,7 +12134,7 @@ msgstr ""
 msgid "موضوع تیکتو بنویس…"
 msgstr ""
 
-#: includes/class-hsw-assets.php:883
+#: includes/class-hsw-assets.php:892
 msgid "موضوع و متن پیام را کامل کنید."
 msgstr ""
 
@@ -12142,15 +12146,15 @@ msgstr ""
 msgid "موفق / موجود"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1832
+#: includes/class-hsw-header-base.php:1842
 msgid "مگامنوی آبشاری — دسته‌بندی‌ها"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2111
+#: includes/class-hsw-header-base.php:2121
 msgid "مگامنوی آبشاری — محصولات"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1643
+#: includes/class-hsw-header-base.php:1653
 msgid "مگامنوی آبشاری — پنل و ستون‌ها"
 msgstr ""
 
@@ -12195,7 +12199,7 @@ msgstr ""
 #: includes/class-hsw-account.php:2203
 #: includes/class-hsw-checkout-rest.php:185
 #: includes/class-hsw-product-base.php:1709
-#: widgets/class-hsw-widget-checkout-address.php:571
+#: widgets/class-hsw-widget-checkout-address.php:576
 msgid "نام"
 msgstr ""
 
@@ -12208,12 +12212,12 @@ msgid "نام (موبایل)"
 msgstr ""
 
 #: includes/class-hsw-branding.php:409
-#: includes/class-hsw-header-base.php:809
+#: includes/class-hsw-header-base.php:819
 #: widgets/class-hsw-widget-header-gc.php:129
 msgid "نام برند"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:856
+#: includes/class-hsw-header-base.php:866
 msgid "نام برند با گرادیانت رنگ اصلی و رنگ تأکید پالت نوشته می‌شود (مثل «لوگوی شاینی»). روی لوگوی تصویری اثری ندارد؛ برای آن‌ها «افکت شاین» بالا را استفاده کنید."
 msgstr ""
 
@@ -12222,7 +12226,7 @@ msgid "نام تحویل‌گیرنده"
 msgstr ""
 
 #: includes/class-hsw-checkout-rest.php:186
-#: widgets/class-hsw-widget-checkout-address.php:574
+#: widgets/class-hsw-widget-checkout-address.php:579
 msgid "نام خانوادگی"
 msgstr ""
 
@@ -12247,7 +12251,7 @@ msgstr ""
 msgid "نام فروشگاه (خالی = بدون نوار برند)"
 msgstr ""
 
-#: includes/class-hsw-assets.php:524
+#: includes/class-hsw-assets.php:533
 msgid "نام فونت سفارشی"
 msgstr ""
 
@@ -12319,14 +12323,14 @@ msgstr ""
 msgid "نام، ایمیل و اطلاعات ورود خود را به‌روز کنید."
 msgstr ""
 
-#: includes/class-hsw-assets.php:916
+#: includes/class-hsw-assets.php:925
 msgid "نام، شماره تماس، استان، شهر و نشانی را کامل کنید."
 msgstr ""
 
 #: includes/class-hsw-palette.php:950
 #: widgets/class-hsw-offer.php:906
 #: widgets/class-hsw-widget-archive-grid.php:333
-#: widgets/class-hsw-widget-archive-grid.php:529
+#: widgets/class-hsw-widget-archive-grid.php:516
 #: widgets/class-hsw-widget-product-title.php:280
 msgid "ناموجود"
 msgstr ""
@@ -12340,7 +12344,7 @@ msgstr ""
 msgid "ناموجودها انتهای فهرست"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1458
+#: widgets/class-hsw-widget-post-page.php:1557
 msgid "ناوبری نوشته‌ها"
 msgstr ""
 
@@ -12456,7 +12460,7 @@ msgstr ""
 msgid "نشانی تحویل سفارش"
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:206
+#: includes/class-hsw-checkout-complete.php:207
 msgid "نشانی تحویل کامل نیست؛ این موارد را تکمیل کنید: %s"
 msgstr ""
 
@@ -12468,7 +12472,7 @@ msgstr ""
 msgid "نشانی پیش‌فرض تحویل سفارش"
 msgstr ""
 
-#: widgets/class-hsw-widget-checkout-address.php:623
+#: widgets/class-hsw-widget-checkout-address.php:628
 msgid "نشانی کامل"
 msgstr ""
 
@@ -12495,8 +12499,8 @@ msgstr ""
 msgid "نشان‌های نوار پرداخت"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:914
-#: widgets/class-hsw-widget-post-page.php:986
+#: widgets/class-hsw-widget-post-page.php:917
+#: widgets/class-hsw-widget-post-page.php:1011
 msgid "نشان‌کردن در همین مرورگر"
 msgstr ""
 
@@ -12505,18 +12509,18 @@ msgid "نشست امنیتی منقضی شده است. لطفاً صفحه را 
 msgstr ""
 
 #: includes/class-hsw-checkout-complete.php:56
-#: includes/class-hsw-checkout-rest.php:418
+#: includes/class-hsw-checkout-rest.php:497
 msgid "نشست منقضی شده؛ صفحه را دوباره بارگذاری کنید."
 msgstr ""
 
 #: includes/class-hsw-checkout-complete.php:62
-#: includes/class-hsw-checkout-rest.php:431
-#: includes/class-hsw-checkout-rest.php:483
-#: includes/class-hsw-checkout-rest.php:502
+#: includes/class-hsw-checkout-rest.php:510
+#: includes/class-hsw-checkout-rest.php:562
+#: includes/class-hsw-checkout-rest.php:581
 msgid "نشست یافت نشد."
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1559
+#: widgets/class-hsw-widget-post-page.php:1689
 #: widgets/class-hsw-widget-product-title.php:329
 msgid "نظر"
 msgstr ""
@@ -12639,7 +12643,7 @@ msgstr ""
 msgid "نمایش توضیحات دسته‌بندی در پایین آرشیو"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1073
+#: includes/class-hsw-header-base.php:1083
 #: widgets/class-hsw-widget-blog-hero.php:88
 msgid "نمایش جستجو"
 msgstr ""
@@ -12648,7 +12652,7 @@ msgstr ""
 msgid "نمایش جعبه راهنما"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1127
+#: includes/class-hsw-header-base.php:1137
 msgid "نمایش حساب کاربری"
 msgstr ""
 
@@ -12664,7 +12668,7 @@ msgstr ""
 #: includes/class-hsw-archive-base.php:912
 #: includes/class-hsw-blog-base.php:48
 #: includes/class-hsw-cart-base.php:785
-#: includes/class-hsw-header-base.php:774
+#: includes/class-hsw-header-base.php:784
 #: includes/class-hsw-product-base.php:1844
 msgid "نمایش در"
 msgstr ""
@@ -12685,7 +12689,7 @@ msgstr ""
 msgid "نمایش دسته/برند"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:918
+#: includes/class-hsw-header-base.php:928
 msgid "نمایش دسته‌بندی محصولات در منوی موبایل"
 msgstr ""
 
@@ -12703,7 +12707,7 @@ msgstr ""
 
 #: includes/class-hsw-account.php:3681
 #: includes/class-hsw-account.php:3719
-#: includes/class-hsw-assets.php:875
+#: includes/class-hsw-assets.php:884
 msgid "نمایش رمز عبور"
 msgstr ""
 
@@ -12711,7 +12715,7 @@ msgstr ""
 msgid "نمایش زمان مطالعه"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1146
+#: includes/class-hsw-header-base.php:1156
 msgid "نمایش سبد خرید"
 msgstr ""
 
@@ -12755,7 +12759,7 @@ msgstr ""
 msgid "نمایش مسیر صفحه"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:899
+#: includes/class-hsw-header-base.php:909
 #: widgets/class-hsw-widget-header-gc.php:174
 msgid "نمایش منو"
 msgstr ""
@@ -12970,7 +12974,7 @@ msgstr ""
 msgid "نوع فیلتر"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1382
+#: widgets/class-hsw-widget-post-page.php:1481
 msgid "نویسنده"
 msgstr ""
 
@@ -12978,7 +12982,7 @@ msgstr ""
 msgid "نویسنده و آمار (تاریخ، زمان مطالعه، بازدید، دیدگاه)"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1173
+#: widgets/class-hsw-widget-post-page.php:1259
 msgid "نویسندهٔ مجله"
 msgstr ""
 
@@ -13002,8 +13006,8 @@ msgstr ""
 msgid "نیازی به ارسال ندارد"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1913
-#: includes/class-hsw-header-base.php:2150
+#: includes/class-hsw-header-base.php:1923
+#: includes/class-hsw-header-base.php:2160
 #: includes/class-hsw-widget-base.php:3543
 msgid "هاور"
 msgstr ""
@@ -13092,7 +13096,7 @@ msgstr ""
 msgid "هدر و پنل حساب"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:934
+#: includes/class-hsw-header-base.php:944
 msgid "هدر چسبان (Sticky)"
 msgstr ""
 
@@ -13203,7 +13207,7 @@ msgstr ""
 msgid "همه بسته"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:333
+#: includes/class-hsw-header-base.php:343
 msgid "همه دسته‌ها"
 msgstr ""
 
@@ -13243,7 +13247,7 @@ msgstr ""
 msgid "همهٔ زمان‌ها"
 msgstr ""
 
-#: includes/class-hsw-assets.php:874
+#: includes/class-hsw-assets.php:883
 msgid "همهٔ محصولات از علاقه‌مندی‌ها حذف شوند؟"
 msgstr ""
 
@@ -13286,7 +13290,7 @@ msgstr ""
 msgid "هنوز دیدگاهی ثبت نشده است."
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1331
+#: widgets/class-hsw-widget-post-page.php:1430
 msgid "هنوز دیدگاهی ثبت نشده — اولین نفر باشید."
 msgstr ""
 
@@ -13315,7 +13319,7 @@ msgid "هیچ درگاه پرداخت آنلاینی روی سایت فعال ن
 msgstr ""
 
 #: widgets/class-hsw-widget-archive-grid.php:160
-#: widgets/class-hsw-widget-archive-grid.php:675
+#: widgets/class-hsw-widget-archive-grid.php:662
 msgid "هیچ محصولی در حال حاضر در این دسته‌بندی وجود ندارد"
 msgstr ""
 
@@ -13327,7 +13331,7 @@ msgstr ""
 msgid "هیچ‌وقت 00:00:00 مرده نمایش داده نمی‌شود؛ در حالت «کل ویجت پنهان شود» ارتفاع صفحه تغییر نمی‌کند."
 msgstr ""
 
-#: includes/class-hsw-optimizer.php:340
+#: includes/class-hsw-optimizer.php:375
 msgid "و"
 msgstr ""
 
@@ -13387,9 +13391,9 @@ msgstr ""
 msgid "ورود"
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:189
-#: includes/class-hsw-header-base.php:390
-#: includes/class-hsw-header-base.php:739
+#: includes/class-hsw-checkout-complete.php:190
+#: includes/class-hsw-header-base.php:400
+#: includes/class-hsw-header-base.php:749
 msgid "ورود / ثبت‌نام"
 msgstr ""
 
@@ -13513,7 +13517,7 @@ msgstr ""
 msgid "وزیرمتن (افزونه)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1028
+#: includes/class-hsw-header-base.php:1038
 #: widgets/class-hsw-widget-archive-grid.php:262
 #: widgets/class-hsw-widget-archive-header.php:307
 #: widgets/class-hsw-widget-footer-sticky.php:176
@@ -13549,7 +13553,7 @@ msgstr ""
 msgid "وضعیت سفارش‌های ثبت‌شده"
 msgstr ""
 
-#: includes/class-hsw-optimizer.php:348
+#: includes/class-hsw-optimizer.php:383
 msgid "وضعیت فعلی:"
 msgstr ""
 
@@ -13669,7 +13673,7 @@ msgstr ""
 
 #: includes/class-hsw-widget-base.php:865
 #: includes/class-hsw-widget-base.php:3196
-#: widgets/class-hsw-widget-archive-grid.php:514
+#: widgets/class-hsw-widget-archive-grid.php:501
 msgid "ویژه"
 msgstr ""
 
@@ -13708,7 +13712,7 @@ msgstr ""
 
 #: includes/class-hsw-product-base.php:1584
 #: widgets/class-hsw-widget-archive-guide.php:65
-#: widgets/class-hsw-widget-post-page.php:1395
+#: widgets/class-hsw-widget-post-page.php:1494
 msgid "پاسخ"
 msgstr ""
 
@@ -13849,7 +13853,7 @@ msgstr ""
 msgid "پربحث‌ترین"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1523
+#: widgets/class-hsw-widget-post-page.php:1634
 msgid "پربحث‌ترین مقالات"
 msgstr ""
 
@@ -13878,8 +13882,8 @@ msgstr ""
 msgid "پرداخت امن و رمزنگاری‌شده"
 msgstr ""
 
-#: includes/class-hsw-checkout-complete.php:286
-#: includes/class-hsw-checkout-complete.php:436
+#: includes/class-hsw-checkout-complete.php:287
+#: includes/class-hsw-checkout-complete.php:476
 msgid "پرداخت انجام نشد؛ دوباره تلاش کنید یا روش پرداخت دیگری انتخاب کنید."
 msgstr ""
 
@@ -13949,7 +13953,7 @@ msgstr ""
 msgid "پرداخت کامل سفارش از موجودی کیف پول. فقط وقتی نمایش داده می‌شود که موجودی مشتری کافی باشد."
 msgstr ""
 
-#: includes/class-hsw-assets.php:419
+#: includes/class-hsw-assets.php:428
 msgid "پرش به محتوای اصلی"
 msgstr ""
 
@@ -13985,23 +13989,23 @@ msgstr ""
 msgid "پست الکترونیکی امور مالی برای پرسش‌های حسابداری خریداران."
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1471
+#: widgets/class-hsw-widget-post-page.php:1570
 msgid "پست بعدی"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1463
+#: widgets/class-hsw-widget-post-page.php:1562
 msgid "پست قبلی"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1554
+#: widgets/class-hsw-widget-post-page.php:1684
 msgid "پسند"
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1552
+#: widgets/class-hsw-widget-post-page.php:1682
 msgid "پسندیدن در این مرورگر"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1857
+#: includes/class-hsw-header-base.php:1867
 #: includes/class-hsw-product-base.php:1909
 #: includes/class-hsw-widget-base.php:3659
 #: includes/trait-hsw-product-page-style-parts-1.php:262
@@ -14020,7 +14024,7 @@ msgstr ""
 msgid "پس‌زمینه (باز / فعال)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1948
+#: includes/class-hsw-header-base.php:1958
 msgid "پس‌زمینه (باز)"
 msgstr ""
 
@@ -14028,8 +14032,8 @@ msgstr ""
 msgid "پس‌زمینه (موجود)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1919
-#: includes/class-hsw-header-base.php:2156
+#: includes/class-hsw-header-base.php:1929
+#: includes/class-hsw-header-base.php:2166
 #: includes/class-hsw-widget-base.php:2684
 #: includes/class-hsw-widget-base.php:3549
 #: includes/trait-hsw-product-page-style-parts-2.php:207
@@ -14063,7 +14067,7 @@ msgstr ""
 msgid "پس‌زمینه آیکون"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1389
+#: includes/class-hsw-header-base.php:1399
 msgid "پس‌زمینه آیکون‌ها"
 msgstr ""
 
@@ -14131,7 +14135,7 @@ msgstr ""
 msgid "پس‌زمینه تگ فعال"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1413
+#: includes/class-hsw-header-base.php:1423
 msgid "پس‌زمینه جستجو"
 msgstr ""
 
@@ -14226,7 +14230,7 @@ msgstr ""
 msgid "پس‌زمینه ردیف"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2127
+#: includes/class-hsw-header-base.php:2137
 msgid "پس‌زمینه ردیف محصول"
 msgstr ""
 
@@ -14242,7 +14246,7 @@ msgstr ""
 msgid "پس‌زمینه سربرگ باکس"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1751
+#: includes/class-hsw-header-base.php:1761
 msgid "پس‌زمینه سرستون"
 msgstr ""
 
@@ -14372,11 +14376,11 @@ msgstr ""
 msgid "پس‌زمینه هاور"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1304
+#: includes/class-hsw-header-base.php:1314
 msgid "پس‌زمینه هدر"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1652
+#: includes/class-hsw-header-base.php:1662
 msgid "پس‌زمینه پنل"
 msgstr ""
 
@@ -14431,7 +14435,7 @@ msgstr ""
 msgid "پس‌زمینهٔ دکمهٔ «تکمیل سفارش» (دسکتاپ)"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:990
+#: includes/class-hsw-header-base.php:1000
 msgid "پس‌زمینهٔ دکمهٔ سبد خرید"
 msgstr ""
 
@@ -14566,8 +14570,8 @@ msgstr ""
 msgid "پشتیبانی ۲۴ ساعته"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:456
-#: includes/class-hsw-header-base.php:1179
+#: includes/class-hsw-header-base.php:466
+#: includes/class-hsw-header-base.php:1189
 msgid "پشتیبانی:"
 msgstr ""
 
@@ -14575,7 +14579,7 @@ msgstr ""
 msgid "پلاک و واحد"
 msgstr ""
 
-#: widgets/class-hsw-widget-checkout-address.php:630
+#: widgets/class-hsw-widget-checkout-address.php:635
 msgid "پلاک، واحد، طبقه (اختیاری)"
 msgstr ""
 
@@ -14621,7 +14625,7 @@ msgstr ""
 msgid "پنهان با اسکرول پایین — با اسکرول به بالا فوراً برمی‌گردد"
 msgstr ""
 
-#: includes/class-hsw-assets.php:876
+#: includes/class-hsw-assets.php:885
 msgid "پنهان کردن رمز عبور"
 msgstr ""
 
@@ -14687,7 +14691,7 @@ msgstr ""
 msgid "پیشرفت سبد تا ارسال رایگان."
 msgstr ""
 
-#: widgets/class-hsw-widget-post-page.php:1248
+#: widgets/class-hsw-widget-post-page.php:1334
 msgid "پیشنهاد فروشگاه"
 msgstr ""
 
@@ -14695,7 +14699,7 @@ msgstr ""
 msgid "پیشنهاد لحظه‌ای"
 msgstr ""
 
-#: widgets/class-hsw-widget-archive-grid.php:514
+#: widgets/class-hsw-widget-archive-grid.php:501
 msgid "پیشنهاد ویژه"
 msgstr ""
 
@@ -14768,7 +14772,7 @@ msgstr ""
 #: includes/class-hsw-archive-base.php:916
 #: includes/class-hsw-blog-base.php:52
 #: includes/class-hsw-cart-base.php:789
-#: includes/class-hsw-header-base.php:778
+#: includes/class-hsw-header-base.php:788
 #: includes/class-hsw-product-base.php:1848
 #: widgets/class-hsw-widget-checkout-schedule.php:50
 msgid "پیش‌فرض طرح"
@@ -14894,7 +14898,7 @@ msgstr ""
 msgid "چهارشنبه"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1029
+#: includes/class-hsw-header-base.php:1039
 #: widgets/class-hsw-widget-account.php:164
 #: widgets/class-hsw-widget-archive-grid.php:263
 #: widgets/class-hsw-widget-archive-header.php:308
@@ -14913,7 +14917,7 @@ msgstr ""
 msgid "چک‌باکس فاکتور رسمی (دسکتاپ)"
 msgstr ""
 
-#: includes/class-hsw-assets.php:915
+#: includes/class-hsw-assets.php:924
 msgid "چک‌باکس قوانین روی این صفحه نمایش داده نشده؛ با مدیر فروشگاه تماس بگیرید."
 msgstr ""
 
@@ -14922,7 +14926,7 @@ msgstr ""
 msgid "چیدمان"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1024
+#: includes/class-hsw-header-base.php:1034
 msgid "چیدمان افقی هدر"
 msgstr ""
 
@@ -15092,15 +15096,15 @@ msgstr ""
 msgid "کاروسل پرفروش‌ترین‌ها با رتبه‌بندی و دکمه خرید."
 msgstr ""
 
-#: widgets/class-hsw-widget-archive-header.php:524
+#: widgets/class-hsw-widget-archive-header.php:525
 msgid "کالا"
 msgstr ""
 
-#: includes/class-hsw-assets.php:977
+#: includes/class-hsw-assets.php:986
 msgid "کالا اضافه شد!"
 msgstr ""
 
-#: widgets/class-hsw-widget-archive-header.php:547
+#: widgets/class-hsw-widget-archive-header.php:548
 msgid "کالا موجود"
 msgstr ""
 
@@ -15113,7 +15117,7 @@ msgid "کالاهای دارای این کلاس ارسال، یادداشت «�
 msgstr ""
 
 #: widgets/class-hsw-widget-post-page.php:272
-#: widgets/class-hsw-widget-post-page.php:1183
+#: widgets/class-hsw-widget-post-page.php:1269
 msgid "کالای معرفی‌شده در این مقاله"
 msgstr ""
 
@@ -15143,11 +15147,11 @@ msgid "کد تأیید"
 msgstr ""
 
 #: includes/class-hsw-account-auth.php:1687
-#: includes/class-hsw-assets.php:898
+#: includes/class-hsw-assets.php:907
 msgid "کد تأیید ارسال شد."
 msgstr ""
 
-#: includes/class-hsw-assets.php:890
+#: includes/class-hsw-assets.php:899
 msgid "کد تأیید ارسال شد. صندوق ایمیل را بررسی کنید."
 msgstr ""
 
@@ -15163,11 +15167,11 @@ msgstr ""
 msgid "کد تأیید را وارد کنید"
 msgstr ""
 
-#: includes/class-hsw-assets.php:895
+#: includes/class-hsw-assets.php:904
 msgid "کد تأیید را وارد کنید."
 msgstr ""
 
-#: includes/class-hsw-assets.php:901
+#: includes/class-hsw-assets.php:910
 msgid "کد تأیید نامعتبر است."
 msgstr ""
 
@@ -15265,7 +15269,7 @@ msgstr ""
 msgid "کد تخفیف را وارد کنید"
 msgstr ""
 
-#: includes/class-hsw-checkout-rest.php:586
+#: includes/class-hsw-checkout-rest.php:665
 #: includes/class-hsw-coupon-messages.php:112
 msgid "کد تخفیف را وارد کنید."
 msgstr ""
@@ -15286,7 +15290,7 @@ msgstr ""
 msgid "کد تخفیف و کارت هدیه پرداخت (HamiShop)"
 msgstr ""
 
-#: includes/class-hsw-checkout-rest.php:583
+#: includes/class-hsw-checkout-rest.php:662
 #: widgets/class-hsw-widget-pay-coupon.php:122
 msgid "کد تخفیف وارد شده معتبر نیست."
 msgstr ""
@@ -15362,14 +15366,14 @@ msgstr ""
 #: includes/class-hsw-checkout-rest.php:193
 #: includes/class-hsw-invoice.php:306
 #: includes/class-hsw-invoice.php:345
-#: widgets/class-hsw-widget-checkout-address.php:594
+#: widgets/class-hsw-widget-checkout-address.php:599
 #: widgets/class-hsw-widget-complete-delivery.php:111
 #: widgets/class-hsw-widget-complete-delivery.php:122
 #: widgets/class-hsw-widget-complete-delivery.php:184
 msgid "کد پستی"
 msgstr ""
 
-#: includes/class-hsw-checkout-rest.php:346
+#: includes/class-hsw-checkout-rest.php:425
 msgid "کد پستی باید ۱۰ رقم و فقط با اعداد انگلیسی باشد."
 msgstr ""
 
@@ -15575,7 +15579,7 @@ msgstr ""
 msgid "گرادیان/پس‌زمینه، حاشیه، گردی، پدینگ و سایه به مقدار قالب برمی‌گردند."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:852
+#: includes/class-hsw-header-base.php:862
 msgid "گرادیانت روی نام برند"
 msgstr ""
 
@@ -15624,7 +15628,7 @@ msgstr ""
 msgid "گردی تصویر"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2233
+#: includes/class-hsw-header-base.php:2243
 msgid "گردی تصویر محصول"
 msgstr ""
 
@@ -15645,7 +15649,7 @@ msgstr ""
 msgid "گردی دکمه‌ها"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1582
+#: includes/class-hsw-header-base.php:1592
 msgid "گردی دکمه‌های آیکنی"
 msgstr ""
 
@@ -15653,7 +15657,7 @@ msgstr ""
 msgid "گردی دکمه‌های صفحه‌بندی"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:2255
+#: includes/class-hsw-header-base.php:2265
 msgid "گردی ردیف محصول"
 msgstr ""
 
@@ -15720,11 +15724,11 @@ msgstr ""
 msgid "گردی گوشه دکمه"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1973
+#: includes/class-hsw-header-base.php:1983
 msgid "گردی گوشه ردیف"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1685
+#: includes/class-hsw-header-base.php:1695
 msgid "گردی گوشه پنل"
 msgstr ""
 
@@ -15752,7 +15756,7 @@ msgstr ""
 msgid "گردی گوشهٔ کارت‌ها"
 msgstr ""
 
-#: includes/class-hsw-header-base.php:1425
+#: includes/class-hsw-header-base.php:1435
 #: includes/class-hsw-product-base.php:1928
 #: includes/class-hsw-widget-base.php:1954
 #: includes/class-hsw-widget-base.php:3597
@@ -15918,7 +15922,7 @@ msgstr ""
 msgid "یک ایمیل واقعی وارد کنید؛ آدرس پیش‌فرض حساب قابل تحویل نیست."
 msgstr ""
 
-#: includes/class-hsw-header-base.php:866
+#: includes/class-hsw-header-base.php:876
 msgid "یک درخشش گرادیانتی دوره‌ای روی نشان/تصویر لوگو حرکت می‌کند. رنگ و سرعت آن در تب استایل، بخش «استایل هدر» قابل تنظیم است."
 msgstr ""
 

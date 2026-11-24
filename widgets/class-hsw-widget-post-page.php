@@ -887,14 +887,17 @@ class HSW_Widget_Post_Page extends HSW_Blog_Base {
 		 * switched off still carried a band of empty space on mobile. The class
 		 * is present exactly when the dock is.
 		 */
-		$classes = 'hsw-pp hsw-vis-' . ( isset( $s['vis'] ) ? sanitize_html_class( $s['vis'] ) : 'auto' )
+		$classes  = 'hsw-pp hsw-vis-' . ( isset( $s['vis'] ) ? sanitize_html_class( $s['vis'] ) : 'auto' )
 			. $this->hsw_font_class()
 			. ( $on( 'show_dock' ) ? ' hsw-pp--dock' : '' );
+		$is_demo  = $this->is_demo();
+		$root_tag = $is_demo ? 'div' : 'main';
+		$root_id  = $is_demo ? '' : ' id="content" tabindex="-1"';
 		?>
-		<div class="<?php echo esc_attr( $classes ); ?>" data-hsw-pp data-post-id="<?php echo esc_attr( (string) $post->ID ); ?>" data-post-url="<?php echo esc_url( get_permalink( $post ) ); ?>" data-ajax-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
+		<<?php echo $root_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- literal tag name. ?><?php echo $root_id; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- literal attributes. ?> class="<?php echo esc_attr( $classes ); ?>" data-hsw-pp data-post-id="<?php echo esc_attr( (string) $post->ID ); ?>" data-post-url="<?php echo esc_url( get_permalink( $post ) ); ?>" data-ajax-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
 
 			<?php if ( $on( 'show_progress' ) ) : ?>
-				<div class="hsw-pp__progress" aria-hidden="true"><span data-hsw-pp-progress></span></div>
+				<div class="hsw-pp__progress" aria-hidden="true"><span data-hsw-pp-progress style="transform:scaleX(0)"></span></div>
 			<?php endif; ?>
 
 			<?php if ( $on( 'show_topbar' ) ) : ?>
@@ -962,16 +965,38 @@ class HSW_Widget_Post_Page extends HSW_Blog_Base {
 							<div class="hsw-pp__meta">
 								<?php $author_name = $this->author_name( $author ); ?>
 								<?php if ( '' !== $author_name ) : ?>
+									<?php $author_url = get_author_posts_url( $author ); ?>
 									<div class="hsw-pp__author">
-										<?php echo get_avatar( $author, 44, '', '', array( 'class' => 'hsw-pp__avatar' ) ); ?>
+										<?php
+										echo get_avatar(
+											$author,
+											44,
+											'',
+											$author_name,
+											array(
+												'class'      => 'hsw-pp__avatar skip-lazy',
+												'loading'    => 'eager',
+												'extra_attr' => 'data-no-lazy="1" decoding="async"',
+											)
+										);
+										?>
 										<div class="hsw-pp__authorinfo">
-											<span class="hsw-pp__authorname"><?php echo esc_html( $author_name ); ?></span>
+											<a class="hsw-pp__authorname" href="<?php echo esc_url( $author_url ); ?>"><?php echo esc_html( $author_name ); ?></a>
 											<span class="hsw-pp__authorrole"><?php echo esc_html( $this->author_role( $author ) ); ?></span>
 										</div>
 									</div>
 								<?php endif; ?>
 								<ul class="hsw-pp__stats">
-									<li><?php HSW_Helpers::the_icon( 'calendar_today' ); ?><span><?php echo esc_html( $this->post_date( $post ) ); ?></span></li>
+									<?php
+									$pub_iso = $this->post_iso_date( $post, 'date' );
+									$mod_iso = $this->post_iso_date( $post, 'modified' );
+									$pub_ts  = function_exists( 'get_post_timestamp' ) ? (int) get_post_timestamp( $post, 'date' ) : (int) strtotime( $post->post_date_gmt );
+									$mod_ts  = function_exists( 'get_post_timestamp' ) ? (int) get_post_timestamp( $post, 'modified' ) : (int) strtotime( $post->post_modified_gmt );
+									?>
+									<li><?php HSW_Helpers::the_icon( 'calendar_today' ); ?><time<?php echo '' !== $pub_iso ? ' datetime="' . esc_attr( $pub_iso ) . '"' : ''; ?>><?php echo esc_html( $this->post_date( $post ) ); ?></time></li>
+									<?php if ( $mod_ts > $pub_ts + 86400 ) : ?>
+										<li><?php HSW_Helpers::the_icon( 'history' ); ?><span><?php esc_html_e( 'به‌روزرسانی:', 'hamishop-elementor-widgets' ); ?> <time<?php echo '' !== $mod_iso ? ' datetime="' . esc_attr( $mod_iso ) . '"' : ''; ?>><?php echo esc_html( $this->post_modified_date( $post ) ); ?></time></span></li>
+									<?php endif; ?>
 									<li><?php HSW_Helpers::the_icon( 'schedule' ); ?><span><?php echo esc_html( sprintf( /* translators: %s: minutes. */ __( '%s دقیقه مطالعه', 'hamishop-elementor-widgets' ), HSW_Helpers::fa_num( $this->read_time( $post ) ) ) ); ?></span></li>
 									<?php if ( $views > 0 ) : ?>
 										<li><?php HSW_Helpers::the_icon( 'visibility' ); ?><span><?php echo esc_html( sprintf( /* translators: %s: views. */ __( '%s بازدید', 'hamishop-elementor-widgets' ), HSW_Helpers::fa_num( $views ) ) ); ?></span></li>
@@ -999,13 +1024,19 @@ class HSW_Widget_Post_Page extends HSW_Blog_Base {
 						<?php if ( $on( 'show_hero' ) && has_post_thumbnail( $post ) ) : ?>
 							<figure class="hsw-pp__hero">
 								<?php
+								$hero_tid = (int) get_post_thumbnail_id( $post );
+								$hero_alt = $hero_tid ? trim( (string) get_post_meta( $hero_tid, '_wp_attachment_image_alt', true ) ) : '';
+								$hero_alt = '' !== $hero_alt ? $hero_alt : get_the_title( $post );
 								echo get_the_post_thumbnail(
 									$post,
 									'large',
 									array(
 										'class'         => 'hsw-pp__heroimg skip-lazy',
+										'alt'           => $hero_alt,
+										'sizes'         => '(max-width: 767px) calc(100vw - 32px), 750px',
 										'loading'       => 'eager',
 										'fetchpriority' => 'high',
+										'decoding'      => 'sync',
 										'data-no-lazy'  => '1',
 									)
 								);
@@ -1080,10 +1111,27 @@ class HSW_Widget_Post_Page extends HSW_Blog_Base {
 									</div>
 									<div class="hsw-pp__relgrid">
 										<?php foreach ( $related as $item ) : ?>
-											<?php $rcat = $this->post_category( $item ); ?>
+											<?php
+											$rcat    = $this->post_category( $item );
+											$rel_tid = (int) get_post_thumbnail_id( $item );
+											$rel_alt = $rel_tid ? trim( (string) get_post_meta( $rel_tid, '_wp_attachment_image_alt', true ) ) : '';
+											$rel_alt = '' !== $rel_alt ? $rel_alt : get_the_title( $item );
+											?>
 											<article class="hsw-pp__relcard">
 												<a class="hsw-pp__relmedia" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
-													<?php echo get_the_post_thumbnail( $item, 'medium', array( 'class' => 'hsw-pp__relimg', 'loading' => 'lazy' ) ); ?>
+													<?php
+													echo get_the_post_thumbnail(
+														$item,
+														'medium',
+														array(
+															'class'    => 'hsw-pp__relimg',
+															'alt'      => $rel_alt,
+															'sizes'    => '(max-width: 767px) calc(100vw - 32px), 240px',
+															'loading'  => 'lazy',
+															'decoding' => 'async',
+														)
+													);
+													?>
 												</a>
 												<div class="hsw-pp__relbody">
 													<?php if ( $rcat ) : ?>
@@ -1133,13 +1181,51 @@ class HSW_Widget_Post_Page extends HSW_Blog_Base {
 				?>
 			<?php endif; ?>
 
-		</div>
+		</<?php echo $root_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- literal tag name. ?>>
 		<?php
 	}
 
 	/* ---------------------------------------------------------------------
 	 * Partials
 	 * ------------------------------------------------------------------ */
+
+	/**
+	 * Always-Gregorian ISO-8601 datetime attribute (with site timezone offset)
+	 * so Jalali years never leak into `<time datetime="...">`.
+	 *
+	 * @param WP_Post $post  Post object.
+	 * @param string  $field 'date' or 'modified'.
+	 * @return string
+	 */
+	protected function post_iso_date( $post, $field = 'date' ) {
+		if ( function_exists( 'get_post_datetime' ) ) {
+			$dt = get_post_datetime( $post, $field );
+			if ( $dt instanceof DateTimeInterface ) {
+				return $dt->format( DATE_ATOM );
+			}
+		}
+		return 'modified' === $field ? (string) get_the_modified_date( DATE_ATOM, $post ) : (string) get_the_date( DATE_ATOM, $post );
+	}
+
+	/**
+	 * Localized, fa-digit modified date of a post (mirrors post_date()).
+	 *
+	 * @param WP_Post $post Post object.
+	 * @return string
+	 */
+	protected function post_modified_date( $post ) {
+		$post = get_post( $post );
+		if ( ! $post instanceof WP_Post ) {
+			return '';
+		}
+		if ( class_exists( 'HSW_Jalali' ) && HSW_Jalali::is_on() ) {
+			$ts = strtotime( $post->post_modified );
+			if ( $ts ) {
+				return HSW_Helpers::fa_num( HSW_Jalali::format( $ts, (string) get_option( 'date_format', 'F j, Y' ) ) );
+			}
+		}
+		return HSW_Helpers::fa_num( (string) get_the_modified_date( '', $post ) );
+	}
 
 	/**
 	 * Author display name, or '' when the post has no (valid) author.
@@ -1254,20 +1340,33 @@ class HSW_Widget_Post_Page extends HSW_Blog_Base {
 	 * @param int $author_id User ID.
 	 */
 	protected function render_author_box( $author_id ) {
-		$bio = trim( (string) get_the_author_meta( 'description', $author_id ) );
+		$bio        = trim( (string) get_the_author_meta( 'description', $author_id ) );
+		$box_name   = (string) get_the_author_meta( 'display_name', $author_id );
+		$author_url = get_author_posts_url( $author_id );
 		?>
 		<section class="hsw-pp__authorbox">
 			<div class="hsw-pp__authorboxhead">
-				<?php echo get_avatar( $author_id, 56, '', '', array( 'class' => 'hsw-pp__authorboximg' ) ); ?>
+				<?php
+				echo get_avatar(
+					$author_id,
+					56,
+					'',
+					$box_name,
+					array(
+						'class'      => 'hsw-pp__authorboximg',
+						'extra_attr' => 'loading="lazy" decoding="async"',
+					)
+				);
+				?>
 				<div>
-					<h3 class="hsw-pp__authorboxname"><?php echo esc_html( get_the_author_meta( 'display_name', $author_id ) ); ?></h3>
+					<div class="hsw-pp__authorboxname"><a href="<?php echo esc_url( $author_url ); ?>"><?php echo esc_html( $box_name ); ?></a></div>
 					<span class="hsw-pp__authorboxrole"><?php echo esc_html( $this->author_role( $author_id ) ); ?></span>
 				</div>
 			</div>
 			<?php if ( '' !== $bio ) : ?>
 				<p class="hsw-pp__authorboxbio"><?php echo esc_html( $bio ); ?></p>
 			<?php endif; ?>
-			<a class="hsw-pp__authorboxlink" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>">
+			<a class="hsw-pp__authorboxlink" href="<?php echo esc_url( $author_url ); ?>">
 				<span><?php esc_html_e( 'مشاهده سایر مقالات نویسنده', 'hamishop-elementor-widgets' ); ?></span>
 				<?php HSW_Helpers::the_icon( 'arrow_left' ); ?>
 			</a>
@@ -1505,11 +1604,23 @@ class HSW_Widget_Post_Page extends HSW_Blog_Base {
 
 		<?php $side_name = $this->author_name( $author ); ?>
 		<?php if ( '' !== $side_name ) : ?>
+			<?php $side_url = get_author_posts_url( $author ); ?>
 			<div class="hsw-pp__sidebox hsw-pp__sidebox--author">
-				<?php echo get_avatar( $author, 80, '', '', array( 'class' => 'hsw-pp__sideavatar' ) ); ?>
-				<h3 class="hsw-pp__sidename"><?php echo esc_html( $side_name ); ?></h3>
+				<?php
+				echo get_avatar(
+					$author,
+					80,
+					'',
+					$side_name,
+					array(
+						'class'      => 'hsw-pp__sideavatar',
+						'extra_attr' => 'loading="lazy" decoding="async"',
+					)
+				);
+				?>
+				<div class="hsw-pp__sidename"><a href="<?php echo esc_url( $side_url ); ?>"><?php echo esc_html( $side_name ); ?></a></div>
 				<span class="hsw-pp__siderole"><?php echo esc_html( $this->author_role( $author ) ); ?></span>
-				<a class="hsw-pp__sidelinkbtn" href="<?php echo esc_url( get_author_posts_url( $author ) ); ?>">
+				<a class="hsw-pp__sidelinkbtn" href="<?php echo esc_url( $side_url ); ?>">
 					<span><?php esc_html_e( 'سایر مقالات نویسنده', 'hamishop-elementor-widgets' ); ?></span>
 					<?php HSW_Helpers::the_icon( 'arrow_left' ); ?>
 				</a>
@@ -1524,8 +1635,27 @@ class HSW_Widget_Post_Page extends HSW_Blog_Base {
 				</div>
 				<div class="hsw-pp__poplist">
 					<?php foreach ( $popular as $item ) : ?>
+						<?php
+						$pop_tid = (int) get_post_thumbnail_id( $item );
+						$pop_alt = $pop_tid ? trim( (string) get_post_meta( $pop_tid, '_wp_attachment_image_alt', true ) ) : '';
+						$pop_alt = '' !== $pop_alt ? $pop_alt : get_the_title( $item );
+						?>
 						<a class="hsw-pp__popitem" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
-							<span class="hsw-pp__poppic"><?php echo get_the_post_thumbnail( $item, 'thumbnail', array( 'class' => 'hsw-pp__popimg', 'loading' => 'lazy' ) ); ?></span>
+							<span class="hsw-pp__poppic">
+								<?php
+								echo get_the_post_thumbnail(
+									$item,
+									'thumbnail',
+									array(
+										'class'    => 'hsw-pp__popimg',
+										'alt'      => $pop_alt,
+										'sizes'    => '52px',
+										'loading'  => 'lazy',
+										'decoding' => 'async',
+									)
+								);
+								?>
+							</span>
 							<span class="hsw-pp__popbody">
 								<span class="hsw-pp__poptitle"><?php echo esc_html( $item->post_title ); ?></span>
 								<span class="hsw-pp__popdate"><?php echo esc_html( $this->post_date( $item ) ); ?></span>

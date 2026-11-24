@@ -6,6 +6,15 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.312] - 2026-11-24
+
+### Improved (Single Post Page: Lighthouse Accessibility 100, CLS = 0 & E-E-A-T SEO)
+- **`<main id="content" tabindex="-1">` landmark & skip-link target on `HSW_Widget_Post_Page`.** Changed the outer frontend wrapper of `hsw-post-page` from `<div>` to `<main id="content" tabindex="-1">` (keeping `<div>` inside Elementor editor preview) without redundant `role="main"`.
+- **Hero image & related/sidebar thumbnails (`widgets/class-hsw-widget-post-page.php`).** Added `decoding="sync"`, `sizes="(max-width: 767px) calc(100vw - 32px), 750px"`, `skip-lazy`, `data-no-lazy="1"`, and `_wp_attachment_image_alt` → `get_the_title()` fallback on `.hsw-pp__heroimg`; added the same `alt` fallback plus `sizes`, `loading="lazy"`, and `decoding="async"` on `.hsw-pp__relimg` and `.hsw-pp__popimg`.
+- **Author avatar CLS = 0 & E-E-A-T markup (`widgets/class-hsw-widget-post-page.php`, `assets/css/hsw-post.css`).** Added `skip-lazy`, `data-no-lazy="1"`, `loading="eager"`, `decoding="async"`, and author display-name `alt` on `.hsw-pp__avatar`, stabilized avatar dimensions with `aspect-ratio: 1 / 1; flex-shrink: 0; display: block;`, linked author names in the meta header, author box, and sidebar to `get_author_posts_url()`, and replaced decorative `<h3>` author names in the author box and sidebar with `<div>`.
+- **ISO-8601 `<time datetime>` & updated date (`widgets/class-hsw-widget-post-page.php`).** Rendered the published date inside `<time datetime="DATE_ATOM">` (always Gregorian ISO-8601 via `get_post_datetime()`) and added a «به‌روزرسانی:» `<time datetime="DATE_ATOM">` item whenever `modified > published + 86400`.
+- **GPU-composited reading progress bar & `.hsw-pp__seclink` contrast (`assets/js/hsw-post.js`, `assets/css/hsw-post.css`).** Switched `.hsw-pp__progress > span` from `width` to GPU `transform: scaleX()` (`width: 100%; transform-origin: right center; will-change: transform;`, initial `style="transform:scaleX(0)"`), and darkened `.hsw-pp__seclink` default color to `#3d4250` for WCAG AAA contrast.
+
 ## [1.11.311] - 2026-11-23
 
 ### Fixed & Performance (Archive SEO, LCP, Accessibility & Forced Reflow)

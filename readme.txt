@@ -4,7 +4,7 @@ Tags: elementor, woocommerce, widgets, product loop, rtl, persian
 Requires at least: 6.0
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 1.11.311
+Stable tag: 1.11.312
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,9 @@ HamiShop مجموعه‌ای از ویجت‌های المنتور است که �
 نه. ویجت‌ها، تنظیمات صفحه‌ها و پالت رنگی جای دیگری ذخیره می‌شوند و آپدیت فقط کد را عوض می‌کند. پاک‌سازی کش‌ها در پس‌زمینه و مرحله‌ای انجام می‌شود.
 
 == Changelog ==
+
+= 1.11.312 =
+* بهینه‌سازی جامع ویجت نوشتهٔ تکی (`hsw-post-page`) برای Lighthouse Accessibility 100، CLS = 0 و سئو/E-E-A-T: تبدیل تگ بیرونی به `<main id="content" tabindex="-1">` (در فرانت‌اند)؛ افزودن `decoding="sync"`، `sizes="(max-width: 767px) calc(100vw - 32px), 750px"` و fallback `alt` روی تصویر هیرو؛ تثبیت ابعاد و `skip-lazy`/`data-no-lazy="1"`/`loading="eager"` و `alt` معنادار روی آواتار نویسنده؛ چاپ تاریخ انتشار و تاریخ «به‌روزرسانی» (در صورت گذشت بیش از ۲۴ ساعت) داخل `<time datetime="ISO-8601">` میلادی استاندارد؛ تبدیل `<h3>` نام نویسنده در باکس نویسنده و سایدبار به `<div>` لینک‌دار به آرشیو نویسنده؛ افزودن fallback `alt` و `sizes`/`decoding="async"` روی تصاویر مقالات مرتبط و سایدبار؛ تبدیل انیمیشن نوار پیشرفت مطالعه به GPU `transform: scaleX()`؛ و تیره‌تر کردن کنتراست `.hsw-pp__seclink` به `#3d4250`.
 
 = 1.11.311 =
 * رفع باگ نامرئی شدن مودال «راهنما» در موبایل هنگام وجود `content-visibility: auto` (`.hsw-agd.hsw-vis-auto`) در CSS و JS؛ افزودن ARIA کامل (`role="dialog" aria-modal="true" aria-labelledby`) و تبدیل سوالات موبایل به `<details><summary>` بومی؛ محدودسازی توضیحات آرشیو، باکس راهنما، دکمهٔ موبایل راهنما و اسکیمای FAQPage به صفحهٔ اول (`! is_paged()`) برای جلوگیری از تکرار محتوا در `/page/2/+`؛ تیره‌تر کردن `--hswa-soft-aa` به `#4a505c` برای کنتراست WCAG AAA؛ بهینه‌سازی LCP گرید آرشیو (کارت ۱: `eager` + `fetchpriority="high"` + `decoding="sync"`، کارت ۲: `eager` + `skip-lazy`، کارت ۳+: `lazy`، تصویر دوم هاور فقط روی هاور واقعی دسکتاپ با `data-hsw-hover-src`، و Preload خودکار کارت اول در `HSW_Optimizer`)؛ و حذف Forced Reflow در `hsw-header.js`.

@@ -86,10 +86,17 @@
 
 .hsw-pp__progress > span {
 	display: block;
-	width: 0;
+	width: 100%;
 	height: 100%;
 	background: var(--hsw-pp-accent);
-	transition: width .12s linear;
+	transform: scaleX(0);
+	transform-origin: right center;
+	will-change: transform;
+	transition: transform .12s linear;
+}
+
+[dir="ltr"] .hsw-pp__progress > span {
+	transform-origin: left center;
 }
 
 /* =========================================================================
@@ -290,9 +297,13 @@
 	gap: 9px;
 }
 
-.hsw-pp__avatar {
+.hsw-pp__avatar,
+.hsw-pp__author img.avatar {
+	display: block;
+	flex-shrink: 0;
 	width: 40px;
 	height: 40px;
+	aspect-ratio: 1 / 1;
 	border-radius: 50%;
 	border: 1px solid var(--hsw-pp-line);
 	object-fit: cover;
@@ -826,9 +837,13 @@
 	margin-bottom: 8px;
 }
 
-.hsw-pp__authorboximg {
+.hsw-pp__authorboximg,
+.hsw-pp__ab-ava img.avatar {
+	display: block;
+	flex-shrink: 0;
 	width: 48px;
 	height: 48px;
+	aspect-ratio: 1 / 1;
 	border-radius: 50%;
 	border: 2px solid var(--hsw-pp-soft);
 	object-fit: cover;
@@ -909,7 +924,7 @@
 	padding: 0;
 	border: 0;
 	background: none;
-	color: var(--hsw-pp-accent);
+	color: var(--hsw-pp-seclink-c, #3d4250);
 	font: inherit;
 	font-size: 11.5px;
 	font-weight: 700;
@@ -1390,9 +1405,12 @@
 }
 
 .hsw-pp__sideavatar {
+	display: block;
+	flex-shrink: 0;
 	width: 68px;
 	height: 68px;
-	margin-bottom: 8px;
+	aspect-ratio: 1 / 1;
+	margin: 0 auto 8px;
 	border-radius: 50%;
 	border: 2px solid var(--hsw-pp-soft);
 	object-fit: cover;

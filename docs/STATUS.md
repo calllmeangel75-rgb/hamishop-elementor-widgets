@@ -7,19 +7,19 @@
 
 | مورد | مقدار |
 |---|---|
-| نسخه | **1.11.311** |
-| تاریخ | 2026-11-23 |
+| نسخه | **1.11.312** |
+| تاریخ | 2026-11-24 |
 | کامیت | `pending` |
-| تگ | `v1.11.311` |
-| ریلیز | <https://github.com/calllmeangel75-rgb/hamishop-elementor-widgets/releases/tag/v1.11.311> |
-| ZIP | `release-downloads/hamishop-elementor-widgets-1.11.311.zip` |
-| SHA-256 | `49cc6c6794c4d1afa5370d9dd7028f7939634b061e27822aba52f0df5a929033` |
+| تگ | `v1.11.312` |
+| ریلیز | <https://github.com/calllmeangel75-rgb/hamishop-elementor-widgets/releases/tag/v1.11.312> |
+| ZIP | `release-downloads/hamishop-elementor-widgets-1.11.312.zip` |
+| SHA-256 | `320bc966d9ac0772a420f0101226715cd86578ed3d0fb2e13dc06b2c8ba3e1e1` |
 | تعداد ویجت | **۶۳** (۱۶ اصلی + ۴۷ بخش مستقل) |
 | CI | main و tag سبز |
 
 SHA فایل commit‌شده و فایل دانلودشده از URL ریلیز یکسان است (`cmp`).
 
-## تغییرات از 1.11.279 تا 1.11.311
+## تغییرات از 1.11.279 تا 1.11.312
 
 - **1.11.279:** throttle تأیید ایمیل قبل از مقایسهٔ ایمیل.
 - **1.11.280:** گاتر loop برای Wonder Deals / Popular / Best Sellers.
@@ -54,12 +54,13 @@ SHA فایل commit‌شده و فایل دانلودشده از URL ریلیز 
 - **1.11.309:** رفع خطای «شماره موبایل معتبر نیست.» در صفحهٔ پرداخت (`/payment/`) با پر کردن `$_POST` و `$_REQUEST` قبل از اجرای هوک‌های `woocommerce_checkout_process` و درگاه پرداخت، و استخراج و نرمال‌سازی شماره موبایل از همهٔ منابع حساب کاربری (`billing_phone`، `shipping_phone`، `_hsw_auth_phone`، متاهای افزونه‌های پیامکی و `user_login`) به فرمت ۱۱ رقمی انگلیسی `09xxxxxxxxx`.
 - **1.11.310:** خواندن `alt` تصاویر از `_wp_attachment_image_alt` (با fallback به عنوان محصول/نام برند) در گالری محصول، محصولات مرتبط و لوگوی هدر؛ حذف `role="main"` تودرتو از رپر داخلی صفحهٔ محصول؛ تبدیل `<aside role="dialog">` به `<div role="dialog">` در منو و سبد کشویی؛ بهینه‌سازی ابعاد لوگو (`44x44` / متناسب با عرض لوگو و `'fetchpriority' => false`)؛ کنتراست `#1E222A` روی `#FFFFFF` در `.hsw-hd__searchselect`؛ و غیرفعالسازی خودکار preload فونت `vazirmatn.woff2` وقتی فونت پالت غیر از وزیرمتن است.
 - **1.11.311:** رفع نامرئی شدن مودال راهنمای موبایل هنگام وجود `content-visibility: auto` (`.hsw-agd.hsw-vis-auto`)؛ تکمیل ARIA مودال و تبدیل سوالات موبایل به `<details><summary>` بومی؛ محدودسازی توضیحات آرشیو، راهنما، دکمهٔ موبایل راهنما و اسکیمای FAQPage به صفحهٔ اول (`! is_paged()`)؛ تیره‌تر کردن `--hswa-soft-aa` به `#4a505c` برای WCAG AAA؛ بهینه‌سازی LCP گرید آرشیو (کارت ۱ و ۲، بارگذاری تصویر دوم هاور فقط روی هاور واقعی دسکتاپ با `data-hsw-hover-src`، و Preload خودکار کارت اول در `HSW_Optimizer`)؛ و حذف Forced Reflow در `hsw-header.js`.
+- **1.11.312:** بهینه‌سازی کامل ویجت نوشتهٔ تکی (`hsw-post-page`، `hsw-post.js`، `hsw-post.css`): تگ `<main id="content" tabindex="-1">` در فرانت‌اند؛ `decoding="sync"`، `sizes` و fallback `alt` روی تصویر هیرو و تصاویر مرتبط/سایدبار؛ تثبیت ابعاد و `skip-lazy`/`data-no-lazy="1"`/`loading="eager"` روی آواتار نویسنده (CLS = 0)؛ تگ `<time datetime="ISO-8601">` میلادی استاندارد برای انتشار و «به‌روزرسانی» (پس از ۲۴ ساعت)؛ تبدیل `<h3>` نام نویسنده به `<div>` لینک‌دار به آرشیو نویسنده؛ تبدیل نوار پیشرفت مطالعه به GPU `transform: scaleX()`؛ و کنتراست `#3d4250` روی `.hsw-pp__seclink`.
 
 ## وضعیت تست
 
 | مورد | وضعیت |
 |---|---|
-| CI main/tag روی 1.11.311 | ✅ آمادهٔ پوش |
+| CI main/tag روی 1.11.312 | ✅ آمادهٔ پوش |
 | `php tools/ci-checks.php` | ✅ ۳۰ چک (۳۰ از ۳۰ پاس) |
 | `tests/qa/product-attribute-keys-wp.php` | ✅ ۱۰ چک (استیجینگ محلی) |
 | `register_controls()` همهٔ کلاس‌های ویجت | ✅ بدون خطا |

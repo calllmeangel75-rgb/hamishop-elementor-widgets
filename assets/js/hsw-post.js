@@ -63,7 +63,7 @@
 				}
 
 				percent = Math.max(0, Math.min(100, percent));
-				progress.style.width = percent.toFixed(1) + '%';
+				progress.style.transform = 'scaleX(' + (percent / 100).toFixed(4) + ')';
 			};
 
 			var onScroll = function () {
