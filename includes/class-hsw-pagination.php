@@ -67,12 +67,12 @@ class HSW_Pagination {
 
 		if ( '' === $args['base'] ) {
 			/*
-			 * get_pagenum_link() knows the permalink structure: on a site with
-			 * pretty permalinks it yields `/shop/page/%#%/` directly. Building
-			 * `?paged=` by hand caused a 301 hop (and a bounce back to page 1
-			 * when the canonical URL disagreed).
+			 * get_pagenum_link( ..., false ) returns the raw unescaped URL so
+			 * paginate_links() can parse multi-parameter query strings (such as
+			 * `/?s=...&post_type=product`) without splitting `&#038;` into a
+			 * broken `#038;post_type` key/fragment.
 			 */
-			$args['base'] = str_replace( 999999999, '%#%', esc_url( get_pagenum_link( 999999999 ) ) );
+			$args['base'] = str_replace( 999999999, '%#%', esc_url_raw( remove_query_arg( 'add-to-cart', get_pagenum_link( 999999999, false ) ) ) );
 		}
 
 		$links = paginate_links(
@@ -84,8 +84,8 @@ class HSW_Pagination {
 				'prev_next' => true,
 				'prev_text' => '<span class="hsw-sr-only">' . esc_html__( 'صفحه قبل', 'hamishop-elementor-widgets' ) . '</span>' . HSW_Helpers::icon( 'chevron_right' ),
 				'next_text' => '<span class="hsw-sr-only">' . esc_html__( 'صفحه بعد', 'hamishop-elementor-widgets' ) . '</span>' . HSW_Helpers::icon( 'chevron_left' ),
-				'format'    => '?paged=%#%',
-				'add_args'  => $args['add_args'],
+				'format'    => '',
+				'add_args'  => ! empty( $args['add_args'] ) ? $args['add_args'] : false,
 				'base'      => $args['base'],
 			)
 		);
@@ -149,7 +149,8 @@ class HSW_Pagination {
 		if ( ! preg_match( '#<a[^>]*href="([^"]+)"[^>]*>(.*)</a>#s', $link, $m ) ) {
 			return '';
 		}
-		return '<a class="hsw-pg__arrow hsw-pg__arrow--' . esc_attr( $dir ) . '" href="' . esc_url( $m[1] ) . '" aria-label="' . esc_attr( 'prev' === $dir ? __( 'صفحه قبل', 'hamishop-elementor-widgets' ) : __( 'صفحه بعد', 'hamishop-elementor-widgets' ) ) . '">' . $m[2] . '</a>';
+		$href = esc_url( html_entity_decode( $m[1], ENT_QUOTES, 'UTF-8' ) );
+		return '<a class="hsw-pg__arrow hsw-pg__arrow--' . esc_attr( $dir ) . '" href="' . $href . '" aria-label="' . esc_attr( 'prev' === $dir ? __( 'صفحه قبل', 'hamishop-elementor-widgets' ) : __( 'صفحه بعد', 'hamishop-elementor-widgets' ) ) . '">' . $m[2] . '</a>';
 	}
 
 	/**
@@ -162,8 +163,9 @@ class HSW_Pagination {
 		if ( ! preg_match( '#<a[^>]*href="([^"]+)"[^>]*>(.*)</a>#s', $link, $m ) ) {
 			return '';
 		}
-		$num = (int) trim( wp_strip_all_tags( $m[2] ) );
-		return '<a class="hsw-pg__num" href="' . esc_url( $m[1] ) . '">' . HSW_Helpers::fa_num( $num ) . '</a>';
+		$href = esc_url( html_entity_decode( $m[1], ENT_QUOTES, 'UTF-8' ) );
+		$num  = (int) trim( wp_strip_all_tags( $m[2] ) );
+		return '<a class="hsw-pg__num" href="' . $href . '">' . HSW_Helpers::fa_num( $num ) . '</a>';
 	}
 
 	/**
@@ -199,7 +201,7 @@ class HSW_Pagination {
 			'var loop=a.closest(".hsw-a")||document.querySelector(".hsw-loop, ul.products");' .
 			'if(loop){loop.classList.add("is-pg-leaving");}' .
 			'a.closest(".hsw-pg").classList.add("is-leaving");' .
-			'setTimeout(function(){window.location.href=a.getAttribute("href");},170);e.preventDefault();});' .
+			'setTimeout(function(){window.location.href=a.href;},170);e.preventDefault();});' .
 			'})();</script>';
 	}
 }

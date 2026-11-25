@@ -140,7 +140,7 @@ class HSW_Widget_Header_GC extends HSW_Header_Base {
 				'type'        => Controls_Manager::TEXT,
 				'default'     => '',
 				'label_block' => true,
-				'description' => __( 'با فاصلهٔ حروف باز و فونت مونو نوشته می‌شود؛ مثلاً GILACLICK. خالی = نمایش داده نمی‌شود.', 'hamishop-elementor-widgets' ),
+				'description' => __( 'با فاصلهٔ حروف باز و فونت مونو نوشته می‌شود؛ مثلاً HAMISHOP. خالی = نمایش داده نمی‌شود.', 'hamishop-elementor-widgets' ),
 			)
 		);
 

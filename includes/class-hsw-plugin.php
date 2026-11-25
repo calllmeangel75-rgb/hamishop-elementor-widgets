@@ -126,14 +126,10 @@ final class HSW_Plugin {
                 if ( ! is_user_logged_in() ) {
                         return (string) $submit_field;
                 }
-                $post_id = isset( $args['post_id'] ) ? (int) $args['post_id'] : (int) get_the_ID();
-                if ( ! $post_id ) {
-                        return (string) $submit_field;
-                }
                 if ( false !== strpos( (string) $submit_field, 'name="hsw_comment_nonce"' ) ) {
                         return (string) $submit_field;
                 }
-                $nonce = wp_create_nonce( 'hsw_submit_comment_' . $post_id );
+                $nonce = wp_create_nonce( 'hsw_submit_comment' );
                 return (string) $submit_field . '<input type="hidden" name="hsw_comment_nonce" value="' . esc_attr( $nonce ) . '">';
         }
 
@@ -200,7 +196,7 @@ final class HSW_Plugin {
                         $comment_nonce = isset( $_POST['hsw_comment_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['hsw_comment_nonce'] ) ) : '';
                         $rest_nonce    = isset( $_SERVER['HTTP_X_WP_NONCE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_WP_NONCE'] ) ) : '';
                         $core_nonce    = isset( $_POST['_wp_unfiltered_html_comment'] ) ? sanitize_text_field( wp_unslash( $_POST['_wp_unfiltered_html_comment'] ) ) : '';
-                        $nonce_ok      = ( '' !== $comment_nonce && wp_verify_nonce( $comment_nonce, 'hsw_submit_comment_' . $post_id ) )
+                        $nonce_ok      = ( '' !== $comment_nonce && ( wp_verify_nonce( $comment_nonce, 'hsw_submit_comment' ) || wp_verify_nonce( $comment_nonce, 'hsw_submit_comment_' . $post_id ) ) )
                                 || ( '' !== $rest_nonce && wp_verify_nonce( $rest_nonce, 'wp_rest' ) )
                                 || ( '' !== $core_nonce && wp_verify_nonce( $core_nonce, 'unfiltered-html-comment_' . $post_id ) );
                         if ( ! $nonce_ok ) {

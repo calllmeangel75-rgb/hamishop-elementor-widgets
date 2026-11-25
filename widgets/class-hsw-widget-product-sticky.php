@@ -222,10 +222,13 @@ class HSW_Widget_Product_Sticky extends HSW_Product_Base {
                 $is_fixed = ( 'yes' === ( $s['sticky_fixed'] ?? 'yes' ) );
                 $static   = $is_fixed ? '' : ' style="position:static"';
 
-                /* Same lock as the purchase box: no colour picked, no add. */
-                $need_picks = ( ! $cfp && $product ) ? $this->pickable_attributes( $product ) : array();
+                /* Same lock as the purchase box: no colour picked, no add; OOS disables natively. */
+                $is_oos     = ( ! $demo && ! $in_stock && ! $cfp );
+                $need_picks = ( ! $demo && ! $cfp && ! $is_oos && $product ) ? $this->pickable_attributes( $product ) : array();
                 $lock_class = $need_picks ? ' is-locked' : '';
-                $lock_attr  = $need_picks ? ' aria-disabled="true" data-hsw-need-attr="' . esc_attr( $need_picks[0]['label'] ) . '"' : '';
+                $lock_attr  = $is_oos
+                        ? ' disabled aria-disabled="true"'
+                        : ( $need_picks ? ' aria-disabled="true" data-hsw-need-attr="' . esc_attr( $need_picks[0]['label'] ) . '"' : '' );
                 ?>
                 <aside class="<?php echo esc_attr( $classes ); ?>" data-hsw-product="<?php echo esc_attr( $pid ); ?>"<?php echo $cfp ? ' data-hsw-cfp="1"' : ''; ?><?php echo $static; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- hardcoded static attribute. ?>>
                         <div class="hsw-psticky__inner">

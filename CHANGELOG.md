@@ -6,6 +6,14 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.316] - 2026-11-25
+
+### Fixed & Polished (Search Pagination, OOS Button `disabled` & Neutral Brand Hint)
+- **Fixed `#038;post_type=product` double-escaping in search & filtered archive pagination (`includes/class-hsw-pagination.php`, `widgets/class-hsw-widget-archive-pagination.php`).** Passed raw unescaped `get_pagenum_link( 999999999, false )` wrapped in `esc_url_raw( remove_query_arg( 'add-to-cart', ... ) )` to `paginate_links()`, decoded HTML entities on extracted `href` values before single `esc_url()` in `arrow()`/`number()`, switched script navigation to `a.href`, and removed dead unused `paginate_links()` code in `HSW_Widget_Archive_Pagination`.
+- **Native `disabled` state on out-of-stock product purchase & sticky buttons (`widgets/class-hsw-widget-product-purchase.php`, `widgets/class-hsw-widget-product-sticky.php`, `assets/js/hsw-product.js`).** Rendered `disabled aria-disabled="true"` on `.hsw-ppurch__cart` and `.hsw-psticky__cart` plus visible `<p class="hsw-ppurch__oos">` when out of stock on initial load, and synchronized `btn.disabled` + `aria-disabled` across variations in `hsw-product.js`.
+- **Neutral brand example in GC Header control description (`widgets/class-hsw-widget-header-gc.php`, `languages/hamishop-elementor-widgets.pot`).** Replaced `GILACLICK` example in `brand_en` description with `HAMISHOP` and regenerated `.pot`.
+- **CI regression check (`tools/ci-checks.php`).** Added check `6m` verifying raw pagination base, OOS `disabled` attribute, and neutral brand hint in `header-gc` and `.pot`.
+
 ## [1.11.315] - 2026-11-25
 
 ### Security, Performance, Accessibility & Multi-Site Hardening

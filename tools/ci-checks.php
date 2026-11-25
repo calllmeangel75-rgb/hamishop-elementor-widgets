@@ -507,6 +507,25 @@ hsw_ci(
 	$otp_weak ? 'wp_rand OTP in: ' . implode( ', ', $otp_weak ) : 'verified'
 );
 
+/* ---------------------------------------------------------------------
+ * 6m) Raw pagenum base in pagination, native disabled on OOS purchase,
+ *     and neutral brand hint in header-gc + POT
+ * ------------------------------------------------------------------- */
+$pg_php     = (string) file_get_contents( $root . '/includes/class-hsw-pagination.php' );
+$purch_php  = (string) file_get_contents( $root . '/widgets/class-hsw-widget-product-purchase.php' );
+$hgc_php    = (string) file_get_contents( $root . '/widgets/class-hsw-widget-header-gc.php' );
+$pot_txt    = is_file( $root . '/languages/hamishop-elementor-widgets.pot' ) ? (string) file_get_contents( $root . '/languages/hamishop-elementor-widgets.pot' ) : '';
+$polish_ok  = false !== strpos( $pg_php, 'get_pagenum_link( 999999999, false )' )
+	&& false === strpos( $pg_php, 'esc_url( get_pagenum_link(' )
+	&& false !== strpos( $purch_php, 'disabled aria-disabled="true"' )
+	&& false === stripos( $hgc_php, 'GILACLICK' )
+	&& false === stripos( $pot_txt, 'GILACLICK' );
+hsw_ci(
+	'polish: raw pagination base, OOS button disabled, neutral header-gc hint',
+	$polish_ok,
+	$polish_ok ? 'verified' : 'check class-hsw-pagination.php, class-hsw-widget-product-purchase.php, header-gc or .pot'
+);
+
 /* -------------------------------------------------------------------------
  * 7) Documentation set
  * ---------------------------------------------------------------------- */

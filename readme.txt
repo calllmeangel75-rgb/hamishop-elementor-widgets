@@ -4,7 +4,7 @@ Tags: elementor, woocommerce, widgets, product loop, rtl, persian
 Requires at least: 6.0
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 1.11.315
+Stable tag: 1.11.316
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,11 @@ HamiShop مجموعه‌ای از ویجت‌های المنتور است که �
 نه. ویجت‌ها، تنظیمات صفحه‌ها و پالت رنگی جای دیگری ذخیره می‌شوند و آپدیت فقط کد را عوض می‌کند. پاک‌سازی کش‌ها در پس‌زمینه و مرحله‌ای انجام می‌شود.
 
 == Changelog ==
+
+= 1.11.316 =
+* رفع باگ خراب شدن پارامتر `post_type=product` (`#038;post_type=product`) در صفحه‌بندی نتایج جست‌وجو و فیلترهای چندپارامتری آرشیو (`HSW_Pagination::render()` با `get_pagenum_link( 999999999, false )` و `html_entity_decode()` پیش از `esc_url()`، و حذف کد بلااستفاده در `HSW_Widget_Archive_Pagination`).
+* افزودن صفت بومی `disabled` (همراه با `aria-disabled="true"` و نمایش فوری پیام ناموجودی) به دکمهٔ خرید `.hsw-ppurch__cart` و `.hsw-psticky__cart` در محصولات ناموجود و همگام‌سازی خودکار آن هنگام تغییر واریاسیون در `hsw-product.js`.
+* خنثی‌سازی مثال راهنمای فیلد زیرنام برند در ویجت هدر GC (`مثلاً HAMISHOP`) و بازسازی فایل ترجمه `.pot`.
 
 = 1.11.315 =
 * سخت‌سازی امنیتی، کش، دسترس‌پذیری و تجربه کاربری پیش از استقرار چندسایتی:

@@ -1468,7 +1468,7 @@ class HSW_Widget_Post_Page extends HSW_Blog_Base {
 				// Supply the admin-post action (and CSRF nonce for logged-in users) for the native form too.
 				$hidden_fields = '<input type="hidden" name="action" value="hsw_submit_comment">';
 				if ( is_user_logged_in() && false === strpos( $form_html, 'name="hsw_comment_nonce"' ) ) {
-					$hidden_fields .= '<input type="hidden" name="hsw_comment_nonce" value="' . esc_attr( wp_create_nonce( 'hsw_submit_comment_' . (int) $post->ID ) ) . '">';
+					$hidden_fields .= '<input type="hidden" name="hsw_comment_nonce" value="' . esc_attr( wp_create_nonce( 'hsw_submit_comment' ) ) . '">';
 				}
 				$form_html = preg_replace( '/(<form\b[^>]*>)/i', '$1' . $hidden_fields, $form_html, 1 );
 				echo $form_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- native comment_form markup.

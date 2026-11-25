@@ -1740,7 +1740,7 @@ abstract class HSW_Product_Base extends HSW_Widget_Base {
                 $html = preg_replace( '/<div id="respond" class="comment-respond">/', '<div id="' . esc_attr( $uid . '-respond' ) . '" class="comment-respond hsw-review-respond">', $html, 1 );
                 $html = preg_replace( '/<form\\b/', '<form data-hsw-ajax-url="' . esc_url( admin_url( 'admin-ajax.php' ) ) . '"', $html, 1 );
                 if ( is_user_logged_in() && false === strpos( $html, 'name="hsw_comment_nonce"' ) ) {
-                        $nonce_input = '<input type="hidden" name="hsw_comment_nonce" value="' . esc_attr( wp_create_nonce( 'hsw_submit_comment_' . (int) $product->get_id() ) ) . '">';
+                        $nonce_input = '<input type="hidden" name="hsw_comment_nonce" value="' . esc_attr( wp_create_nonce( 'hsw_submit_comment' ) ) . '">';
                         $html        = preg_replace( '/(<form\b[^>]*>)/i', '$1' . $nonce_input, $html, 1 );
                 }
 		$html = str_replace( array( "id='comment_post_ID'", 'id="comment_post_ID"' ), 'id="' . esc_attr( $uid . '-comment-post-id' ) . '"', $html );

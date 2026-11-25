@@ -349,10 +349,13 @@ class HSW_Widget_Product_Purchase extends HSW_Product_Base {
                  * "any colour". The button therefore starts locked and the JS
                  * unlocks it once every picker group has a value.
                  */
-                $need_picks = ( ! $demo && $product && ! $cfp ) ? $this->pickable_attributes( $product ) : array();
+                $is_oos     = ( ! $demo && ! $in_stock && ! $cfp );
+                $need_picks = ( ! $demo && $product && ! $cfp && ! $is_oos ) ? $this->pickable_attributes( $product ) : array();
                 $lock_attr  = '';
                 $lock_class = '';
-                if ( $need_picks ) {
+                if ( $is_oos ) {
+                        $lock_attr = ' disabled aria-disabled="true"';
+                } elseif ( $need_picks ) {
                         $lock_class = ' is-locked';
                         $lock_attr  = ' aria-disabled="true" data-hsw-need-attr="' . esc_attr( $need_picks[0]['label'] ) . '"';
                 }
@@ -492,7 +495,7 @@ class HSW_Widget_Product_Purchase extends HSW_Product_Base {
                          * variation's stock state and the click still answers.
                          */
                         ?>
-                        <p class="hsw-ppurch__oos" data-hsw-oos hidden><?php esc_html_e( 'این محصول در حال حاضر موجود نیست.', 'hamishop-elementor-widgets' ); ?></p>
+                        <p class="hsw-ppurch__oos" data-hsw-oos<?php echo $is_oos ? '' : ' hidden'; ?>><?php esc_html_e( 'این محصول در حال حاضر موجود نیست.', 'hamishop-elementor-widgets' ); ?></p>
                         <?php if ( 'yes' === ( $s['show_assure'] ?? 'yes' ) ) : ?>
                         <div class="hsw-ppurch__assure">
                                 <?php foreach ( $assure as $item ) : ?>

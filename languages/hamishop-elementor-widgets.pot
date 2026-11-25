@@ -1287,8 +1287,8 @@ msgstr ""
 #: includes/class-hsw-cart-drawer.php:38
 #: widgets/class-hsw-widget-cart-items.php:461
 #: widgets/class-hsw-widget-cart-items.php:549
-#: widgets/class-hsw-widget-product-purchase.php:465
-#: widgets/class-hsw-widget-product-sticky.php:261
+#: widgets/class-hsw-widget-product-purchase.php:468
+#: widgets/class-hsw-widget-product-sticky.php:264
 msgid "افزایش تعداد"
 msgstr ""
 
@@ -1964,7 +1964,7 @@ msgstr ""
 msgid "این محصول در حال حاضر موجود نیست"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-purchase.php:495
+#: widgets/class-hsw-widget-product-purchase.php:498
 #: widgets/class-hsw-widget-product-variants.php:412
 msgid "این محصول در حال حاضر موجود نیست."
 msgstr ""
@@ -2081,7 +2081,7 @@ msgid "با غیرفعال کردن هر بخش، لینک آن از منو حذ
 msgstr ""
 
 #: widgets/class-hsw-widget-header-gc.php:143
-msgid "با فاصلهٔ حروف باز و فونت مونو نوشته می‌شود؛ مثلاً GILACLICK. خالی = نمایش داده نمی‌شود."
+msgid "با فاصلهٔ حروف باز و فونت مونو نوشته می‌شود؛ مثلاً HAMISHOP. خالی = نمایش داده نمی‌شود."
 msgstr ""
 
 #: widgets/class-hsw-widget-header-store.php:166
@@ -3810,8 +3810,8 @@ msgstr ""
 #: includes/class-hsw-invoice.php:374
 #: includes/trait-hsw-product-page-style-parts-3.php:26
 #: widgets/class-hsw-widget-cart-items.php:470
-#: widgets/class-hsw-widget-product-purchase.php:472
-#: widgets/class-hsw-widget-product-sticky.php:264
+#: widgets/class-hsw-widget-product-purchase.php:475
+#: widgets/class-hsw-widget-product-sticky.php:267
 msgid "تعداد"
 msgstr ""
 
@@ -4265,13 +4265,13 @@ msgstr ""
 #: includes/class-hsw-widget-base.php:863
 #: includes/class-hsw-widget-base.php:3194
 #: widgets/class-hsw-widget-archive-grid.php:87
-#: widgets/class-hsw-widget-product-purchase.php:447
-#: widgets/class-hsw-widget-product-sticky.php:248
+#: widgets/class-hsw-widget-product-purchase.php:450
+#: widgets/class-hsw-widget-product-sticky.php:251
 msgid "تومان"
 msgstr ""
 
 #: includes/class-hsw-product-base.php:374
-#: widgets/class-hsw-widget-product-purchase.php:444
+#: widgets/class-hsw-widget-product-purchase.php:447
 msgid "تومان تخفیف"
 msgstr ""
 
@@ -5101,8 +5101,8 @@ msgstr ""
 msgid "حذف از سبد"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-purchase.php:476
-#: widgets/class-hsw-widget-product-sticky.php:268
+#: widgets/class-hsw-widget-product-purchase.php:479
+#: widgets/class-hsw-widget-product-sticky.php:271
 msgid "حذف از سبد خرید"
 msgstr ""
 
@@ -5460,7 +5460,7 @@ msgid "خرید"
 msgstr ""
 
 #: widgets/class-hsw-widget-product-purchase.php:96
-#: widgets/class-hsw-widget-product-purchase.php:360
+#: widgets/class-hsw-widget-product-purchase.php:363
 #: widgets/class-hsw-widget-product-sticky.php:61
 #: widgets/class-hsw-widget-product-sticky.php:190
 msgid "خرید آنلاین"
@@ -8621,7 +8621,7 @@ msgstr ""
 msgid "صفت (ویژگی)"
 msgstr ""
 
-#: widgets/class-hsw-widget-archive-pagination.php:122
+#: widgets/class-hsw-widget-archive-pagination.php:92
 msgid "صفحه %1$s از %2$s"
 msgstr ""
 
@@ -8631,9 +8631,7 @@ msgid "صفحه اصلی"
 msgstr ""
 
 #: includes/class-hsw-pagination.php:86
-#: includes/class-hsw-pagination.php:152
-#: widgets/class-hsw-widget-archive-pagination.php:96
-#: widgets/class-hsw-widget-archive-pagination.php:107
+#: includes/class-hsw-pagination.php:153
 msgid "صفحه بعد"
 msgstr ""
 
@@ -8646,9 +8644,7 @@ msgid "صفحه تشکر با جزئیات سفارش، تحویل و مراحل
 msgstr ""
 
 #: includes/class-hsw-pagination.php:85
-#: includes/class-hsw-pagination.php:152
-#: widgets/class-hsw-widget-archive-pagination.php:95
-#: widgets/class-hsw-widget-archive-pagination.php:110
+#: includes/class-hsw-pagination.php:153
 msgid "صفحه قبل"
 msgstr ""
 
@@ -9828,7 +9824,7 @@ msgid "فعال‌سازی ورود دوعاملی"
 msgstr ""
 
 #: widgets/class-hsw-widget-product-purchase.php:64
-#: widgets/class-hsw-widget-product-purchase.php:384
+#: widgets/class-hsw-widget-product-purchase.php:387
 msgid "فعلاً ناموجود"
 msgstr ""
 
@@ -10244,7 +10240,7 @@ msgstr ""
 #: widgets/class-hsw-widget-archive-grid.php:292
 #: widgets/class-hsw-widget-product-page.php:276
 #: widgets/class-hsw-widget-product-purchase.php:197
-#: widgets/class-hsw-widget-product-purchase.php:430
+#: widgets/class-hsw-widget-product-purchase.php:433
 #: widgets/class-hsw-widget-product-sticky.php:94
 msgid "قیمت"
 msgstr ""
@@ -11438,7 +11434,7 @@ msgstr ""
 msgid "محدوده قیمت کالاهای این آرشیو از %1$s تا %2$s %3$s است؛ با اسلایدر قیمت می‌توانید بودجه خود را دقیق‌تر تعیین کنید."
 msgstr ""
 
-#: widgets/class-hsw-widget-product-sticky.php:283
+#: widgets/class-hsw-widget-product-sticky.php:286
 msgid "محصول با موفقیت به سبد خرید اضافه شد"
 msgstr ""
 
@@ -11765,7 +11761,7 @@ msgstr ""
 msgid "مشاهده سایر مقالات نویسنده"
 msgstr ""
 
-#: widgets/class-hsw-widget-product-sticky.php:285
+#: widgets/class-hsw-widget-product-sticky.php:288
 msgid "مشاهده سبد"
 msgstr ""
 
@@ -15181,8 +15177,8 @@ msgstr ""
 #: includes/class-hsw-cart-drawer.php:37
 #: widgets/class-hsw-widget-cart-items.php:471
 #: widgets/class-hsw-widget-cart-items.php:552
-#: widgets/class-hsw-widget-product-purchase.php:473
-#: widgets/class-hsw-widget-product-sticky.php:265
+#: widgets/class-hsw-widget-product-purchase.php:476
+#: widgets/class-hsw-widget-product-sticky.php:268
 msgid "کاهش تعداد"
 msgstr ""
 

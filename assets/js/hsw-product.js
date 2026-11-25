@@ -96,7 +96,9 @@
 					btn.setAttribute('aria-disabled', 'true');
 					btn.setAttribute('data-hsw-need-attr', missing);
 				} else {
-					btn.removeAttribute('aria-disabled');
+					if (!btn.disabled && !scope.classList.contains('is-oos')) {
+						btn.removeAttribute('aria-disabled');
+					}
 					btn.removeAttribute('data-hsw-need-attr');
 				}
 			});
@@ -181,6 +183,7 @@
 				if (save) { save.style.display = 'none'; }
 				if (off) { off.style.display = 'none'; }
 				root.querySelectorAll('[data-hsw-add]').forEach(function (btn) {
+					btn.disabled = false;
 					btn.classList.add('is-locked');
 					btn.setAttribute('aria-disabled', 'true');
 					btn.setAttribute('data-hsw-unavailable', 'incomplete' === deadKind ? 'incomplete' : '1');
@@ -211,9 +214,18 @@
 					off.textContent = fa(variation.discount) + '٪';
 					off.style.display = (variation.discount > 0) ? '' : 'none';
 				}
-				root.classList.toggle('is-oos', !variation.in_stock);
+				var oos = !variation.in_stock;
+				root.classList.toggle('is-oos', oos);
+				root.querySelectorAll('[data-hsw-add]').forEach(function (btn) {
+					btn.disabled = oos;
+					if (oos) {
+						btn.setAttribute('aria-disabled', 'true');
+					} else if (!btn.classList.contains('is-locked')) {
+						btn.removeAttribute('aria-disabled');
+					}
+				});
 				var oosNote = root.querySelector('[data-hsw-oos]');
-				if (oosNote) { oosNote.hidden = !!variation.in_stock; }
+				if (oosNote) { oosNote.hidden = !oos; }
 			}
 			/*
 			 * Gallery image swap. The gallery is a sibling widget on the page, not
