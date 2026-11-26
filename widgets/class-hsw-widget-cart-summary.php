@@ -492,6 +492,22 @@ class HSW_Widget_Cart_Summary extends HSW_Cart_Base {
                 $free_lbl   = $this->opt( 'free_label', __( 'رایگان', 'hamishop-elementor-widgets' ) );
                 $next_url   = ! empty( $s['next_url']['url'] ) ? (string) $s['next_url']['url'] : $this->checkout_url();
                 $stock_errs = ( ! $demo && class_exists( 'HSW_Cart_Actions' ) ) ? array_values( \HSW_Cart_Actions::cart_stock_errors() ) : array();
+
+                /*
+                 * Minimum order amount: this template is the cart page's own «continue»
+                 * button and never runs `woocommerce_check_cart_items`, so the rule is
+                 * asked once here — the same call the `hsw_check_cart_stock` endpoint
+                 * answers with — and joins the stock-error slot: same red note, same
+                 * `data-hsw-stock-error` guard that stops the button. Stock errors stay
+                 * first. Off means nothing runs (the class is not even loaded).
+                 */
+                if ( ! $demo && class_exists( 'HSW_Min_Order' ) ) {
+                        $min_order_err = \HSW_Min_Order::current_error();
+                        if ( '' !== $min_order_err ) {
+                                $stock_errs[] = $min_order_err;
+                        }
+                }
+
                 $stock_err  = ! empty( $stock_errs ) ? (string) $stock_errs[0] : '';
                 $stock_attr = '' !== $stock_err ? ' data-hsw-stock-error="' . esc_attr( $stock_err ) . '"' : '';
                 ?>

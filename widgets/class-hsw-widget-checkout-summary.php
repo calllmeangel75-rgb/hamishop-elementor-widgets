@@ -427,6 +427,19 @@ class HSW_Widget_Checkout_Summary extends HSW_Checkout_Base {
                  */
                 $has_next_step = ! empty( $s['next_url']['url'] ) || $this->has_pay_step();
                 $stock_errs    = ( ! $this->is_demo() && class_exists( 'HSW_Cart_Actions' ) ) ? array_values( \HSW_Cart_Actions::cart_stock_errors() ) : array();
+
+                /*
+                 * Minimum order amount: the same rule fills the same slot on this page,
+                 * so «ادامه و ورود به مرحله پرداخت» is stopped here instead of on the
+                 * payment click. Stock errors stay first; nothing runs while off.
+                 */
+                if ( ! $this->is_demo() && class_exists( 'HSW_Min_Order' ) ) {
+                        $min_order_err = \HSW_Min_Order::current_error();
+                        if ( '' !== $min_order_err ) {
+                                $stock_errs[] = $min_order_err;
+                        }
+                }
+
                 $stock_err     = ! empty( $stock_errs ) ? (string) $stock_errs[0] : '';
 
                 $cta_attr = ' data-has-address="' . ( $has_address ? '1' : '0' ) . '"'

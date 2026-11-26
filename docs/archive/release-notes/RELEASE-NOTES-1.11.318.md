@@ -10,6 +10,10 @@
 
 Where to enable: HamiShop ← کنترل ویجت‌ها ← گروه «ارسال رایگان». If an older snippet still enforces a minimum in `hello-child/functions.php`, disable it by hand — otherwise both rules run.
 
+## Fixed — the cart page showed nothing
+
+- The HSW cart and checkout templates never run `woocommerce_check_cart_items`, so the message only came from the final click (409) and the «continue» buttons stayed active. `widgets/class-hsw-widget-cart-summary.php` and `widgets/class-hsw-widget-checkout-summary.php` now call `HSW_Min_Order::current_error()` — the same helper `ajax_check_cart_stock()` answers with — and append the message to the stock-error slot they already render: same red note, same `data-hsw-stock-error` attribute that `hsw-cart.js` / `hsw-checkout.js` read to toast it on load and stop the button. No new endpoint, no new request, no change to the 409 body, its order or the stock behaviour; with the switch off the class is not loaded.
+
 ## Fixed — shipping cost that was not calculated yet
 
 - With «احتساب هزینهٔ ارسال» on and no chosen/calculated rate, the tick used to add 0 and compare the basket without delivery, blocking customers who would pass. The rule now classifies the shipping row with `HSW_Shipping_State::for_cart()` and only compares once the cost is known: `pending`/`unavailable` return no error (the checkout decides), `none` is 0, `amount` is the calculated cost, and `free` uses the chosen rate's own cost so a fallback rate picked in the REST complete route is still counted.
