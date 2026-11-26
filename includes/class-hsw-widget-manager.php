@@ -827,6 +827,27 @@ final class HSW_Widget_Manager {
 			)
 		);
 
+		/*
+		 * Minimum order amount: one option that holds the whole feature
+		 * (`enabled`, `amount`, `with_shipping`, `after_discount`). One autoloaded
+		 * row, one lookup — no option per switch.
+		 */
+		register_setting(
+			'hsw_widgets_group',
+			'hsw_min_order',
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( __CLASS__, 'sanitize_min_order' ),
+				'default'           => array(
+					'enabled'        => 'no',
+					'amount'         => 0,
+					'with_shipping'  => 'no',
+					'after_discount' => 'yes',
+				),
+				'show_in_rest'      => false,
+			)
+		);
+
 		foreach ( array( 'hsw_404_title', 'hsw_404_text', 'hsw_404_cta', 'hsw_404_home', 'hsw_404_search_ph' ) as $hsw_404_key ) {
 			register_setting(
 				'hsw_widgets_group',
@@ -886,6 +907,39 @@ final class HSW_Widget_Manager {
 		$value = (float) str_replace( array( ',', '٬', ' ' ), '', (string) $input );
 
 		return $value > 0 ? $value : 0;
+	}
+
+	/**
+	 * Minimum order amount: one array, each half sanitized on its own.
+	 *
+	 * The amount, shipping and discount rows are disabled while the switch is
+	 * off, and a disabled input is not posted at all — so a missing key means
+	 * «the owner could not edit it», not «set it to zero». Keeping the stored
+	 * value means switching the feature off and on again does not lose the
+	 * number.
+	 *
+	 * @param mixed $input Raw input.
+	 * @return array
+	 */
+	public static function sanitize_min_order( $input ) {
+		$input = is_array( $input ) ? $input : array();
+		$prev  = get_option( 'hsw_min_order', array() );
+		$prev  = is_array( $prev ) ? $prev : array();
+
+		$amount = ( isset( $input['amount'] ) && is_scalar( $input['amount'] ) )
+			? (float) HSW_Helpers::en_num( wp_unslash( (string) $input['amount'] ) )
+			: (float) ( isset( $prev['amount'] ) ? $prev['amount'] : 0 );
+
+		return array(
+			'enabled'        => ( isset( $input['enabled'] ) && 'yes' === $input['enabled'] ) ? 'yes' : 'no',
+			'amount'         => $amount > 0 ? $amount : 0,
+			'with_shipping'  => isset( $input['with_shipping'] )
+				? ( 'yes' === $input['with_shipping'] ? 'yes' : 'no' )
+				: ( isset( $prev['with_shipping'] ) && 'yes' === $prev['with_shipping'] ? 'yes' : 'no' ),
+			'after_discount' => isset( $input['after_discount'] )
+				? ( 'yes' === $input['after_discount'] ? 'yes' : 'no' )
+				: ( ! isset( $prev['after_discount'] ) || 'yes' === $prev['after_discount'] ? 'yes' : 'no' ),
+		);
 	}
 
 	/**
@@ -1416,6 +1470,69 @@ final class HSW_Widget_Manager {
 										<input type="number" min="0" step="1000" name="<?php echo esc_attr( HSW_Free_Shipping::OPTION ); ?>" value="<?php echo esc_attr( (string) (int) HSW_Free_Shipping::threshold() ); ?>" class="small-text" dir="ltr" />
 									</span>
 								</div>
+
+								<?php
+								/*
+								 * حداقل مبلغ سفارش: سوییچ، مبلغ و دو تیک «چه چیزی سنجیده شود».
+								 * همه در یک آرایه ذخیره می‌شوند تا یک ردیف autoload و یک کوئری داشته باشیم.
+								 */
+								$hsw_min_order = get_option( 'hsw_min_order', array() );
+								$hsw_min_order = wp_parse_args(
+									is_array( $hsw_min_order ) ? $hsw_min_order : array(),
+									array(
+										'enabled'        => 'no',
+										'amount'         => 0,
+										'with_shipping'  => 'no',
+										'after_discount' => 'yes',
+									)
+								);
+								?>
+
+								<label class="hsw-wm-row hsw-wm-row--field" for="hsw-min-order-on">
+									<span class="hsw-wm-rowtext">
+										<strong><?php esc_html_e( 'حداقل مبلغ سفارش', 'hamishop-elementor-widgets' ); ?></strong>
+										<small><?php esc_html_e( 'سبد خرید زیر این مبلغ اجازهٔ رفتن به مرحلهٔ پرداخت را ندارد. پیش‌فرض خاموش است.', 'hamishop-elementor-widgets' ); ?></small>
+									</span>
+									<span class="hsw-wm-switch">
+										<input type="hidden" name="hsw_min_order[enabled]" value="no" />
+										<input type="checkbox" id="hsw-min-order-on" name="hsw_min_order[enabled]" value="yes" <?php checked( 'yes', $hsw_min_order['enabled'] ); ?> />
+										<span class="hsw-wm-track" aria-hidden="true"></span>
+									</span>
+								</label>
+
+								<div class="hsw-wm-row hsw-wm-row--field" data-hsw-depends="hsw-min-order-on">
+									<span class="hsw-wm-rowtext">
+										<strong><?php esc_html_e( 'مبلغ حداقل (تومان)', 'hamishop-elementor-widgets' ); ?></strong>
+										<small><?php esc_html_e( 'صفر یعنی غیرفعال. مشتری‌ای که در پروفایلش مبلغ اختصاصی دارد، عدد خودش را جایگزین می‌کند.', 'hamishop-elementor-widgets' ); ?></small>
+									</span>
+									<span class="hsw-wm-field">
+										<input type="number" min="0" step="1000" name="hsw_min_order[amount]" value="<?php echo esc_attr( (string) (int) $hsw_min_order['amount'] ); ?>" class="small-text" dir="ltr" />
+									</span>
+								</div>
+
+								<label class="hsw-wm-row hsw-wm-row--field" for="hsw-min-order-ship" data-hsw-depends="hsw-min-order-on">
+									<span class="hsw-wm-rowtext">
+										<strong><?php esc_html_e( 'احتساب هزینهٔ ارسال در مبلغ', 'hamishop-elementor-widgets' ); ?></strong>
+										<small><?php esc_html_e( 'پیش‌فرض خاموش. در صفحه‌ای که روش ارسال هنوز محاسبه نشده (مثل سبد خرید) ارسال صفر در نظر گرفته می‌شود.', 'hamishop-elementor-widgets' ); ?></small>
+									</span>
+									<span class="hsw-wm-switch">
+										<input type="hidden" name="hsw_min_order[with_shipping]" value="no" />
+										<input type="checkbox" id="hsw-min-order-ship" name="hsw_min_order[with_shipping]" value="yes" <?php checked( 'yes', $hsw_min_order['with_shipping'] ); ?> />
+										<span class="hsw-wm-track" aria-hidden="true"></span>
+									</span>
+								</label>
+
+								<label class="hsw-wm-row hsw-wm-row--field" for="hsw-min-order-discount" data-hsw-depends="hsw-min-order-on">
+									<span class="hsw-wm-rowtext">
+										<strong><?php esc_html_e( 'احتساب پس از کسر کد تخفیف', 'hamishop-elementor-widgets' ); ?></strong>
+										<small><?php esc_html_e( 'پیش‌فرض روشن. خاموش که باشد، مبلغ قبل از کد تخفیف سنجیده می‌شود.', 'hamishop-elementor-widgets' ); ?></small>
+									</span>
+									<span class="hsw-wm-switch">
+										<input type="hidden" name="hsw_min_order[after_discount]" value="no" />
+										<input type="checkbox" id="hsw-min-order-discount" name="hsw_min_order[after_discount]" value="yes" <?php checked( 'yes', $hsw_min_order['after_discount'] ); ?> />
+										<span class="hsw-wm-track" aria-hidden="true"></span>
+									</span>
+								</label>
 							</div>
 
 							<?php
@@ -1809,6 +1926,28 @@ final class HSW_Widget_Manager {
 			form.addEventListener( 'submit', function () {
 				if ( dirty ) { dirty.hidden = true; }
 			} );
+
+			/*
+			 * Rows that only make sense while their switch is on. They are
+			 * disabled, not just hidden: a hidden input still posts and would
+			 * overwrite a value the owner never saw.
+			 */
+			var deps     = Array.prototype.slice.call( form.querySelectorAll( '[data-hsw-depends]' ) );
+			var depsSync = function () {
+				deps.forEach( function ( row ) {
+					var src = form.querySelector( '#' + row.getAttribute( 'data-hsw-depends' ) );
+					var on  = !! ( src && src.checked );
+					row.style.display = on ? '' : 'none';
+					Array.prototype.forEach.call( row.querySelectorAll( 'input' ), function ( input ) {
+						input.disabled = ! on;
+					} );
+				} );
+			};
+			deps.forEach( function ( row ) {
+				var src = form.querySelector( '#' + row.getAttribute( 'data-hsw-depends' ) );
+				if ( src ) { src.addEventListener( 'change', depsSync ); }
+			} );
+			depsSync();
 
 			refresh();
 		}() );

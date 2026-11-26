@@ -101,6 +101,21 @@ class HSW_Cart_Actions {
 	 */
 	public function ajax_check_cart_stock() {
 		$errors = array_values( self::cart_stock_errors() );
+
+		/*
+		 * Minimum order amount: the same endpoint the «continue» buttons call,
+		 * so the customer hears about the floor before leaving the cart instead
+		 * of on the payment page. Stock errors stay first, so nothing about the
+		 * existing behaviour changes. The class only exists while its switch is
+		 * on.
+		 */
+		if ( class_exists( 'HSW_Min_Order' ) ) {
+			$min_order = HSW_Min_Order::current_error();
+			if ( '' !== $min_order ) {
+				$errors[] = $min_order;
+			}
+		}
+
 		if ( ! empty( $errors ) ) {
 			wp_send_json_error(
 				array(

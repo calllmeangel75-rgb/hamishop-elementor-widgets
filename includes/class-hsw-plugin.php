@@ -47,6 +47,10 @@ final class HSW_Plugin {
                 new HSW_Wallet_Topup();
                 new HSW_Wallet_Refunds();
                 new HSW_Free_Shipping();
+                /* Only exists while its own switch is on (see includes()). */
+                if ( class_exists( 'HSW_Min_Order' ) ) {
+                        new HSW_Min_Order();
+                }
                 new HSW_404();
                 new HSW_Pagination();
                 new HSW_Rebrand();
@@ -516,6 +520,17 @@ final class HSW_Plugin {
                 require_once HSW_DIR . 'includes/class-hsw-wallet.php';
                 require_once HSW_DIR . 'includes/class-hsw-wallet-pay.php';
                 require_once HSW_DIR . 'includes/class-hsw-free-shipping.php';
+
+                /*
+                 * Minimum order amount: the switch is read straight from its own
+                 * (autoloaded) option, so a store that keeps it off never loads
+                 * the file, registers no hook and runs no code.
+                 */
+                $hsw_min_order = get_option( 'hsw_min_order', array() );
+                if ( is_array( $hsw_min_order ) && isset( $hsw_min_order['enabled'] ) && 'yes' === $hsw_min_order['enabled'] ) {
+                        require_once HSW_DIR . 'includes/class-hsw-min-order.php';
+                }
+
                 require_once HSW_DIR . 'includes/class-hsw-shipping-state.php';
 
                 /*

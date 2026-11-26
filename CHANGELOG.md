@@ -6,6 +6,17 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.318] - 2026-11-26
+
+### Added (Minimum order amount)
+- **New optional rule, off by default: «حداقل مبلغ سفارش» (`includes/class-hsw-min-order.php`, new).** Switch + amount + «احتساب هزینهٔ ارسال» + «احتساب پس از کسر کد تخفیف» in HamiShop ← کنترل ویجت‌ها, inside the «ارسال رایگان» group. One array option `hsw_min_order`; with the switch off the file is never loaded, no hook is registered and no query runs. The rule compares `get_cart_contents_total()` (post-coupon, or `get_subtotal()` when the discount tick is off) with the minimum and blocks below it through `woocommerce_check_cart_items` — the hook the cart, checkout, Store API, order placement and HSW's REST complete route already run. Equal to the minimum passes; an empty cart (wallet top-up, retry from My Orders) is never touched. Message: «حداقل مبلغ سفارش X تومان است. لطفاً Y تومان دیگر به سبد اضافه کنید.» with the shop's own money separators and Persian digits.
+- **Per-customer override.** Empty `hsw_min_order_amount` user meta = «global rule», `0` = «no limit for this customer», any other value replaces the global amount. Field on the WordPress profile screen; one cached `get_user_meta` per request.
+- **Uninstall clean-up (`uninstall.php`).** `hsw_min_order` joined the option list, and the per-customer override (`hsw_min_order_amount`, no leading underscore, so the existing `\_hsw\_%` sweep never matched it) is deleted explicitly — deleting the plugin now leaves neither behind.
+- **Cart integrity response carries the rule (`includes/class-hsw-cart-actions.php`).** `ajax_check_cart_stock()` appends the minimum-order message after the stock errors (same 409 response, stock errors stay first), so the AJAX cart refresh reports the same block as the cart page.
+
+### Fixed (Minimum order amount: shipping that was not calculated yet blocked the customer)
+- **The shipping tick no longer reads «unknown» as zero (`includes/class-hsw-min-order.php`).** With «احتساب هزینهٔ ارسال» on, a cart that needs shipping and no chosen/calculated rate (the normal state on the cart page) has a legitimate `shipping_total` of 0, so the floor was compared without delivery and a basket that would pass was blocked. The rule now asks `HSW_Shipping_State::for_cart()`: `pending`/`unavailable` step aside (no error) and leave the decision to the checkout, where the rate is final; `none` adds 0; `amount` adds the calculated cost; `free` adds the chosen rate's own cost — which also covers the REST complete route, where `maybe_default_shipping()` picks a fallback rate after `calculate_totals()`. No new query, no recalculation, no new hook.
+
 ## [1.11.317] - 2026-11-26
 
 ### Fixed (Checkout: cart rules bypass on awaiting-order payment)

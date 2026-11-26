@@ -52,6 +52,7 @@ function hsw_uninstall_site() {
 		'hsw_jalali_on',
 		'hsw_last_error',
 		'hsw_loop_version',
+		'hsw_min_order',
 		'hsw_oos_last',
 		'hsw_optimizer_notice_dismissed',
 		'hsw_palette',
@@ -99,6 +100,12 @@ function hsw_uninstall_site() {
 	$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		"DELETE FROM {$wpdb->usermeta} WHERE meta_key LIKE '\\_hsw\\_%'"
 	);
+
+	/*
+	 * The minimum-order override is stored without the leading underscore
+	 * (`hsw_min_order_amount`), so the LIKE above never matched it.
+	 */
+	$wpdb->query( "DELETE FROM {$wpdb->usermeta} WHERE meta_key = 'hsw_min_order_amount'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
 	/* ------------------------------------------------------------------
 	 * Tickets and their replies.
