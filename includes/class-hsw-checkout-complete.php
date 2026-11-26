@@ -397,6 +397,14 @@ class HSW_Checkout_Complete {
 			);
 		}
 
+		/* A live cart must still pass cart rules (minimum order, stock, …); an empty cart (wallet top-up, retry from My Orders) is untouched. */
+		if ( WC()->cart && ! WC()->cart->is_empty() ) {
+			$messages = $this->collect_notices( array( WC()->cart, 'check_cart_items' ) );
+			if ( $messages ) {
+				return new WP_Error( 'hsw_checkout_validation', implode( ' ', array_slice( array_filter( $messages ), 0, 3 ) ), array( 'status' => 400 ) );
+			}
+		}
+
 		$gateways = WC()->payment_gateways() ? WC()->payment_gateways()->get_available_payment_gateways() : array();
 		$method   = sanitize_text_field( (string) $request->get_param( 'method' ) );
 		if ( '' === $method ) {

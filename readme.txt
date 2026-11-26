@@ -4,7 +4,7 @@ Tags: elementor, woocommerce, widgets, product loop, rtl, persian
 Requires at least: 6.0
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 1.11.316
+Stable tag: 1.11.317
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,9 @@ HamiShop مجموعه‌ای از ویجت‌های المنتور است که �
 نه. ویجت‌ها، تنظیمات صفحه‌ها و پالت رنگی جای دیگری ذخیره می‌شوند و آپدیت فقط کد را عوض می‌کند. پاک‌سازی کش‌ها در پس‌زمینه و مرحله‌ای انجام می‌شود.
 
 == Changelog ==
+
+= 1.11.317 =
+* امنیت پرداخت: در مسیر پرداخت سفارش در انتظار (`pay_awaiting_order`) اکنون قوانین سبد (حداقل مبلغ سفارش، موجودی و…) از طریق `check_cart_items` دوباره بررسی می‌شود و در صورت خطا پاسخ ۴۰۰ با کد `hsw_checkout_validation` برمی‌گردد. سبد خالی (شارژ کیف پول، پرداخت مجدد از «سفارش‌های من») بدون تغییر است.
 
 = 1.11.316 =
 * رفع باگ خراب شدن پارامتر `post_type=product` (`#038;post_type=product`) در صفحه‌بندی نتایج جست‌وجو و فیلترهای چندپارامتری آرشیو (`HSW_Pagination::render()` با `get_pagenum_link( 999999999, false )` و `html_entity_decode()` پیش از `esc_url()`، و حذف کد بلااستفاده در `HSW_Widget_Archive_Pagination`).

@@ -6,6 +6,11 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.317] - 2026-11-26
+
+### Fixed (Checkout: cart rules bypass on awaiting-order payment)
+- **`HSW_Checkout_Complete::pay_awaiting_order()` now re-validates the live cart.** When a pending order matching the current cart hash existed, the request went straight to the gateway and skipped checks hooked to `woocommerce_check_cart_items` (minimum order amount, stock). It now runs `check_cart_items` via `collect_notices()` when the cart is not empty and returns `WP_Error( 'hsw_checkout_validation', ..., 400 )` with up to 3 messages. Empty carts (wallet top-up, retry from My Orders) behave exactly as before.
+
 ## [1.11.316] - 2026-11-25
 
 ### Fixed & Polished (Search Pagination, OOS Button `disabled` & Neutral Brand Hint)
