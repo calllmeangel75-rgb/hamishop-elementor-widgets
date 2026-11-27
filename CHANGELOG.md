@@ -6,6 +6,11 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.319] - 2026-11-26
+
+### Fixed (Minimum order amount: the cart page showed nothing)
+- **The cart and checkout summaries now carry the rule (`widgets/class-hsw-widget-cart-summary.php`, `widgets/class-hsw-widget-checkout-summary.php`).** The custom HSW cart/checkout templates never run `woocommerce_check_cart_items`, so the message only appeared on the final click (409) and the «continue» buttons stayed active. Both summaries now ask `HSW_Min_Order::current_error()` — the same helper `ajax_check_cart_stock()` answers with — and append its message to the stock-error slot they already render: the same red note (`hsw-csummary__oos-note` / `hsw-cksum__note--warn`) and the same `data-hsw-stock-error` attribute that `hsw-cart.js` / `hsw-checkout.js` already read to toast the message on load and stop the button. No new endpoint, no new request, no extra query while off, and the 409 body, its error order and the stock behaviour are untouched. With the switch off the class is not loaded, so the two blocks never run.
+
 ## [1.11.318] - 2026-11-26
 
 ### Added (Minimum order amount)
@@ -13,9 +18,6 @@
 - **Per-customer override.** Empty `hsw_min_order_amount` user meta = «global rule», `0` = «no limit for this customer», any other value replaces the global amount. Field on the WordPress profile screen; one cached `get_user_meta` per request.
 - **Uninstall clean-up (`uninstall.php`).** `hsw_min_order` joined the option list, and the per-customer override (`hsw_min_order_amount`, no leading underscore, so the existing `\_hsw\_%` sweep never matched it) is deleted explicitly — deleting the plugin now leaves neither behind.
 - **Cart integrity response carries the rule (`includes/class-hsw-cart-actions.php`).** `ajax_check_cart_stock()` appends the minimum-order message after the stock errors (same 409 response, stock errors stay first), so the AJAX cart refresh reports the same block as the cart page.
-
-### Fixed (Minimum order amount: the cart page showed nothing)
-- **The cart and checkout summaries now carry the rule (`widgets/class-hsw-widget-cart-summary.php`, `widgets/class-hsw-widget-checkout-summary.php`).** The custom HSW cart/checkout templates never run `woocommerce_check_cart_items`, so the message only appeared on the final click (409) and the «continue» buttons stayed active. Both summaries now ask `HSW_Min_Order::current_error()` — the same helper `ajax_check_cart_stock()` answers with — and append its message to the stock-error slot they already render: the same red note (`hsw-csummary__oos-note` / `hsw-cksum__note--warn`) and the same `data-hsw-stock-error` attribute that `hsw-cart.js` / `hsw-checkout.js` already read to toast the message on load and stop the button. No new endpoint, no new request, no extra query while off, and the 409 body, its error order and the stock behaviour are untouched. With the switch off the class is not loaded, so the two blocks never run.
 
 ### Fixed (Minimum order amount: shipping that was not calculated yet blocked the customer)
 - **The shipping tick no longer reads «unknown» as zero (`includes/class-hsw-min-order.php`).** With «احتساب هزینهٔ ارسال» on, a cart that needs shipping and no chosen/calculated rate (the normal state on the cart page) has a legitimate `shipping_total` of 0, so the floor was compared without delivery and a basket that would pass was blocked. The rule now asks `HSW_Shipping_State::for_cart()`: `pending`/`unavailable` step aside (no error) and leave the decision to the checkout, where the rate is final; `none` adds 0; `amount` adds the calculated cost; `free` adds the chosen rate's own cost — which also covers the REST complete route, where `maybe_default_shipping()` picks a fallback rate after `calculate_totals()`. No new query, no recalculation, no new hook.
