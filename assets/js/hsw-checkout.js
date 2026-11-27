@@ -136,6 +136,51 @@
                 }
         }
 
+        /*
+         * Minimum order amount: the note and the CTA guard are rendered by PHP and
+         * the summary around them is never replaced — a rate or a coupon change only
+         * patches numbers. So the two REST answers that recalculate the cart carry
+         * the rule's current message and it is applied here, with no extra request.
+         * Only a block this script wrote itself (`data-hsw-min-order`) is cleared, so
+         * a stock error — which shares the same attribute — is never touched.
+         */
+        function applyMinOrder( msg ) {
+                if ( 'string' !== typeof msg ) {
+                        return;
+                }
+
+                var ctas = document.querySelectorAll( '.hsw-k-cta' );
+                for ( var i = 0; i < ctas.length; i++ ) {
+                        if ( msg ) {
+                                ctas[ i ].setAttribute( 'data-hsw-stock-error', msg );
+                                ctas[ i ].setAttribute( 'data-hsw-min-order', '1' );
+                        } else if ( '1' === ctas[ i ].getAttribute( 'data-hsw-min-order' ) ) {
+                                ctas[ i ].removeAttribute( 'data-hsw-stock-error' );
+                                ctas[ i ].removeAttribute( 'data-hsw-min-order' );
+                        }
+                }
+
+                var note = document.querySelector( '.hsw-cksum__note--warn[data-hsw-min-order]' );
+                if ( msg ) {
+                        if ( ! note ) {
+                                var anchor = document.querySelector( '.hsw-cksum__cta:not(.hsw-cksum__cta--m)' );
+                                if ( ! anchor || ! anchor.parentNode ) {
+                                        return;
+                                }
+                                note = document.createElement( 'p' );
+                                note.className = 'hsw-cksum__note hsw-cksum__note--warn';
+                                note.setAttribute( 'role', 'alert' );
+                                note.setAttribute( 'data-hsw-min-order', '1' );
+                                anchor.parentNode.insertBefore( note, anchor.nextSibling );
+                        }
+                        if ( note.textContent !== msg ) {
+                                note.textContent = msg;
+                        }
+                } else if ( note && note.parentNode ) {
+                        note.parentNode.removeChild( note );
+                }
+        }
+
         /* =====================================================
          * Delivery day/time — persisted so the final order
          * bridge can append it to the order note.
@@ -285,6 +330,7 @@
                                         shipPending   = '';
                                         shipFailed    = false;
                                         patchTotals( json && json.totals );
+                                        applyMinOrder( json && typeof json.min_order === 'string' ? json.min_order : null );
                                 } )
                                 .catch( function () {
                                         /* Not saved: put the confirmed rate back
@@ -930,6 +976,7 @@ document.addEventListener( 'click', function ( event ) {
                                 .then( function ( json ) {
                                         renderCoupons( ( json && json.coupons ) || [] );
                                         patchTotals( json && json.totals );
+                                        applyMinOrder( json && typeof json.min_order === 'string' ? json.min_order : null );
                                 } )
                                 .catch( function ( err ) {
                                         couponMsg( removeBtn, err && err.message ? err.message : '', false );
@@ -951,6 +998,7 @@ document.addEventListener( 'click', function ( event ) {
                         .then( function ( json ) {
                                 renderCoupons( ( json && json.coupons ) || [] );
                                 patchTotals( json && json.totals );
+                                applyMinOrder( json && typeof json.min_order === 'string' ? json.min_order : null );
                                 if ( field ) {
                                         field.value = '';
                                 }

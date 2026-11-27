@@ -427,6 +427,7 @@ class HSW_Widget_Checkout_Summary extends HSW_Checkout_Base {
                  */
                 $has_next_step = ! empty( $s['next_url']['url'] ) || $this->has_pay_step();
                 $stock_errs    = ( ! $this->is_demo() && class_exists( 'HSW_Cart_Actions' ) ) ? array_values( \HSW_Cart_Actions::cart_stock_errors() ) : array();
+                $min_order_err = '';
 
                 /*
                  * Minimum order amount: the same rule fills the same slot on this page,
@@ -442,11 +443,20 @@ class HSW_Widget_Checkout_Summary extends HSW_Checkout_Base {
 
                 $stock_err     = ! empty( $stock_errs ) ? (string) $stock_errs[0] : '';
 
+                /*
+                 * «Ours» means the slot holds the minimum-order message, not a stock
+                 * error. The checkout JS needs that distinction: a rate or a coupon
+                 * change re-asks the rule and may clear the block, but a stock error
+                 * shares the same attribute and must never be cleared from there.
+                 */
+                $min_blocks = ( '' !== $min_order_err && $min_order_err === $stock_err );
+
                 $cta_attr = ' data-has-address="' . ( $has_address ? '1' : '0' ) . '"'
                         . ' data-hsw-pay-url="' . esc_url( $pay_url ) . '"'
                         . ' data-hsw-pay-step="' . ( $has_next_step ? '1' : '0' ) . '"'
                         . ( $need_address ? ' data-hsw-need-address="1"' : '' )
-                        . ( '' !== $stock_err ? ' data-hsw-stock-error="' . esc_attr( $stock_err ) . '"' : '' );
+                        . ( '' !== $stock_err ? ' data-hsw-stock-error="' . esc_attr( $stock_err ) . '"' : '' )
+                        . ( $min_blocks ? ' data-hsw-min-order="1"' : '' );
                 $taxes_on = ( ! $this->is_demo() ) && $this->taxes_total() > 0;
 
                 $ship_state    = (string) $t['shipping'][0];
@@ -555,7 +565,7 @@ class HSW_Widget_Checkout_Summary extends HSW_Checkout_Base {
                                         </a>
 
                                         <?php if ( '' !== $stock_err ) : ?>
-                                                <p class="hsw-cksum__note hsw-cksum__note--warn" role="alert"><?php echo esc_html( $stock_err ); ?></p>
+                                                <p class="hsw-cksum__note hsw-cksum__note--warn" role="alert"<?php echo $min_blocks ? ' data-hsw-min-order="1"' : ''; ?>><?php echo esc_html( $stock_err ); ?></p>
                                         <?php elseif ( $need_address ) : ?>
                                                 <p class="hsw-cksum__note hsw-cksum__note--warn"><?php esc_html_e( 'برای ادامه، ابتدا نشانی تحویل را در فرم بالا کامل کنید.', 'hamishop-elementor-widgets' ); ?></p>
                                         <?php endif; ?>

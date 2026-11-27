@@ -531,9 +531,12 @@ class HSW_Checkout_Rest {
 
                 return rest_ensure_response(
                         array(
-                                'ok'     => true,
-                                'rate'   => $rate_key,
-                                'totals' => $this->totals_payload(),
+                                'ok'        => true,
+                                'rate'      => $rate_key,
+                                'totals'    => $this->totals_payload(),
+                                /* The summary is patched in place, so the rule's
+                                   current message travels with the same answer. */
+                                'min_order' => $this->min_order_error(),
                         )
                 );
         }
@@ -602,6 +605,17 @@ class HSW_Checkout_Rest {
         }
 
         /**
+         * The minimum-order message for the freshly recalculated cart, or '' when
+         * the rule passes (and always '' while the feature is off — the class is
+         * not loaded then).
+         *
+         * @return string
+         */
+        protected function min_order_error() {
+                return class_exists( 'HSW_Min_Order' ) ? (string) \HSW_Min_Order::current_error() : '';
+        }
+
+        /**
          * Apply / remove a coupon and return the fresh totals (+ coupon rows).
          */
         public function coupon( $request ) {
@@ -667,9 +681,10 @@ class HSW_Checkout_Rest {
 
                 return rest_ensure_response(
                         array(
-                                'ok'      => true,
-                                'coupons' => $this->coupons_payload(),
-                                'totals'  => $this->totals_payload(),
+                                'ok'        => true,
+                                'coupons'   => $this->coupons_payload(),
+                                'totals'    => $this->totals_payload(),
+                                'min_order' => $this->min_order_error(),
                         )
                 );
         }

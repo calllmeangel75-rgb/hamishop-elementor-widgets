@@ -6,6 +6,12 @@
 
 > **دربارهٔ تاریخ‌ها:** تاریخ انتشار نسخه‌ها تا پیش از این پاک‌سازی در پروژه ثبت نشده بود و هیچ تاریخی حدس زده نشده است. از نسخهٔ ۱.۱۱.۲۲۳ به بعد، هر نسخه با تاریخ منتشر می‌شود.
 
+## [1.11.320] - 2026-11-26
+
+### Fixed (Minimum order amount: the block went stale on the checkout's in-place updates)
+- **`choose_shipping()` and `coupon()` now carry the rule's message (`includes/class-hsw-checkout-rest.php`).** The checkout summary patches its numbers in place — the page is not re-rendered — so switching the shipping rate or applying/removing a coupon moved the basket across the floor while the note and the `data-hsw-stock-error` guard kept their previous state. Both REST answers now include `min_order`, the same `HSW_Min_Order::current_error()` `ajax_check_cart_stock()` answers with: no new endpoint, no extra request, no extra query while off.
+- **`assets/js/hsw-checkout.js` applies it (`applyMinOrder()`).** The message is written into the note and the CTA guard, or cleared when the basket is above the floor — and only a block this script wrote itself (`data-hsw-min-order`) is ever cleared, so a stock error, which shares the same attribute, is never wiped. The two summaries mark their own block with the same attribute (`widgets/class-hsw-widget-checkout-summary.php`).
+- The cart page needs none of this: its quantity steppers and coupon form are ordinary form posts, so the page is re-rendered with the right state on every change.
 ## [1.11.319] - 2026-11-26
 
 ### Fixed (Minimum order amount: the cart page showed nothing)
